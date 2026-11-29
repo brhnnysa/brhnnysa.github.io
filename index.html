@@ -899,14 +899,6 @@ document.addEventListener('DOMContentLoaded', function () {
             Listen / Download on Mdundo
         </a>
 
-        <a
-            class="artist-pick-link joox-link"
-            href="https://www.joox.com/hk/artist/fWvNu17U9zekJiYucu3ccw=="
-            target="_blank"
-            rel="noopener noreferrer">
-            Listen on JOOX
-        </a>
-
     </div>
 
     <p class="artist-pick-note">
@@ -1037,6 +1029,16 @@ Stream & download anywhere.    </p>
       main.append(iconWrap,name);
       const arrow=document.createElement('span');arrow.textContent='↗';a.append(main,arrow);platforms.appendChild(a);
     });
+    // Ensure JOOX is always available in the WHERE DO YOU WANT TO LISTEN? dialog.
+    if(!platforms.querySelector('a[href="https://www.joox.com/hk/artist/fWvNu17U9zekJiYucu3ccw=="]')){
+      const joox=document.createElement('a');
+      joox.className='brhn-platform-link';
+      joox.href='https://www.joox.com/hk/artist/fWvNu17U9zekJiYucu3ccw==';
+      joox.target='_blank';
+      joox.rel='noopener noreferrer';
+      joox.innerHTML='<span class="brhn-platform-link-main"><span class="brhn-platform-icon"><img src="/assets/platform-icons/joox.svg" alt="" loading="lazy" aria-hidden="true"></span><span>JOOX<small>Open Brhn Nysa on JOOX</small></span></span><span>↗</span>';
+      platforms.appendChild(joox);
+    }
     dialog.showModal();
   }
   window.brhnShowListen=showListen;
