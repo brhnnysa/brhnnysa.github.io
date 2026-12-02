@@ -20,7 +20,7 @@ FEEDS = [
     ("Instagram", "https://openrss.org/feed/www.instagram.com/heisbrhn"),
 ]
 OUTPUT = Path("data/news.json")
-MAX_POSTS = 40
+MAX_POSTS = 30
 # Social platforms throttle public feed bridges; check these less often than native feeds.
 SOURCE_MIN_INTERVAL_SECONDS = {"TikTok": 3600, "Instagram": 3600}
 
