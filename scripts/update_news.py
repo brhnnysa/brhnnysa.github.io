@@ -21,6 +21,8 @@ FEEDS = [
 ]
 OUTPUT = Path("data/news.json")
 MAX_POSTS = 40
+# Social platforms throttle public feed bridges; check these less often than native feeds.
+SOURCE_MIN_INTERVAL_SECONDS = {"TikTok": 3600, "Instagram": 3600}
 
 
 class ContentParser(HTMLParser):
@@ -159,10 +161,12 @@ def fetch_feed(source: str, feed_url: str) -> list[tuple[float, dict[str, str]]]
 def main() -> None:
     sortable: list[tuple[float, dict[str, str]]] = []
     unavailable_sources: set[str] = set()
+    source_checked_at: dict[str, str] = {}
     previous_posts: list[dict[str, str]] = []
     if OUTPUT.exists():
         try:
             previous = json.loads(OUTPUT.read_text(encoding="utf-8"))
+            source_checked_at = previous.get("source_checked_at", {}) if isinstance(previous.get("source_checked_at", {}), dict) else {}
             previous_posts = [
                 post for post in previous.get("posts", [])
                 if isinstance(post, dict) and post.get("url")
@@ -170,7 +174,20 @@ def main() -> None:
         except (OSError, json.JSONDecodeError, AttributeError):
             print("Could not read the previous news feed; continuing with live sources.")
 
+    now = datetime.now(timezone.utc)
     for source, feed_url in FEEDS:
+        interval = SOURCE_MIN_INTERVAL_SECONDS.get(source, 0)
+        previous_check = source_checked_at.get(source, "")
+        if interval and previous_check:
+            try:
+                elapsed = (now - datetime.fromisoformat(previous_check.replace("Z", "+00:00"))).total_seconds()
+            except (TypeError, ValueError):
+                elapsed = interval
+            if elapsed < interval:
+                unavailable_sources.add(source)
+                print(f"Skipping {source}: next check in about {int((interval - elapsed) / 60)} minutes (rate-limit protection).")
+                continue
+        source_checked_at[source] = now.isoformat()
         try:
             feed_posts = fetch_feed(source, feed_url)
             if not feed_posts:
@@ -205,6 +222,7 @@ def main() -> None:
     OUTPUT.write_text(
         json.dumps(
             {"sources": [url for _, url in FEEDS],
+             "source_checked_at": source_checked_at,
              "updated_at": datetime.now(timezone.utc).isoformat(),
              "posts": posts},
             ensure_ascii=False,
