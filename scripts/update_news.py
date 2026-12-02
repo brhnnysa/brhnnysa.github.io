@@ -11,7 +11,7 @@ from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import parse_qs, urlparse
 
 FEEDS = [
     ("Blogger", "https://lealsnews.blogspot.com/feeds/posts/default?alt=rss"),
