@@ -141,6 +141,22 @@ def fetch_feed(source: str, feed_url: str) -> list[tuple[float, dict[str, str]]]
         image = parser.image
         if not image:
             image = local_text(item, ("thumbnail",))
+        # YouTube Shorts RSS entries often omit media thumbnails. Build the
+        # official YouTube thumbnail URL from the Shorts/video ID so each
+        # post shows a visual preview alongside its caption and hashtags.
+        if not image and source == "YouTube Shorts":
+            video_id = ""
+            parsed_url = urlparse(url)
+            path_parts = [part for part in parsed_url.path.split("/") if part]
+            if len(path_parts) >= 2 and path_parts[0] in ("shorts", "embed", "live"):
+                video_id = path_parts[1]
+            elif parsed_url.hostname and parsed_url.hostname.endswith("youtu.be") and path_parts:
+                video_id = path_parts[0]
+            else:
+                query_id = parse_qs(parsed_url.query).get("v", [])
+                video_id = query_id[0] if query_id else ""
+            if re.fullmatch(r"[A-Za-z0-9_-]{6,}", video_id):
+                image = f"https://i.ytimg.com/vi/{video_id}/hqdefault.jpg"
         if image and image.startswith(("https://", "http://")):
             post["image"] = image
         if parser.video and parser.video.startswith(("https://", "http://")):
