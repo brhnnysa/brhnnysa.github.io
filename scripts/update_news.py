@@ -16,7 +16,8 @@ from urllib.parse import urlparse
 FEEDS = [
     ("Blogger", "https://lealsnews.blogspot.com/feeds/posts/default?alt=rss"),
     ("YouTube Shorts", "https://www.youtube.com/feeds/videos.xml?playlist_id=UUSHNfMS_6zj6fZCWA5rKfkaxw"),
-    ("TikTok", "https://rsshub.app/tiktok/user/@brhnnysa"),
+    ("TikTok", "https://openrss.org/feed/www.tiktok.com/@brhnnysa"),
+    ("Instagram", "https://openrss.org/feed/www.instagram.com/heisbrhn"),
 ]
 OUTPUT = Path("data/news.json")
 MAX_POSTS = 40
