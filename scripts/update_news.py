@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Refresh Brhn Nysa website news cards from the Blogger RSS feed."""
+"""Refresh Brhn Nysa website news cards from available public RSS feeds."""
 from __future__ import annotations
 
 import html
@@ -15,6 +15,8 @@ from urllib.parse import urlparse
 
 FEEDS = [
     ("Blogger", "https://lealsnews.blogspot.com/feeds/posts/default?alt=rss"),
+    ("YouTube Shorts", "https://www.youtube.com/feeds/videos.xml?playlist_id=UUSHNfMS_6zj6fZCWA5rKfkaxw"),
+    ("TikTok", "https://rsshub.app/tiktok/user/@brhnnysa"),
 ]
 OUTPUT = Path("data/news.json")
 MAX_POSTS = 40
@@ -178,7 +180,7 @@ def main() -> None:
             unavailable_sources.add(source)
             print(f"WARNING: Could not load {source} feed: {error}; keeping its previous posts.")
 
-    # Preserve the last good Blogger posts if the feed temporarily blocks
+    # Preserve the last good posts for any source whose feed temporarily blocks
     # or fails the request.
     for post in previous_posts:
         if post.get("source") in unavailable_sources:
@@ -209,7 +211,7 @@ def main() -> None:
         ) + "\n",
         encoding="utf-8",
     )
-    print(f"Saved {len(posts)} combined news posts to {OUTPUT}")
+    print(f"Saved {len(posts)} combined news posts from {len(FEEDS)} configured sources to {OUTPUT}")
 
 
 if __name__ == "__main__":
