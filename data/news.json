@@ -5,7 +5,13 @@
     "https://openrss.org/feed/www.tiktok.com/@brhnnysa",
     "https://openrss.org/feed/www.instagram.com/heisbrhn"
   ],
-  "updated_at": "2026-12-02T08:41:50.381001+00:00",
+  "source_checked_at": {
+    "Blogger": "2026-12-02T08:44:16.123906+00:00",
+    "YouTube Shorts": "2026-12-02T08:44:16.123906+00:00",
+    "TikTok": "2026-12-02T08:44:16.123906+00:00",
+    "Instagram": "2026-12-02T08:44:16.123906+00:00"
+  },
+  "updated_at": "2026-12-02T08:44:17.475956+00:00",
   "posts": [
     {
       "title": "BIG NEWS",
