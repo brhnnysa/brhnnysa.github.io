@@ -2,9 +2,10 @@
   "sources": [
     "https://lealsnews.blogspot.com/feeds/posts/default?alt=rss",
     "https://www.youtube.com/feeds/videos.xml?playlist_id=UUSHNfMS_6zj6fZCWA5rKfkaxw",
-    "https://rsshub.app/tiktok/user/@brhnnysa"
+    "https://openrss.org/feed/www.tiktok.com/@brhnnysa",
+    "https://openrss.org/feed/www.instagram.com/heisbrhn"
   ],
-  "updated_at": "2026-12-02T08:39:42.732895+00:00",
+  "updated_at": "2026-12-02T08:41:50.381001+00:00",
   "posts": [
     {
       "title": "BIG NEWS",
