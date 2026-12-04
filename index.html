@@ -3566,5 +3566,37 @@ document.addEventListener('keydown', function(event) {
 }
 </style>
 
+
+<style id="brhn-youtube-no-frame">
+/* Show each YouTube thumbnail directly, without a decorative card or coloured border. */
+.video-section .video-card {
+  padding:0 !important;
+  background:transparent !important;
+  border:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+}
+.video-section .video-thumb {
+  border:0 !important;
+  border-radius:8px !important;
+  background:transparent !important;
+  box-shadow:none !important;
+}
+.video-section .video-thumb img,
+.video-section .video-thumb iframe {
+  border:0 !important;
+  border-radius:8px !important;
+}
+.video-section .play-button {
+  border:0 !important;
+  background:rgba(0,0,0,.72) !important;
+  color:#fff !important;
+}
+.video-section .video-card:hover .play-button {
+  background:rgba(0,0,0,.82) !important;
+  color:#fff !important;
+}
+</style>
+
 </body>
 </html>
