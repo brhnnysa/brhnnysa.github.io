@@ -3598,5 +3598,44 @@ document.addEventListener('keydown', function(event) {
 }
 </style>
 
+<style id="brhn-music-art-no-lines">
+/* Make album and song artwork larger and clean, like the frameless video thumbnails. */
+.brhn-auto-releases .release-card {
+  flex:0 0 calc(50% - 11px) !important;
+  padding:0 !important;
+  border:0 !important;
+  outline:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+}
+.brhn-auto-releases .release-card img,
+.brhn-albums-track .brhn-album-art {
+  display:block;
+  width:100% !important;
+  border:0 !important;
+  outline:0 !important;
+  box-shadow:none !important;
+  border-radius:8px !important;
+}
+.brhn-auto-albums {
+  border-bottom:0 !important;
+}
+.brhn-auto-albums .brhn-album-card {
+  flex:0 0 calc(50% - 11px) !important;
+  padding:0 !important;
+  border:0 !important;
+  outline:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+}
+@media(max-width:700px) {
+  .brhn-auto-releases .release-card,
+  .brhn-auto-albums .brhn-album-card {
+    flex:0 0 78% !important;
+    width:78% !important;
+  }
+}
+</style>
+
 </body>
 </html>
