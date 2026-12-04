@@ -3732,5 +3732,37 @@ document.addEventListener('keydown', function(event) {
 }
 </style>
 
+<style id="brhn-phone-carousel-spacing">
+/* Give video and music artwork breathing room from the phone screen edges. */
+@media(max-width:700px) {
+  .video-section {
+    width:calc(100% - 32px) !important;
+    margin-left:auto !important;
+    margin-right:auto !important;
+  }
+  .video-section .video-track {
+    box-sizing:border-box !important;
+    padding:8px 10px 18px !important;
+    gap:14px !important;
+  }
+  .video-section .video-card {
+    flex:0 0 88% !important;
+    width:88% !important;
+  }
+  .brhn-auto-releases .release-track,
+  .brhn-auto-albums .brhn-albums-track {
+    box-sizing:border-box !important;
+    padding-left:12px !important;
+    padding-right:12px !important;
+    gap:16px !important;
+  }
+  .brhn-auto-releases .release-card,
+  .brhn-auto-albums .brhn-album-card {
+    flex:0 0 74% !important;
+    width:74% !important;
+  }
+}
+</style>
+
 </body>
 </html>
