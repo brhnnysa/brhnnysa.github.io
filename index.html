@@ -831,9 +831,21 @@ document.addEventListener('DOMContentLoaded', function () {
             });
             window.setTimeout(function(){message.classList.add('brhn-lyric-out');},3650);
           }
-          window.addEventListener('load',function(){
+          var cycle=null;
+          function isAtPageTop(){return window.scrollY<=24;}
+          function hideMessage(){message.classList.add('brhn-lyric-out');}
+          function runCycle(){
+            if(!isAtPageTop()){hideMessage();return;}
             showMessage();
-            window.setInterval(showMessage,5000);
+          }
+          window.addEventListener('scroll',function(){
+            if(!isAtPageTop())hideMessage();
+          },{passive:true});
+          window.addEventListener('load',function(){
+            window.setTimeout(function(){
+              if(isAtPageTop())showMessage();
+              cycle=window.setInterval(runCycle,5000);
+            },5000);
           },{once:true});
         })();
         </script>
@@ -3831,6 +3843,36 @@ document.addEventListener('keydown', function(event) {
 }
 
 
+</style>
+
+<style id="brhn-desktop-latest-releases-full-width">
+@media(min-width:701px) {
+  .brhn-auto-releases.latest-releases {
+    width:100% !important;
+    max-width:none !important;
+    box-sizing:border-box !important;
+    padding-left:5% !important;
+    padding-right:5% !important;
+  }
+  .brhn-auto-releases .brhn-release-carousel {
+    width:100% !important;
+    max-width:none !important;
+    margin-left:auto !important;
+    margin-right:auto !important;
+  }
+  .brhn-auto-releases .brhn-release-track {
+    width:100% !important;
+    box-sizing:border-box !important;
+    gap:22px !important;
+    padding-left:2px !important;
+    padding-right:2px !important;
+  }
+  .brhn-auto-releases .release-card {
+    flex:0 0 calc(33.333% - 15px) !important;
+    width:auto !important;
+    min-width:0 !important;
+  }
+}
 </style>
 
 <style id="brhn-restore-card-sizes-and-mobile-album-actions">
