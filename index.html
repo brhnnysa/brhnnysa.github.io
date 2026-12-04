@@ -885,10 +885,11 @@ document.addEventListener('DOMContentLoaded', function () {
       var dialogTitle=document.getElementById('brhn-artist-pick-dialog-title');
       var close=document.getElementById('brhn-artist-pick-dialog-close');
       if(!grid||!dialog||!player||!close)return;
-      function closePlayer(){if(dialog.open)dialog.close();player.src='about:blank';}
+      // Hiding the player must not stop Boomplay playback. Keep the iframe loaded
+      // when the dialog is closed; the browser ends playback when the page/browser is closed.
+      function closePlayer(){if(dialog.open)dialog.close();}
       close.addEventListener('click',closePlayer);
       dialog.addEventListener('click',function(event){if(event.target===dialog)closePlayer();});
-      dialog.addEventListener('close',function(){player.src='about:blank';});
       document.addEventListener('keydown',function(event){if(event.key==='Escape'&&dialog.open)closePlayer();});
       fetch('data/artist-picks.json?refresh='+Date.now(),{cache:'no-store'})
         .then(function(response){if(!response.ok)throw new Error('Artist Picks data unavailable');return response.json();})
