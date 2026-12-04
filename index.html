@@ -3694,5 +3694,43 @@ document.addEventListener('keydown', function(event) {
 }
 </style>
 
+<style id="brhn-news-artist-pick-no-lines">
+/* Remove decorative frames and divider lines from News and Artist Pick cards. */
+.brhn-news-section .brhn-news-card,
+.brhn-news-section .brhn-news-empty {
+  border:0 !important;
+  outline:0 !important;
+  box-shadow:none !important;
+  background:transparent !important;
+  border-radius:0 !important;
+}
+.brhn-news-section .brhn-news-track {
+  scrollbar-width:none !important;
+  scrollbar-color:transparent transparent !important;
+}
+.brhn-news-section .brhn-news-track::-webkit-scrollbar {
+  display:none !important;
+}
+.brhn-artist-picks-grid .brhn-artist-pick-card {
+  border:0 !important;
+  outline:0 !important;
+  box-shadow:none !important;
+  border-radius:0 !important;
+  background:transparent !important;
+}
+.artist-pick .artist-pick-link {
+  border:0 !important;
+  box-shadow:none !important;
+}
+.artist-pick .audio-frame,
+.artist-pick .audio-frame iframe {
+  border:0 !important;
+  box-shadow:none !important;
+}
+#brhn-artist-pick-dialog {
+  border:0 !important;
+}
+</style>
+
 </body>
 </html>
