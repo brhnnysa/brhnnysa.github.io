@@ -3803,5 +3803,53 @@ document.addEventListener('keydown', function(event) {
   }
 }
 
+
+</style>
+
+<style id="brhn-restore-card-sizes-and-mobile-album-actions">
+/* Restore compact desktop carousel sizing; keep phone adjustments inside the media query. */
+.video-section .video-card {
+  flex:0 0 calc(33.333% - 15px) !important;
+  width:auto !important;
+  min-width:0 !important;
+}
+.brhn-auto-releases .release-card {
+  flex:0 0 calc(33.333% - 15px) !important;
+  width:auto !important;
+}
+.brhn-auto-albums .brhn-album-card {
+  flex:0 0 calc(33.333% - 15px) !important;
+  width:auto !important;
+}
+@media(max-width:700px) {
+  .video-section .video-card {
+    flex:0 0 76% !important;
+    width:76% !important;
+    min-width:0 !important;
+  }
+  .brhn-auto-releases .release-card {
+    flex:0 0 66% !important;
+    width:66% !important;
+  }
+  .brhn-auto-albums .brhn-album-card {
+    flex:0 0 66% !important;
+    width:66% !important;
+  }
+  .brhn-auto-albums .brhn-album-actions {
+    display:flex !important;
+    flex-wrap:nowrap !important;
+    justify-content:center !important;
+    align-items:center !important;
+    gap:6px !important;
+  }
+  .brhn-auto-albums .brhn-album-actions button {
+    flex:1 1 0 !important;
+    min-width:0 !important;
+    white-space:nowrap !important;
+    padding:9px 6px !important;
+    font-size:9px !important;
+  }
+}
+</style>
 </body>
 </html>
