@@ -1254,7 +1254,10 @@ Stream & download anywhere.    </p>
 
   fetch('./data/albums.json?updated='+Date.now(),{cache:'no-store'})
     .then(function(response){if(!response.ok)throw new Error('Album feed unavailable');return response.json();})
-    .then(function(data){render(Array.isArray(data.albums)?data.albums:[]);})
+    .then(function(data){
+      const albums=Array.isArray(data.albums)?data.albums:[];
+      render(albums.filter(function(album){return ['Second Chances','She Own It'].includes((album.title||'').trim());}));
+    })
     .catch(function(){
       const p=document.createElement('p'); p.className='brhn-albums-status';
       p.textContent='Albums are temporarily unavailable. Please check again soon.';
