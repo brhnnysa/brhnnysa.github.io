@@ -806,10 +806,37 @@ document.addEventListener('DOMContentLoaded', function () {
 
         <h2 class="section-heading">ARTIST PICK</h2>
 
-        <p>
-            Press play and enjoy Brhn Nysa's featured music
-            right here on the website.
-        </p>
+        <p id="brhn-featured-music-message" class="brhn-lyric-message" aria-label="Press play and enjoy Brhn Nysa's featured music right here on the website." aria-live="polite"></p>
+        <style id="brhn-featured-music-lyric-style">
+          .brhn-lyric-message{min-height:1.6em;margin:12px auto 0;max-width:620px;text-align:center;color:inherit}
+          .brhn-lyric-message span{display:inline-block;opacity:0;transform:translateY(9px);animation:brhnLyricWord .42s ease forwards}
+          @keyframes brhnLyricWord{to{opacity:1;transform:translateY(0)}}
+          .brhn-lyric-message.brhn-lyric-out{animation:brhnLyricFade .55s ease forwards}
+          @keyframes brhnLyricFade{to{opacity:0;transform:translateY(-5px)}}
+          @media(prefers-reduced-motion:reduce){.brhn-lyric-message span,.brhn-lyric-message.brhn-lyric-out{animation:none;opacity:1;transform:none}}
+        </style>
+        <script id="brhn-featured-music-lyric-script">
+        (function(){
+          var message=document.getElementById('brhn-featured-music-message');
+          if(!message)return;
+          var words="Press play and enjoy Brhn Nysa's featured music right here on the website.".split(' ');
+          function showMessage(){
+            message.classList.remove('brhn-lyric-out');
+            message.replaceChildren();
+            words.forEach(function(word,index){
+              var span=document.createElement('span');
+              span.textContent=word+(index===words.length-1?'':' ');
+              span.style.animationDelay=(index*0.12)+'s';
+              message.appendChild(span);
+            });
+            window.setTimeout(function(){message.classList.add('brhn-lyric-out');},3650);
+          }
+          window.addEventListener('load',function(){
+            showMessage();
+            window.setInterval(showMessage,5000);
+          },{once:true});
+        })();
+        </script>
     </div>
 
     <style id="brhn-artist-picks-style">
