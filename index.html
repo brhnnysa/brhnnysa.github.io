@@ -3637,5 +3637,62 @@ document.addEventListener('keydown', function(event) {
 }
 </style>
 
+<style id="brhn-large-horizontal-videos">
+/* Larger, consistently aligned horizontal video cards on desktop and mobile. */
+.video-section {
+  width:calc(100% - 32px) !important;
+  max-width:1600px !important;
+  padding-left:0 !important;
+  padding-right:0 !important;
+  box-sizing:border-box !important;
+}
+.video-section .video-carousel {
+  width:100% !important;
+  max-width:1500px !important;
+  margin:0 auto !important;
+}
+.video-section .video-track {
+  display:flex !important;
+  flex-wrap:nowrap !important;
+  align-items:flex-start !important;
+  gap:28px !important;
+  width:100% !important;
+  overflow-x:auto !important;
+  overflow-y:hidden !important;
+}
+.video-section .video-card {
+  flex:0 0 82% !important;
+  width:82% !important;
+  min-width:0 !important;
+  margin:0 !important;
+  align-self:flex-start !important;
+}
+.video-section .video-thumb {
+  width:100% !important;
+  aspect-ratio:16 / 9 !important;
+  height:auto !important;
+}
+.video-section .video-thumb img,
+.video-section .video-thumb iframe {
+  width:100% !important;
+  height:100% !important;
+  object-fit:cover !important;
+}
+@media(max-width:700px) {
+  .video-section {
+    width:calc(100% - 16px) !important;
+    max-width:none !important;
+  }
+  .video-section .video-track { gap:14px !important; }
+  .video-section .video-card {
+    flex:0 0 94% !important;
+    width:94% !important;
+  }
+  .video-section .video-thumb {
+    aspect-ratio:16 / 9 !important;
+  }
+}
+</style>
+
 </body>
 </html>
