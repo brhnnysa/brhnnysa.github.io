@@ -2,8 +2,22 @@
   "artist": "Brhn Nysa",
   "source": "SoundCloud artist RSS",
   "sourceUrl": "https://feeds.soundcloud.com/users/soundcloud:users:1559781363/sounds.rss",
-  "updatedAt": "2026-12-04T10:05:47.578315+00:00",
+  "updatedAt": "2026-12-04T16:10:56.157082+00:00",
   "releases": [
+    {
+      "id": "tag:soundcloud,2010:tracks/2450073720",
+      "title": "Leals Talk",
+      "artist": "Brhn Nysa",
+      "releaseDate": "2026-12-04",
+      "artwork": "https://i1.sndcdn.com/artworks-G7jLnD44yvao77Rh-Jxu5bw-t3000x3000.jpg",
+      "links": {
+        "soundcloud": "https://soundcloud.com/brhnnysa-466715604/leals-talk",
+        "audiomack": "https://audiomack.com/brhnnysa",
+        "boomplay": "https://www.boomplay.com/artists/EQJZtA_A5BuhoOCxLVWDxWpn",
+        "mdundo": "https://play.mdundo.com/artist/717441/Brhn-Nysa",
+        "genius": "https://genius.com/Brhn-nysa"
+      }
+    },
     {
       "id": "tag:soundcloud,2010:tracks/2439061284",
       "title": "Leals Mix (Playlist)",
