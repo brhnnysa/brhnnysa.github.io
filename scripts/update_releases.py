@@ -8,13 +8,18 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
+from time import time_ns
 
 import requests
 
 ROOT = Path(__file__).resolve().parents[1]
 FEED = ROOT / "data" / "releases.json"
 SOUNDCLOUD_RSS = "https://feeds.soundcloud.com/users/soundcloud:users:1559781363/sounds.rss"
-HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; BRHNNYSAReleaseBot/1.0; +https://brhnnysa.github.io/)"}
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (compatible; BRHNNYSAReleaseBot/1.0; +https://brhnnysa.github.io/)",
+    "Cache-Control": "no-cache, no-store, max-age=0",
+    "Pragma": "no-cache",
+}
 PROFILE_LINKS = {
     "audiomack": "https://audiomack.com/brhnnysa",
     "boomplay": "https://www.boomplay.com/artists/EQJZtA_A5BuhoOCxLVWDxWpn",
@@ -32,7 +37,13 @@ def child_text(element: ET.Element, name: str) -> str:
 
 def soundcloud_releases() -> list[dict]:
     """Read every public track currently exposed by the artist's SoundCloud RSS feed."""
-    response = requests.get(SOUNDCLOUD_RSS, headers=HEADERS, timeout=30)
+    # Bypass cached feed responses so each scheduled run asks SoundCloud for fresh RSS.
+    response = requests.get(
+        SOUNDCLOUD_RSS,
+        params={"_": time_ns()},
+        headers=HEADERS,
+        timeout=30,
+    )
     response.raise_for_status()
     root = ET.fromstring(response.content)
     channel = next((node for node in root.iter() if node.tag.rsplit("}", 1)[-1].lower() == "channel"), root)
@@ -90,6 +101,8 @@ def soundcloud_releases() -> list[dict]:
     # Sort by the actual RSS publication timestamp's calendar date, newest first.
     releases.sort(key=lambda song: song.get("releaseDate") or "", reverse=True)
     print(f"SoundCloud RSS returned {len(releases)} public tracks.")
+    if releases:
+        print(f"Newest RSS item: {releases[0]['title']} ({releases[0].get('releaseDate') or 'date unavailable'}).")
     return releases
 
 
