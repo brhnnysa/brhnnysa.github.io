@@ -22,7 +22,7 @@ FEEDS = [
     ("Instagram", "https://openrss.org/feed/www.instagram.com/heisbrhn"),
 ]
 OUTPUT = Path("data/news.json")
-MAX_POSTS = 30
+MAX_POSTS = 50
 # Social platforms throttle public feed bridges; check these less often than native feeds.
 SOURCE_MIN_INTERVAL_SECONDS = {"TikTok": 3600, "Instagram": 3600, "YouTube Mentions": 21600}
 YOUTUBE_API_KEY = os.environ.get("YOUTUBE_API_KEY", "").strip()
