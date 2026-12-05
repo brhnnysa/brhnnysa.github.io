@@ -24,7 +24,7 @@ FEEDS = [
 OUTPUT = Path("data/news.json")
 MAX_POSTS = 50
 # Social platforms throttle public feed bridges; check these less often than native feeds.
-SOURCE_MIN_INTERVAL_SECONDS = {"TikTok": 3600, "Instagram": 3600, "YouTube Mentions": 21600}
+SOURCE_MIN_INTERVAL_SECONDS = {"TikTok": 3600, "Instagram": 3600, "Telegram": 240, "YouTube Mentions": 21600}
 YOUTUBE_API_KEY = os.environ.get("YOUTUBE_API_KEY", "").strip()
 YOUTUBE_CHANNEL_ID = "UCNfMS_6zj6fZCWA5rKfkaxw"
 
@@ -179,6 +179,97 @@ def fetch_feed(source: str, feed_url: str) -> list[tuple[float, dict[str, str]]]
 
 
 
+
+class TelegramChannelParser(HTMLParser):
+    """Extract public posts from Telegram's web channel preview."""
+    def __init__(self) -> None:
+        super().__init__()
+        self.posts: list[tuple[float, dict[str, str]]] = []
+        self.current: dict[str, str] | None = None
+        self.depth = 0
+        self.text_depth = 0
+        self.text_parts: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        values = dict(attrs)
+        classes = set((values.get("class") or "").split())
+        if self.current is None:
+            if tag == "div" and "tgme_widget_message" in classes:
+                self.current = {"post_id": values.get("data-post", "")}
+                self.depth = 1
+                self.text_parts = []
+            return
+        self.depth += 1
+        if tag == "div" and "tgme_widget_message_text" in classes:
+            self.text_depth = self.depth
+        if tag == "a" and "tgme_widget_message_date" in classes:
+            self.current["date_href"] = values.get("href", "")
+        if tag == "time" and values.get("datetime"):
+            self.current["datetime"] = values["datetime"] or ""
+        if tag == "img":
+            self.current.setdefault("image", values.get("src") or values.get("data-src") or "")
+
+    def handle_data(self, data: str) -> None:
+        if self.current is not None and self.text_depth:
+            value = data.strip()
+            if value:
+                self.text_parts.append(value)
+
+    def handle_endtag(self, tag: str) -> None:
+        if self.current is None:
+            return
+        if self.text_depth == self.depth:
+            self.text_depth = 0
+        self.depth -= 1
+        if self.depth <= 0:
+            raw_id = self.current.get("post_id", "")
+            if not raw_id:
+                href = self.current.get("date_href", "")
+                raw_id = href.strip("/")
+            if raw_id and "/" not in raw_id:
+                raw_id = "brhnnysa/" + raw_id
+            if raw_id.startswith("brhnnysa/"):
+                text = re.sub(r"\\s+", " ", " ".join(self.text_parts)).strip()
+                date_value = self.current.get("datetime", "")
+                date_label, timestamp = parse_date(date_value)
+                if text:
+                    summary = text[:227].rsplit(" ", 1)[0] + "…" if len(text) > 230 else text
+                    post = {
+                        "title": summary[:90] or "Brhn Nysa on Telegram",
+                        "url": "https://t.me/" + raw_id,
+                        "published": date_label,
+                        "published_at": datetime.fromtimestamp(timestamp, timezone.utc).isoformat() if timestamp else "",
+                        "summary": summary,
+                        "source": "Telegram",
+                    }
+                    image_url = self.current.get("image", "")
+                    if image_url.startswith("https://"):
+                        post["image"] = image_url
+                    self.posts.append((timestamp, post))
+            self.current = None
+            self.depth = 0
+            self.text_depth = 0
+            self.text_parts = []
+
+
+def fetch_telegram_channel() -> list[tuple[float, dict[str, str]]]:
+    url = "https://t.me/s/brhnnysa"
+    request = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml",
+            "Accept-Language": "en-US,en;q=0.9",
+        },
+    )
+    with urllib.request.urlopen(request, timeout=25) as response:
+        page = response.read().decode("utf-8", errors="replace")
+    parser = TelegramChannelParser()
+    parser.feed(page)
+    if not parser.posts:
+        raise RuntimeError("public channel preview returned no readable posts; confirm the channel is public and has published posts")
+    return parser.posts
+
 def fetch_youtube_mentions() -> list[tuple[float, dict[str, str]]]:
     """Find recent public videos from other channels mentioning Brhn Nysa."""
     if not YOUTUBE_API_KEY:
@@ -330,6 +421,31 @@ def main() -> None:
             unavailable_sources.add(source)
             print(f"WARNING: Could not load {source} feed: {error}; keeping its previous posts and retrying on the next run.")
 
+
+    # Read the public Telegram channel preview. No bot token or approval is needed.
+    telegram_source = "Telegram"
+    previous_check = source_checked_at.get(telegram_source, "")
+    telegram_interval = SOURCE_MIN_INTERVAL_SECONDS[telegram_source]
+    should_check_telegram = True
+    if previous_check:
+        try:
+            elapsed = (now - datetime.fromisoformat(previous_check.replace("Z", "+00:00"))).total_seconds()
+            should_check_telegram = elapsed >= telegram_interval
+        except (TypeError, ValueError):
+            should_check_telegram = True
+    if should_check_telegram:
+        try:
+            telegram_posts = fetch_telegram_channel()
+            sortable.extend(telegram_posts)
+            source_checked_at[telegram_source] = now.isoformat()
+            print(f"Loaded {len(telegram_posts)} public Telegram posts")
+        except Exception as error:
+            unavailable_sources.add(telegram_source)
+            print(f"WARNING: Could not load Telegram channel: {error}; keeping its previous posts and retrying later.")
+    else:
+        unavailable_sources.add(telegram_source)
+        print("Skipping Telegram: refresh interval has not elapsed.")
+
     # Search public YouTube videos mentioning Brhn Nysa. The six-hour
     # interval keeps YouTube search quota usage low (one search call per check).
     mention_source = "YouTube Mentions"
@@ -385,7 +501,7 @@ def main() -> None:
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT.write_text(
         json.dumps(
-            {"sources": [url for _, url in FEEDS],
+            {"sources": [url for _, url in FEEDS] + ["https://t.me/brhnnysa"],
              "source_checked_at": source_checked_at,
              "updated_at": datetime.now(timezone.utc).isoformat(),
              "posts": posts},
