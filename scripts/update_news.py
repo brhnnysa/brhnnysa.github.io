@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import html
 import json
+import os
 import re
+import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
@@ -22,7 +24,9 @@ FEEDS = [
 OUTPUT = Path("data/news.json")
 MAX_POSTS = 30
 # Social platforms throttle public feed bridges; check these less often than native feeds.
-SOURCE_MIN_INTERVAL_SECONDS = {"TikTok": 3600, "Instagram": 3600}
+SOURCE_MIN_INTERVAL_SECONDS = {"TikTok": 3600, "Instagram": 3600, "YouTube Mentions": 21600}
+YOUTUBE_API_KEY = os.environ.get("YOUTUBE_API_KEY", "").strip()
+YOUTUBE_CHANNEL_ID = "UCNfMS_6zj6fZCWA5rKfkaxw"
 
 
 class ContentParser(HTMLParser):
@@ -174,6 +178,53 @@ def fetch_feed(source: str, feed_url: str) -> list[tuple[float, dict[str, str]]]
     return results
 
 
+
+def fetch_youtube_mentions() -> list[tuple[float, dict[str, str]]]:
+    """Find recent public videos from other channels mentioning Brhn Nysa."""
+    if not YOUTUBE_API_KEY:
+        raise RuntimeError("YOUTUBE_API_KEY is not configured")
+    params = urllib.parse.urlencode({
+        "part": "snippet",
+        "type": "video",
+        "order": "date",
+        "maxResults": "25",
+        "q": '"Brhn Nysa" | #BrhnNysa',
+        "key": YOUTUBE_API_KEY,
+    })
+    request = urllib.request.Request(
+        "https://www.googleapis.com/youtube/v3/search?" + params,
+        headers={"Accept": "application/json", "User-Agent": "BrhnNysaWebsiteNews/1.0"},
+    )
+    with urllib.request.urlopen(request, timeout=30) as response:
+        payload = json.loads(response.read().decode("utf-8"))
+
+    results: list[tuple[float, dict[str, str]]] = []
+    for item in payload.get("items", []):
+        video_id = str((item.get("id") or {}).get("videoId") or "").strip()
+        snippet = item.get("snippet") or {}
+        channel_id = str(snippet.get("channelId") or "")
+        if not video_id or channel_id == YOUTUBE_CHANNEL_ID:
+            continue
+        title = re.sub(r"(?i)brhn\\s*nysa", "Brhn Nysa", html.unescape(str(snippet.get("title") or ""))).strip()
+        description = re.sub(r"\\s+", " ", html.unescape(str(snippet.get("description") or ""))).strip()
+        if not title:
+            continue
+        summary = description[:227].rsplit(" ", 1)[0] + "…" if len(description) > 230 else description
+        published_raw = str(snippet.get("publishedAt") or "")
+        date_label, timestamp = parse_date(published_raw)
+        post = {
+            "title": title,
+            "url": f"https://www.youtube.com/watch?v={video_id}",
+            "published": date_label,
+            "published_at": datetime.fromtimestamp(timestamp, timezone.utc).isoformat() if timestamp else published_raw,
+            "summary": summary,
+            "source": "YouTube Mentions",
+            "image": f"https://i.ytimg.com/vi/{video_id}/hqdefault.jpg",
+        }
+        results.append((timestamp, post))
+    return results
+
+
 def main() -> None:
     sortable: list[tuple[float, dict[str, str]]] = []
     unavailable_sources: set[str] = set()
@@ -213,6 +264,31 @@ def main() -> None:
         except Exception as error:
             unavailable_sources.add(source)
             print(f"WARNING: Could not load {source} feed: {error}; keeping its previous posts.")
+
+    # Search public YouTube videos mentioning Brhn Nysa. The six-hour
+    # interval keeps YouTube search quota usage low (one search call per check).
+    mention_source = "YouTube Mentions"
+    mention_interval = SOURCE_MIN_INTERVAL_SECONDS[mention_source]
+    previous_check = source_checked_at.get(mention_source, "")
+    should_check_mentions = True
+    if previous_check:
+        try:
+            elapsed = (now - datetime.fromisoformat(previous_check.replace("Z", "+00:00"))).total_seconds()
+            should_check_mentions = elapsed >= mention_interval
+        except (TypeError, ValueError):
+            should_check_mentions = True
+    if should_check_mentions:
+        source_checked_at[mention_source] = now.isoformat()
+        try:
+            mention_posts = fetch_youtube_mentions()
+            sortable.extend(mention_posts)
+            print(f"Loaded {len(mention_posts)} public YouTube mention videos")
+        except Exception as error:
+            unavailable_sources.add(mention_source)
+            print(f"WARNING: Could not load YouTube mentions: {error}; keeping previous mentions.")
+    else:
+        unavailable_sources.add(mention_source)
+        print("Skipping YouTube Mentions: six-hour quota-protection interval has not elapsed.")
 
     # Preserve the last good posts for any source whose feed temporarily blocks
     # or fails the request.
