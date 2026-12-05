@@ -238,17 +238,23 @@ def fetch_youtube_mentions() -> list[tuple[float, dict[str, str]]]:
 
 
 
-def is_event_video(post: dict[str, str]) -> bool:
-    """Exclude event/concert footage from social-video news, including future matches."""
-    if str(post.get("source", "")).lower() == "blogger":
-        return False
-    text = " ".join((str(post.get("title") or ""), str(post.get("summary") or ""))).lower()
-    return bool(re.search(
-        r"\\bconcerts?\\b|\\bevents?\\b|\\blive\\s*(?:@|at)\\b|"
-        r"\\btour\\s+dates?\\b|\\btickets?\\b",
-        text,
-    ))
-
+def is_fake_event_video(post: dict[str, str]) -> bool:
+    """Exclude only the four event videos confirmed as fake by the artist."""
+    parsed = urlparse(str(post.get("url") or ""))
+    host = (parsed.hostname or "").lower().removeprefix("www.")
+    video_id = (parse_qs(parsed.query).get("v") or [""])[0]
+    if host == "youtu.be":
+        video_id = parsed.path.strip("/").split("/")[0]
+    elif not video_id:
+        parts = [part for part in parsed.path.split("/") if part]
+        if len(parts) >= 2 and parts[0] in {"shorts", "live", "embed"}:
+            video_id = parts[1]
+    return video_id in {
+        "0GCrbNI6ZSo",
+        "g11NAe9KSV8",
+        "lzGZ8x9WAXU",
+        "ucRbAnwtlJc",
+    }
 
 def canonical_post_key(post: dict[str, str]) -> str:
     """Normalize URLs so one original post is shown only once."""
@@ -294,7 +300,7 @@ def main() -> None:
             source_checked_at = previous.get("source_checked_at", {}) if isinstance(previous.get("source_checked_at", {}), dict) else {}
             previous_posts = [
                 post for post in previous.get("posts", [])
-                if isinstance(post, dict) and post.get("url") and not is_event_video(post)
+                if isinstance(post, dict) and post.get("url") and not is_fake_event_video(post)
             ]
         except (OSError, json.JSONDecodeError, AttributeError):
             print("Could not read the previous news feed; continuing with live sources.")
@@ -316,10 +322,10 @@ def main() -> None:
             feed_posts = fetch_feed(source, feed_url)
             if not feed_posts:
                 raise RuntimeError("feed returned no posts")
-            accepted_posts = [post for _, post in feed_posts if not is_event_video(post)]
+            accepted_posts = [post for _, post in feed_posts if not is_fake_event_video(post)]
             sortable.extend((timestamp, post) for timestamp, post in feed_posts if not is_event_video(post))
             source_checked_at[source] = now.isoformat()
-            print(f"Loaded {len(accepted_posts)} {source} posts (excluded {len(feed_posts) - len(accepted_posts)} event videos)")
+            print(f"Loaded {len(accepted_posts)} {source} posts (excluded {len(feed_posts) - len(accepted_posts)} confirmed fake videos)")
         except Exception as error:
             unavailable_sources.add(source)
             print(f"WARNING: Could not load {source} feed: {error}; keeping its previous posts and retrying on the next run.")
@@ -342,7 +348,7 @@ def main() -> None:
             accepted_mentions = [(timestamp, post) for timestamp, post in mention_posts if not is_event_video(post)]
             sortable.extend(accepted_mentions)
             source_checked_at[mention_source] = now.isoformat()
-            print(f"Loaded {len(accepted_mentions)} public YouTube mention videos; excluded {len(mention_posts) - len(accepted_mentions)} event videos")
+            print(f"Loaded {len(accepted_mentions)} public YouTube mention videos; excluded {len(mention_posts) - len(accepted_mentions)} confirmed fake videos")
         except Exception as error:
             unavailable_sources.add(mention_source)
             print(f"WARNING: Could not load YouTube mentions: {error}; keeping previous mentions and retrying on the next run.")
