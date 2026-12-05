@@ -30,7 +30,9 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Refresh and publish Blogger news safely
+      - name: Refresh and publish news safely
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: |
           set -e
           for attempt in 1 2 3; do
