@@ -2434,7 +2434,13 @@ body {
       body.appendChild(timeLabel);
       body.appendChild(make('h3','',post.title||'Brhn Nysa update'));
       if(post.summary)body.appendChild(make('p','brhn-news-summary',post.summary));
-      var a=make('a','brhn-news-read','READ STORY ↗');
+      var sourceName=String(post.source||'').toLowerCase();
+      var sourceLabel=sourceName.indexOf('youtube')!==-1?'YouTube':
+        sourceName.indexOf('blogger')!==-1?'Blogger':
+        sourceName.indexOf('tiktok')!==-1?'TikTok':
+        sourceName.indexOf('instagram')!==-1?'Instagram':
+        sourceName?post.source:'Original source';
+      var a=make('a','brhn-news-read','SOURCE: '+sourceLabel+' ↗');
       a.href=post.url||'https://lealsnews.blogspot.com/';
       a.target='_blank';a.rel='noopener noreferrer';
       body.appendChild(a);card.appendChild(body);track.appendChild(card);
