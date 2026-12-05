@@ -188,7 +188,7 @@ def fetch_youtube_mentions() -> list[tuple[float, dict[str, str]]]:
         "type": "video",
         "order": "date",
         "maxResults": "25",
-        "q": '"Brhn Nysa" | #BrhnNysa',
+        "q": '"Brhn Nysa" | BrhnNysa | #BrhnNysa | #heisbrhn | heisbrhn',
         "key": YOUTUBE_API_KEY,
     })
     request = urllib.request.Request(
@@ -223,6 +223,40 @@ def fetch_youtube_mentions() -> list[tuple[float, dict[str, str]]]:
         }
         results.append((timestamp, post))
     return results
+
+
+
+def canonical_post_key(post: dict[str, str]) -> str:
+    """Normalize URLs so one original post is shown only once."""
+    raw_url = str(post.get("url") or "").strip()
+    parsed = urlparse(raw_url)
+    host = (parsed.hostname or "").lower().removeprefix("www.")
+    path = parsed.path.rstrip("/")
+    if host in {"youtube.com", "m.youtube.com", "youtu.be"}:
+        video_id = ""
+        if host == "youtu.be":
+            video_id = path.lstrip("/").split("/")[0]
+        else:
+            video_id = (parse_qs(parsed.query).get("v") or [""])[0]
+            if not video_id:
+                parts = [part for part in path.split("/") if part]
+                if len(parts) >= 2 and parts[0] in {"shorts", "live", "embed"}:
+                    video_id = parts[1]
+        if video_id:
+            return f"youtube:{video_id}"
+    # Remove tracking parameters while retaining meaningful post identifiers.
+    query = [
+        (key, value)
+        for key, value in parse_qs(parsed.query, keep_blank_values=True).items()
+        if not key.lower().startswith("utm_")
+        and key.lower() not in {"fbclid", "gclid", "igshid", "si", "feature"}
+    ]
+    normalized_query = urllib.parse.urlencode(sorted(
+        (key, value)
+        for key, values in query
+        for value in values
+    ))
+    return urllib.parse.urlunparse((parsed.scheme.lower(), host, path, "", normalized_query, ""))
 
 
 def main() -> None:
@@ -307,7 +341,13 @@ def main() -> None:
 
     unique: dict[str, tuple[float, dict[str, str]]] = {}
     for timestamp, post in sortable:
-        unique[post["url"]] = (timestamp, post)
+        key = canonical_post_key(post)
+        if not key:
+            continue
+        current = unique.get(key)
+        # Keep the newest copy and its original-platform attribution.
+        if current is None or timestamp >= current[0]:
+            unique[key] = (timestamp, post)
     ordered = sorted(unique.values(), key=lambda pair: pair[0], reverse=True)
     posts = [post for _, post in ordered[:MAX_POSTS]]
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
