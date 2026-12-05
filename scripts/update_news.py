@@ -188,7 +188,7 @@ def fetch_youtube_mentions() -> list[tuple[float, dict[str, str]]]:
         "type": "video",
         "order": "date",
         "maxResults": "25",
-        "q": '"Brhn Nysa" | BrhnNysa | #BrhnNysa | #heisbrhn | heisbrhn',
+        "q": '"Brhn Nysa" | BrhnNysa | #BrhnNysa | #brhnnysa | #heisbrhn | heisbrhn',
         "key": YOUTUBE_API_KEY,
     })
     request = urllib.request.Request(
