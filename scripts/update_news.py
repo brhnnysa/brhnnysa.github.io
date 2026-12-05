@@ -205,8 +205,8 @@ def fetch_youtube_mentions() -> list[tuple[float, dict[str, str]]]:
         channel_id = str(snippet.get("channelId") or "")
         if not video_id or channel_id == YOUTUBE_CHANNEL_ID:
             continue
-        title = re.sub(r"(?i)brhn\\s*nysa", "Brhn Nysa", html.unescape(str(snippet.get("title") or ""))).strip()
-        description = re.sub(r"\\s+", " ", html.unescape(str(snippet.get("description") or ""))).strip()
+        title = re.sub(r"(?i)brhn\s*nysa", "Brhn Nysa", html.unescape(str(snippet.get("title") or ""))).strip()
+        description = re.sub(r"\s+", " ", html.unescape(str(snippet.get("description") or ""))).strip()
         if not title:
             continue
         summary = description[:227].rsplit(" ", 1)[0] + "…" if len(description) > 230 else description
