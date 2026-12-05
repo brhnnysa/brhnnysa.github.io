@@ -323,7 +323,7 @@ def main() -> None:
             if not feed_posts:
                 raise RuntimeError("feed returned no posts")
             accepted_posts = [post for _, post in feed_posts if not is_fake_event_video(post)]
-            sortable.extend((timestamp, post) for timestamp, post in feed_posts if not is_event_video(post))
+            sortable.extend((timestamp, post) for timestamp, post in feed_posts if not is_fake_event_video(post))
             source_checked_at[source] = now.isoformat()
             print(f"Loaded {len(accepted_posts)} {source} posts (excluded {len(feed_posts) - len(accepted_posts)} confirmed fake videos)")
         except Exception as error:
@@ -345,7 +345,7 @@ def main() -> None:
     if should_check_mentions:
         try:
             mention_posts = fetch_youtube_mentions()
-            accepted_mentions = [(timestamp, post) for timestamp, post in mention_posts if not is_event_video(post)]
+            accepted_mentions = [(timestamp, post) for timestamp, post in mention_posts if not is_fake_event_video(post)]
             sortable.extend(accepted_mentions)
             source_checked_at[mention_source] = now.isoformat()
             print(f"Loaded {len(accepted_mentions)} public YouTube mention videos; excluded {len(mention_posts) - len(accepted_mentions)} confirmed fake videos")
