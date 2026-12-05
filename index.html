@@ -814,6 +814,10 @@ document.addEventListener('DOMContentLoaded', function () {
           @keyframes brhnLyricWord{to{opacity:1;transform:translateY(0)}}
           .brhn-lyric-message.brhn-lyric-out{animation:brhnLyricFade .55s ease forwards}
           @keyframes brhnLyricFade{to{opacity:0;transform:translateY(-5px)}}
+          @media(max-width:700px){
+            .brhn-lyric-message{white-space:nowrap;width:max-content;max-width:none;font-size:clamp(8px,2.65vw,11px);letter-spacing:-.025em}
+            .brhn-lyric-message span{margin-right:.16em}
+          }
           @media(prefers-reduced-motion:reduce){.brhn-lyric-message span,.brhn-lyric-message.brhn-lyric-out{animation:none;opacity:1;transform:none}}
         </style>
         <script id="brhn-featured-music-lyric-script">
