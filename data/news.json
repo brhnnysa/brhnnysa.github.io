@@ -3,14 +3,16 @@
     "https://lealsnews.blogspot.com/feeds/posts/default?alt=rss",
     "https://www.youtube.com/feeds/videos.xml?playlist_id=UUSHNfMS_6zj6fZCWA5rKfkaxw",
     "https://openrss.org/feed/www.tiktok.com/@brhnnysa",
-    "https://openrss.org/feed/www.instagram.com/heisbrhn"
+    "https://openrss.org/feed/www.instagram.com/heisbrhn",
+    "https://t.me/brhnnysa"
   ],
   "source_checked_at": {
-    "Blogger": "2026-12-05T20:57:30.086244+00:00",
-    "YouTube Shorts": "2026-12-05T20:57:30.086244+00:00",
-    "YouTube Mentions": "2026-12-05T20:57:30.086244+00:00"
+    "Blogger": "2026-12-05T21:16:13.676093+00:00",
+    "YouTube Shorts": "2026-12-05T21:16:13.676093+00:00",
+    "YouTube Mentions": "2026-12-05T20:57:30.086244+00:00",
+    "Telegram": "2026-12-05T21:16:13.676093+00:00"
   },
-  "updated_at": "2026-12-05T20:57:32.403569+00:00",
+  "updated_at": "2026-12-05T21:16:16.048655+00:00",
   "posts": [
     {
       "title": "Brhn Nysa Apple Music",
@@ -356,6 +358,15 @@
       "image": "https://i.ytimg.com/vi/6S6UUJB8TDk/hqdefault.jpg"
     },
     {
+      "title": "Channel created",
+      "url": "https://t.me/brhnnysa/1",
+      "published": "SEP 07, 2026",
+      "published_at": "2026-09-07T23:22:06+00:00",
+      "summary": "Channel created",
+      "source": "Telegram",
+      "image": "https://cdn4.telesco.pe/file/uGVsZUKmWyLZFyxz3RVSB-4Thfy_Aulp7YVH1I3tjxUU76r8cfFCbaI-Dxo_SwFe_-uE-QIgAbYPlpRwFW1NqL_4ucZFZcSHNfPLcX7YuVNbfqq6jOU55onfN5VSWLfoSGKjkv815M3qF00mrmfPRHk_gwxS4Tdj2shL9869k_K4tmsK7ltSUwAEQk07JMCiqhO602_DqoPW180oT2_FmFbrvU0iuVdCrN4mmjOy9oYt8YOqi8Rf90QyjAD9fR_yYlB7btvUxAAOsRjdEIeWs1PjvnoocAjjZamut0EVJMSXS4L3ENwcuDyYfJq3YWn0xFc7BGSxGe7VtMisnVhnng.jpg"
+    },
+    {
       "title": "In love by Brhn Nysa out now, go stream 🔥 #newsong",
       "url": "https://www.youtube.com/shorts/P8JgkEWKN0Q",
       "published": "JUL 16, 2026",
@@ -444,15 +455,6 @@
       "summary": "",
       "source": "YouTube Mentions",
       "image": "https://i.ytimg.com/vi/TV-0F3CglYU/hqdefault.jpg"
-    },
-    {
-      "title": "today is Brhn Nysa birthday 🥳 @Brhn Nysa a big shout out to him 😁 #tinaknowles",
-      "url": "https://www.youtube.com/watch?v=GdPxGxOclAE",
-      "published": "AUG 11, 2025",
-      "published_at": "2025-08-11T04:23:08+00:00",
-      "summary": "",
-      "source": "YouTube Mentions",
-      "image": "https://i.ytimg.com/vi/GdPxGxOclAE/hqdefault.jpg"
     }
   ]
 }
