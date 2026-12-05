@@ -2096,11 +2096,7 @@ body {
         <p>UPCOMING EVENTS &amp; TOUR DATES</p>
     </div>
 
-    <div id="events-container" aria-live="polite">
-        <div class="message events-loading">
-            Loading upcoming events<span class="events-loading-dots" aria-hidden="true"><span>.</span><span>.</span><span>.</span></span>
-        </div>
-    </div>
+    <div id="events-container" aria-live="polite"></div>
 
     <a class="artist-link"
        href="https://www.bandsintown.com/a/15666367-brhn-nysa"
@@ -2120,6 +2116,7 @@ body {
   const container = document.getElementById("events-container");
   let lastEventKey = null;
   let requestInProgress = false;
+  let emptyStateTimer = null;
 
   function formatDate(date) {
     return date.toLocaleDateString("en-GB", {
@@ -2263,6 +2260,18 @@ body {
     container.replaceChildren(note);
   }
 
+  function showLoadingMessage() {
+    const note = document.createElement("div");
+    note.className = "message events-loading";
+    note.append("Loading upcoming events");
+    const dots = document.createElement("span");
+    dots.className = "events-loading-dots";
+    dots.setAttribute("aria-hidden", "true");
+    dots.innerHTML = "<span>.</span><span>.</span><span>.</span>";
+    note.appendChild(dots);
+    container.replaceChildren(note);
+  }
+
   async function loadEvents() {
     if (requestInProgress) return;
     requestInProgress = true;
@@ -2326,9 +2335,22 @@ body {
       const key = upcoming.map(event => [event.id, event.title, event.datetime].join("|")).join(";");
       if (key !== lastEventKey) {
         lastEventKey = key;
+        if (emptyStateTimer) {
+          clearTimeout(emptyStateTimer);
+          emptyStateTimer = null;
+        }
         const cards = upcoming.map(event => makeCard(event, eventPageById.get(String(event.id)))).filter(Boolean);
-        if (cards.length) container.replaceChildren(...cards);
-        else showMessage("There's no upcoming events yet.");
+        if (cards.length) {
+          container.replaceChildren(...cards);
+        } else {
+          showLoadingMessage();
+          emptyStateTimer = window.setTimeout(() => {
+            if (lastEventKey === key && !container.querySelector(".event-card")) {
+              showMessage("There's no upcoming events yet.");
+            }
+            emptyStateTimer = null;
+          }, 7000);
+        }
       }
       updateCountdowns();
     } catch (error) {
