@@ -183,23 +183,35 @@ def fetch_youtube_mentions() -> list[tuple[float, dict[str, str]]]:
     """Find recent public videos from other channels mentioning Brhn Nysa."""
     if not YOUTUBE_API_KEY:
         raise RuntimeError("YOUTUBE_API_KEY is not configured")
-    params = urllib.parse.urlencode({
-        "part": "snippet",
-        "type": "video",
-        "order": "date",
-        "maxResults": "25",
-        "q": '"Brhn Nysa" | BrhnNysa | #BrhnNysa | #brhnnysa | #heisbrhn | heisbrhn',
-        "key": YOUTUBE_API_KEY,
-    })
-    request = urllib.request.Request(
-        "https://www.googleapis.com/youtube/v3/search?" + params,
-        headers={"Accept": "application/json", "User-Agent": "BrhnNysaWebsiteNews/1.0"},
-    )
-    with urllib.request.urlopen(request, timeout=30) as response:
-        payload = json.loads(response.read().decode("utf-8"))
+    # Backfill several pages so older public uploads are discovered too.
+    # Five pages x 50 results = up to 250 matching videos per successful refresh.
+    items: list[dict] = []
+    page_token = ""
+    for _ in range(5):
+        query = {
+            "part": "snippet",
+            "type": "video",
+            "order": "date",
+            "maxResults": "50",
+            "q": '"Brhn Nysa" | BrhnNysa | #BrhnNysa | #brhnnysa | #heisbrhn | heisbrhn',
+            "key": YOUTUBE_API_KEY,
+        }
+        if page_token:
+            query["pageToken"] = page_token
+        params = urllib.parse.urlencode(query)
+        request = urllib.request.Request(
+            "https://www.googleapis.com/youtube/v3/search?" + params,
+            headers={"Accept": "application/json", "User-Agent": "BrhnNysaWebsiteNews/1.0"},
+        )
+        with urllib.request.urlopen(request, timeout=30) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+        items.extend(payload.get("items", []))
+        page_token = str(payload.get("nextPageToken") or "")
+        if not page_token:
+            break
 
     results: list[tuple[float, dict[str, str]]] = []
-    for item in payload.get("items", []):
+    for item in items:
         video_id = str((item.get("id") or {}).get("videoId") or "").strip()
         snippet = item.get("snippet") or {}
         channel_id = str(snippet.get("channelId") or "")
@@ -288,16 +300,16 @@ def main() -> None:
                 unavailable_sources.add(source)
                 print(f"Skipping {source}: next check in about {int((interval - elapsed) / 60)} minutes (rate-limit protection).")
                 continue
-        source_checked_at[source] = now.isoformat()
         try:
             feed_posts = fetch_feed(source, feed_url)
             if not feed_posts:
                 raise RuntimeError("feed returned no posts")
             sortable.extend(feed_posts)
+            source_checked_at[source] = now.isoformat()
             print(f"Loaded {len(feed_posts)} {source} posts")
         except Exception as error:
             unavailable_sources.add(source)
-            print(f"WARNING: Could not load {source} feed: {error}; keeping its previous posts.")
+            print(f"WARNING: Could not load {source} feed: {error}; keeping its previous posts and retrying on the next run.")
 
     # Search public YouTube videos mentioning Brhn Nysa. The six-hour
     # interval keeps YouTube search quota usage low (one search call per check).
@@ -312,14 +324,14 @@ def main() -> None:
         except (TypeError, ValueError):
             should_check_mentions = True
     if should_check_mentions:
-        source_checked_at[mention_source] = now.isoformat()
         try:
             mention_posts = fetch_youtube_mentions()
             sortable.extend(mention_posts)
-            print(f"Loaded {len(mention_posts)} public YouTube mention videos")
+            source_checked_at[mention_source] = now.isoformat()
+            print(f"Loaded {len(mention_posts)} public YouTube mention videos across the available search pages")
         except Exception as error:
             unavailable_sources.add(mention_source)
-            print(f"WARNING: Could not load YouTube mentions: {error}; keeping previous mentions.")
+            print(f"WARNING: Could not load YouTube mentions: {error}; keeping previous mentions and retrying on the next run.")
     else:
         unavailable_sources.add(mention_source)
         print("Skipping YouTube Mentions: six-hour quota-protection interval has not elapsed.")
