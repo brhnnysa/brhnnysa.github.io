@@ -20,6 +20,7 @@ FEEDS = [
     ("YouTube Shorts", "https://www.youtube.com/feeds/videos.xml?playlist_id=UUSHNfMS_6zj6fZCWA5rKfkaxw"),
     ("TikTok", "https://openrss.org/feed/www.tiktok.com/@brhnnysa"),
     ("Instagram", "https://openrss.org/feed/www.instagram.com/heisbrhn"),
+    ("Telegram", "https://rsshub.rssforever.com/telegram/channel/brhnnysa"),
 ]
 OUTPUT = Path("data/news.json")
 MAX_POSTS = 50
