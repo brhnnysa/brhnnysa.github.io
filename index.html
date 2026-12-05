@@ -2032,6 +2032,31 @@ body {
     width: 100%;
 }
 
+/* Animated dots while the automatic event feed is loading. */
+#events-container .events-loading {
+    display:block;
+    width:100%;
+    text-align:center;
+}
+.events-loading-dots {
+    display:inline-flex;
+    margin-left:2px;
+}
+.events-loading-dots span {
+    display:inline-block;
+    animation:brhn-event-loading-dot 1.2s infinite ease-in-out;
+}
+.events-loading-dots span:nth-child(2) { animation-delay:.2s; }
+.events-loading-dots span:nth-child(3) { animation-delay:.4s; }
+@keyframes brhn-event-loading-dot {
+    0%,20% { opacity:.2; transform:translateY(0); }
+    50% { opacity:1; transform:translateY(-2px); }
+    80%,100% { opacity:.2; transform:translateY(0); }
+}
+@media(prefers-reduced-motion:reduce) {
+    .events-loading-dots span { animation:none; opacity:1; }
+}
+
 .event-card {
     box-sizing: border-box;
 }
@@ -2067,9 +2092,9 @@ body {
         <p>UPCOMING EVENTS &amp; TOUR DATES</p>
     </div>
 
-    <div id="events-container">
-        <div class="message">
-            Loading upcoming events...
+    <div id="events-container" aria-live="polite">
+        <div class="message events-loading">
+            Loading upcoming events<span class="events-loading-dots" aria-hidden="true"><span>.</span><span>.</span><span>.</span></span>
         </div>
     </div>
 
@@ -2089,7 +2114,7 @@ body {
   const TICKET_URL = "https://www.techmore.ng/event/brhnnysa/profile/";
   const ARTIST_PROFILE_URL = "https://www.bandsintown.com/a/15666367-brhn-nysa";
   const container = document.getElementById("events-container");
-  let lastEventKey = "";
+  let lastEventKey = null;
   let requestInProgress = false;
 
   function formatDate(date) {
@@ -2299,7 +2324,7 @@ body {
         lastEventKey = key;
         const cards = upcoming.map(event => makeCard(event, eventPageById.get(String(event.id)))).filter(Boolean);
         if (cards.length) container.replaceChildren(...cards);
-        else showMessage("No upcoming events are listed on Bandsintown right now. Add your next show to your Bandsintown artist page and it will appear here automatically.");
+        else showMessage("There's no upcoming events yet.");
       }
       updateCountdowns();
     } catch (error) {
