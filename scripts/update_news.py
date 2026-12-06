@@ -250,7 +250,7 @@ class TelegramChannelParser(HTMLParser):
             if raw_id and "/" not in raw_id:
                 raw_id = "brhnnysa/" + raw_id
             if raw_id.startswith("brhnnysa/"):
-                text = re.sub(r"\\s+", " ", " ".join(self.text_parts)).strip()
+                text = re.sub(r"\s+", " ", " ".join(self.text_parts)).strip()
                 date_value = self.current.get("datetime", "")
                 date_label, timestamp = parse_date(date_value)
                 image_url = self.current.get("image", "")
