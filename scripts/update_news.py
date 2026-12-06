@@ -24,7 +24,7 @@ FEEDS = [
 OUTPUT = Path("data/news.json")
 MAX_POSTS = 50
 # Social platforms throttle public feed bridges; check these less often than native feeds.
-SOURCE_MIN_INTERVAL_SECONDS = {"TikTok": 3600, "Instagram": 3600, "Telegram": 240, "YouTube Mentions": 21600}
+SOURCE_MIN_INTERVAL_SECONDS = {"TikTok": 3600, "Instagram": 3600, "Telegram": 0, "YouTube Mentions": 21600}
 YOUTUBE_API_KEY = os.environ.get("YOUTUBE_API_KEY", "").strip()
 YOUTUBE_CHANNEL_ID = "UCNfMS_6zj6fZCWA5rKfkaxw"
 
