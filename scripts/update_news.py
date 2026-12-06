@@ -182,11 +182,16 @@ def fetch_feed(source: str, feed_url: str) -> list[tuple[float, dict[str, str]]]
 
 class TelegramChannelParser(HTMLParser):
     """Extract public posts from Telegram's web channel preview."""
+    VOID_TAGS = {
+        "area", "base", "br", "col", "embed", "hr", "img", "input",
+        "link", "meta", "param", "source", "track", "wbr",
+    }
+
     def __init__(self) -> None:
         super().__init__()
         self.posts: list[tuple[float, dict[str, str]]] = []
         self.current: dict[str, str] | None = None
-        self.depth = 0
+        self.tag_stack: list[str] = []
         self.text_depth = 0
         self.text_parts: list[str] = []
 
@@ -196,18 +201,28 @@ class TelegramChannelParser(HTMLParser):
         if self.current is None:
             if tag == "div" and "tgme_widget_message" in classes:
                 self.current = {"post_id": values.get("data-post", "")}
-                self.depth = 1
+                self.tag_stack = ["div"]
+                self.text_depth = 0
                 self.text_parts = []
             return
-        self.depth += 1
+
+        if tag not in self.VOID_TAGS:
+            self.tag_stack.append(tag)
         if tag == "div" and "tgme_widget_message_text" in classes:
-            self.text_depth = self.depth
+            self.text_depth += 1
         if tag == "a" and "tgme_widget_message_date" in classes:
             self.current["date_href"] = values.get("href", "")
         if tag == "time" and values.get("datetime"):
             self.current["datetime"] = values["datetime"] or ""
         if tag == "img":
-            self.current.setdefault("image", values.get("src") or values.get("data-src") or "")
+            image = values.get("src") or values.get("data-src") or ""
+            if image:
+                self.current.setdefault("image", image)
+
+    def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        self.handle_starttag(tag, attrs)
+        if tag not in self.VOID_TAGS:
+            self.handle_endtag(tag)
 
     def handle_data(self, data: str) -> None:
         if self.current is not None and self.text_depth:
@@ -218,10 +233,16 @@ class TelegramChannelParser(HTMLParser):
     def handle_endtag(self, tag: str) -> None:
         if self.current is None:
             return
-        if self.text_depth == self.depth:
-            self.text_depth = 0
-        self.depth -= 1
-        if self.depth <= 0:
+        if tag == "div" and self.text_depth:
+            self.text_depth -= 1
+
+        # Pop through the matching open tag. This also tolerates minor
+        # malformed markup in Telegram's server-rendered preview.
+        if tag in self.tag_stack:
+            index = len(self.tag_stack) - 1 - self.tag_stack[::-1].index(tag)
+            del self.tag_stack[index:]
+
+        if not self.tag_stack:
             raw_id = self.current.get("post_id", "")
             if not raw_id:
                 href = self.current.get("date_href", "")
@@ -232,22 +253,22 @@ class TelegramChannelParser(HTMLParser):
                 text = re.sub(r"\\s+", " ", " ".join(self.text_parts)).strip()
                 date_value = self.current.get("datetime", "")
                 date_label, timestamp = parse_date(date_value)
-                if text:
+                image_url = self.current.get("image", "")
+                if text or image_url:
                     summary = text[:227].rsplit(" ", 1)[0] + "…" if len(text) > 230 else text
                     post = {
-                        "title": summary[:90] or "Brhn Nysa on Telegram",
+                        "title": (summary[:90] or "Brhn Nysa on Telegram"),
                         "url": "https://t.me/" + raw_id,
                         "published": date_label,
                         "published_at": datetime.fromtimestamp(timestamp, timezone.utc).isoformat() if timestamp else "",
                         "summary": summary,
                         "source": "Telegram",
                     }
-                    image_url = self.current.get("image", "")
                     if image_url.startswith("https://"):
                         post["image"] = image_url
                     self.posts.append((timestamp, post))
             self.current = None
-            self.depth = 0
+            self.tag_stack = []
             self.text_depth = 0
             self.text_parts = []
 
