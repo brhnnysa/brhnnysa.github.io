@@ -557,3 +557,5 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+# Keep scheduled YouTube mentions refresh triggerable after a stale-check reset.
