@@ -405,11 +405,15 @@ def main() -> None:
     sortable: list[tuple[float, dict[str, str]]] = []
     unavailable_sources: set[str] = set()
     source_checked_at: dict[str, str] = {}
+    source_attempted_at: dict[str, str] = {}
+    previous_updated_at = ""
     previous_posts: list[dict[str, str]] = []
     if OUTPUT.exists():
         try:
             previous = json.loads(OUTPUT.read_text(encoding="utf-8"))
             source_checked_at = previous.get("source_checked_at", {}) if isinstance(previous.get("source_checked_at", {}), dict) else {}
+            source_attempted_at = previous.get("source_attempted_at", {}) if isinstance(previous.get("source_attempted_at", {}), dict) else {}
+            previous_updated_at = str(previous.get("updated_at", ""))
             previous_posts = [
                 post for post in previous.get("posts", [])
                 if isinstance(post, dict) and post.get("url") and not is_fake_event_video(post)
@@ -419,6 +423,21 @@ def main() -> None:
 
     now = datetime.now(timezone.utc)
     for source, feed_url in FEEDS:
+        # OpenRSS can rate-limit a failed Instagram/TikTok request. Record every
+        # attempt, not only successful fetches, so the five-minute workflow
+        # does not hammer a blocked feed on every run.
+        retry_interval = 3600 if source in {"Instagram", "TikTok"} else 0
+        previous_attempt = source_attempted_at.get(source, "") or previous_updated_at
+        if retry_interval and previous_attempt:
+            try:
+                elapsed = (now - datetime.fromisoformat(previous_attempt.replace("Z", "+00:00"))).total_seconds()
+            except (TypeError, ValueError):
+                elapsed = retry_interval
+            if elapsed < retry_interval:
+                unavailable_sources.add(source)
+                print(f"Skipping {source}: retry cooldown has about {int((retry_interval - elapsed) / 60)} minutes remaining.")
+                continue
+
         interval = SOURCE_MIN_INTERVAL_SECONDS.get(source, 0)
         previous_check = source_checked_at.get(source, "")
         if interval and previous_check:
@@ -430,6 +449,7 @@ def main() -> None:
                 unavailable_sources.add(source)
                 print(f"Skipping {source}: next check in about {int((interval - elapsed) / 60)} minutes (rate-limit protection).")
                 continue
+        source_attempted_at[source] = now.isoformat()
         try:
             feed_posts = fetch_feed(source, feed_url)
             if not feed_posts:
@@ -524,6 +544,7 @@ def main() -> None:
         json.dumps(
             {"sources": [url for _, url in FEEDS] + ["https://t.me/brhnnysa"],
              "source_checked_at": source_checked_at,
+             "source_attempted_at": source_attempted_at,
              "updated_at": datetime.now(timezone.utc).isoformat(),
              "posts": posts},
             ensure_ascii=False,
