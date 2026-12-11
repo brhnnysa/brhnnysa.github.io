@@ -1169,8 +1169,10 @@ Stream & download anywhere.    </p>
       const key=releaseKey(song.title);
       soundCloudKeys.add(key);
       const apple=appleByKey.get(key);
-      // Older releases keep their SoundCloud dates; Apple takes over from Leals Talk onward.
-      if(!apple||lealsTalkIndex<0||index>lealsTalkIndex)return song;
+      // Apple is authoritative whenever it lists a track. Otherwise retain
+      // SoundCloud's date while waiting up to seven days and afterward for
+      // independent SoundCloud-only releases.
+      if(!apple)return song;
       return {
         ...song,
         releaseDate:apple.releaseDate,
