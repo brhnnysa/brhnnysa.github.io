@@ -3992,5 +3992,90 @@ document.addEventListener('keydown', function(event) {
   }
 }
 </style>
+
+<style id="brhn-mobile-video-title-marquee">
+/* On phones, show each complete video title in a smooth horizontal marquee. */
+@media (max-width:700px) {
+  .video-section .video-info h3 {
+    display:block !important;
+    width:100% !important;
+    max-width:100% !important;
+    min-width:0 !important;
+    overflow:hidden !important;
+    white-space:nowrap !important;
+    text-overflow:clip !important;
+    position:relative;
+  }
+  .video-section .video-info h3 .brhn-video-title-marquee-text {
+    display:inline-block;
+    width:max-content;
+    max-width:none;
+    white-space:nowrap;
+    transform:translateX(0);
+  }
+  .video-section.brhn-video-titles-active .video-info h3.brhn-title-overflow .brhn-video-title-marquee-text {
+    animation:brhn-video-title-marquee var(--brhn-title-duration,7s) ease-in-out infinite alternate;
+  }
+  @keyframes brhn-video-title-marquee {
+    0%,12% { transform:translateX(0); }
+    88%,100% { transform:translateX(calc(-1 * var(--brhn-title-distance,0px))); }
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  @media (max-width:700px) {
+    .video-section .video-info h3 { white-space:normal !important; overflow:visible !important; }
+    .video-section .video-info h3 .brhn-video-title-marquee-text { white-space:normal; }
+  }
+}
+</style>
+<script id="brhn-mobile-video-title-marquee">
+(function () {
+  const section = document.querySelector('.video-section');
+  if (!section) return;
+  const headings = Array.from(section.querySelectorAll('.video-info h3'));
+  if (!headings.length) return;
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reducedMotion) return;
+
+  function prepareTitles() {
+    if (window.matchMedia('(min-width:701px)').matches) return;
+    headings.forEach(function (heading) {
+      if (!heading.querySelector('.brhn-video-title-marquee-text')) {
+        const text = document.createElement('span');
+        text.className = 'brhn-video-title-marquee-text';
+        text.textContent = heading.textContent.trim();
+        heading.textContent = '';
+        heading.appendChild(text);
+      }
+      const text = heading.querySelector('.brhn-video-title-marquee-text');
+      const distance = Math.max(0, text.scrollWidth - heading.clientWidth);
+      heading.classList.toggle('brhn-title-overflow', distance > 2);
+      if (distance > 2) {
+        heading.style.setProperty('--brhn-title-distance', distance + 'px');
+        heading.style.setProperty('--brhn-title-duration', Math.max(5, distance / 24 + 2) + 's');
+      } else {
+        heading.style.removeProperty('--brhn-title-distance');
+        heading.style.removeProperty('--brhn-title-duration');
+      }
+    });
+  }
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        section.classList.toggle('brhn-video-titles-active', entry.isIntersecting);
+      });
+    }, { threshold: 0.08 });
+    observer.observe(section);
+  } else {
+    section.classList.add('brhn-video-titles-active');
+  }
+
+  prepareTitles();
+  window.addEventListener('resize', prepareTitles, { passive: true });
+  window.addEventListener('load', prepareTitles, { once: true });
+})();
+</script>
+
 </body>
 </html>
