@@ -3980,124 +3980,94 @@ document.addEventListener('keydown', function(event) {
   border:0 !important;
 }
 </style>
-<style id="brhn-mobile-video-title-single-line">
-/* Keep video titles on one line on phones only; truncate neatly if needed. */
-@media (max-width: 700px) {
-  .video-section .video-info h3 {
-    white-space: nowrap !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
-    min-width: 0 !important;
-    max-width: 100% !important;
-  }
-}
-</style>
-
 <style id="brhn-mobile-video-title-marquee">
-/* On phones, show each complete video title in a smooth horizontal marquee. */
 @media (max-width:700px) {
-  .video-section .video-info h3 {
-    display:block !important;
-    width:100% !important;
-    max-width:100% !important;
-    min-width:0 !important;
-    overflow:hidden !important;
-    white-space:nowrap !important;
-    text-overflow:clip !important;
-    position:relative;
+  .video-section .video-info h3.brhn-video-title {
+    display:block !important; width:100% !important; max-width:100% !important;
+    min-width:0 !important; overflow:hidden !important; white-space:nowrap !important;
+    text-overflow:clip !important; position:relative !important;
   }
   .video-section .video-info h3 .brhn-video-title-marquee-text {
-    display:inline-block;
-    width:max-content;
-    max-width:none;
-    white-space:nowrap;
-    transform:translateX(0);
-  }
-  .video-section.brhn-video-titles-active .video-info h3.brhn-title-overflow .brhn-video-title-marquee-text {
-    animation:brhn-video-title-marquee var(--brhn-title-duration,7s) ease-in-out infinite alternate;
-  }
-  @keyframes brhn-video-title-marquee {
-    0%,12% { transform:translateX(0); }
-    88%,100% { transform:translateX(calc(-1 * var(--brhn-title-distance,0px))); }
-  }
-}
-@media (prefers-reduced-motion:reduce) {
-  @media (max-width:700px) {
-    .video-section .video-info h3 { white-space:normal !important; overflow:visible !important; }
-    .video-section .video-info h3 .brhn-video-title-marquee-text { white-space:normal; }
+    display:inline-block !important; width:max-content !important; max-width:none !important;
+    white-space:nowrap !important; will-change:transform;
   }
 }
 </style>
 <script id="brhn-mobile-video-title-marquee">
 (function () {
-  function initVideoTitleMarquee() {
+  function setup() {
     const section = document.querySelector('.video-section');
     if (!section) return;
-    const headings = Array.from(section.querySelectorAll('.video-info h3'));
-    if (!headings.length) return;
-    const animations = new Map();
-    let active = false;
+    const activeAnimations = new Map();
+    let sectionVisible = false;
 
-    function measureAndAnimate() {
+    function prepareTitles() {
       if (!window.matchMedia('(max-width:700px)').matches) {
-        animations.forEach(function (animation) { animation.cancel(); });
-        animations.clear();
+        activeAnimations.forEach(a => a.cancel());
+        activeAnimations.clear();
         return;
       }
-      headings.forEach(function (heading) {
-        let text = heading.querySelector('.brhn-video-title-marquee-text');
-        if (!text) {
-          text = document.createElement('span');
-          text.className = 'brhn-video-title-marquee-text';
-          text.textContent = heading.textContent.trim();
-          heading.textContent = '';
-          heading.appendChild(text);
+      section.querySelectorAll('.video-info h3').forEach(heading => {
+        if (heading.dataset.brhnTitlePrepared === '1') return;
+        let original = heading.textContent.trim().replace(/\s+/g, ' ');
+        // Only remove the artist-name prefix from titles explicitly marked as Official Music Video.
+        if (/\(\s*official\s+music\s+video\s*\)/i.test(original)) {
+          original = original.replace(/^Brhn\s+Nysa\s*[-–—:|]\s*/i, '');
         }
-        const previous = animations.get(text);
-        if (previous) previous.cancel();
-        const distance = Math.ceil(text.getBoundingClientRect().width - heading.getBoundingClientRect().width);
-        if (distance <= 2) {
-          animations.delete(text);
-          return;
-        }
-        if (active && typeof text.animate === 'function') {
-          const duration = Math.max(6500, distance * 65);
-          const animation = text.animate(
-            [{ transform: 'translateX(0px)' }, { transform: 'translateX(-' + distance + 'px)' }],
-            { duration: duration, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out' }
-          );
-          animations.set(text, animation);
-        }
+        heading.textContent = '';
+        const span = document.createElement('span');
+        span.className = 'brhn-video-title-marquee-text';
+        span.textContent = original;
+        heading.appendChild(span);
+        heading.dataset.brhnTitlePrepared = '1';
+        heading.classList.add('brhn-video-title');
+      });
+      requestAnimationFrame(runTitles);
+    }
+
+    function runTitles() {
+      if (!window.matchMedia('(max-width:700px)').matches) return;
+      section.querySelectorAll('.video-info h3.brhn-video-title').forEach(heading => {
+        const span = heading.querySelector('.brhn-video-title-marquee-text');
+        if (!span) return;
+        const old = activeAnimations.get(span);
+        if (old) { old.cancel(); activeAnimations.delete(span); }
+        const overflow = Math.ceil(span.scrollWidth - heading.clientWidth);
+        if (overflow <= 3 || !sectionVisible || !span.animate) return;
+        const duration = Math.max(7000, overflow * 55);
+        const animation = span.animate(
+          [{ transform:'translateX(0)' }, { transform:'translateX(-' + overflow + 'px)' }],
+          { duration, iterations:Infinity, direction:'alternate', easing:'linear' }
+        );
+        activeAnimations.set(span, animation);
       });
     }
 
     if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver(function (entries) {
-        active = entries.some(function (entry) { return entry.isIntersecting; });
-        if (active) {
-          requestAnimationFrame(measureAndAnimate);
-        } else {
-          animations.forEach(function (animation) { animation.pause(); });
-        }
-      }, { threshold: 0.01 });
+      const observer = new IntersectionObserver(entries => {
+        sectionVisible = entries.some(entry => entry.isIntersecting);
+        if (sectionVisible) runTitles();
+        else activeAnimations.forEach(animation => animation.pause());
+      }, { threshold:0.01 });
       observer.observe(section);
     } else {
-      active = true;
+      sectionVisible = true;
     }
 
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(function () { requestAnimationFrame(measureAndAnimate); });
-    } else {
-      requestAnimationFrame(measureAndAnimate);
-    }
-    window.addEventListener('resize', function () { requestAnimationFrame(measureAndAnimate); }, { passive: true });
-    window.addEventListener('load', function () { requestAnimationFrame(measureAndAnimate); }, { once: true });
+    prepareTitles();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => runTitles());
+    window.addEventListener('resize', () => {
+      activeAnimations.forEach(a => a.cancel());
+      activeAnimations.clear();
+      runTitles();
+    }, { passive:true });
+
+    // Also catch video cards/titles added or refreshed after page load.
+    const mutationObserver = new MutationObserver(() => prepareTitles());
+    mutationObserver.observe(section, { childList:true, subtree:true, characterData:true });
   }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initVideoTitleMarquee, { once: true });
-  } else {
-    initVideoTitleMarquee();
-  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setup, { once:true });
+  else setup();
 })();
 </script>
 
