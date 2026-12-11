@@ -1829,7 +1829,7 @@ track.addEventListener("click", event => {
                 const published = new Date(video.publishedAt);
                 date.textContent = Number.isNaN(published.getTime())
                     ? video.publishedAt
-                    : published.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+                    : published.getFullYear().toString();
             } else {
                 date.textContent = "Brhn Nysa";
             }
