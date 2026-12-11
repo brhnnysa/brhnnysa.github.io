@@ -451,34 +451,32 @@ document.addEventListener('DOMContentLoaded', function () {
   const percent = document.getElementById('intro-percent');
   const site = document.getElementById('main-site');
 
-  // Exact displayed milestones and deliberate pauses.
-  const sequence = [
-    { value: 10, hold: 3000 },
-    { value: 27, hold: 2000 },
-    { value: 33, hold: 2000 },
-    { value: 48, hold: 3000 },
-    { value: 77, hold: 1700 },
-    { value: 91, hold: 1700 },
-    { value: 100, hold: 2200 }
-  ];
+  // Smooth, continuous count from 0 to 100 — no fixed percentage stops.
+  const duration = 4200;
+  const startTime = performance.now();
 
-  function showStep(index) {
-    const step = sequence[index];
-    percent.textContent = step.value + '%';
+  percent.textContent = '0%';
 
-    window.setTimeout(function () {
-      if (index + 1 < sequence.length) {
-        showStep(index + 1);
-      } else {
+  function countUp(now) {
+    const progress = Math.min((now - startTime) / duration, 1);
+    // Smooth ease-out, with every percentage displayed along the way.
+    const eased = 1 - Math.pow(1 - progress, 2.2);
+    const value = Math.min(100, Math.floor(eased * 100));
+
+    percent.textContent = value + '%';
+
+    if (progress < 1) {
+      requestAnimationFrame(countUp);
+    } else {
+      percent.textContent = '100%';
+      window.setTimeout(function () {
         overlay.classList.add('is-hidden');
         site.classList.add('is-loaded');
-      }
-    }, step.hold);
+      }, 350);
+    }
   }
 
-  window.setTimeout(function () {
-    showStep(0);
-  }, 3000);
+  requestAnimationFrame(countUp);
 });</script>
 <!-- Main Black Theme Site Container -->
 <div id="main-site">
