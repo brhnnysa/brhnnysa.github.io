@@ -146,15 +146,20 @@ def merge_catalogues(soundcloud: list[dict], apple: list[dict]) -> list[dict]:
         key = release_key(song.get("title"))
         sc_keys.add(key)
         track = apple_by_key.get(key)
-        # Keep legacy dates unchanged; Apple supplies official dates from Leals Talk onward.
-        if track and leals_index >= 0 and index <= leals_index:
+        # Apple is authoritative whenever it lists the track. If it does not,
+        # retain SoundCloud's publication date during the 7-day catalogue wait
+        # and keep that SoundCloud date afterward for independent releases.
+        if track:
             song = {
                 **song,
                 "releaseDate": track["releaseDate"],
-                "artwork": song.get("artwork") or track.get("artwork", ""),
+                "dateSource": "apple",
                 "appleReleaseDetails": track,
+                "artwork": song.get("artwork") or track.get("artwork", ""),
                 "links": {**song.get("links", {}), "applemusic": track.get("appleMusic", "")},
             }
+        else:
+            song = {**song, "dateSource": "soundcloud"}
         merged.append(song)
 
     leals_apple = apple_by_key.get("leals talk")
