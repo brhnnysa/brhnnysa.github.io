@@ -1164,11 +1164,13 @@ Stream & download anywhere.    </p>
     const soundCloudReleases=soundCloudData&&Array.isArray(soundCloudData.releases)?soundCloudData.releases:[];
     const appleByKey=new Map(appleTracks.map(track=>[releaseKey(track.title),track]));
     const soundCloudKeys=new Set();
-    const merged=soundCloudReleases.map(song=>{
+    const lealsTalkIndex=soundCloudReleases.findIndex(song=>releaseKey(song.title)==='leals talk');
+    const merged=soundCloudReleases.map((song,index)=>{
       const key=releaseKey(song.title);
       soundCloudKeys.add(key);
       const apple=appleByKey.get(key);
-      if(!apple)return song;
+      // Older releases keep their SoundCloud dates; Apple takes over from Leals Talk onward.
+      if(!apple||lealsTalkIndex<0||index>lealsTalkIndex)return song;
       return {
         ...song,
         releaseDate:apple.releaseDate,
@@ -1191,7 +1193,7 @@ Stream & download anywhere.    </p>
       const key=releaseKey(track.title);
       if(!key||soundCloudKeys.has(key))return;
       const released=new Date(track.releaseDate);
-      if(boundaryDate&&(!Number.isFinite(released.getTime())||released<boundaryDate))return;
+      if(!boundaryDate||!Number.isFinite(released.getTime())||released<boundaryDate)return;
       merged.push({
         id:'apple:'+String(track.trackId||key),
         title:track.title,
