@@ -447,23 +447,47 @@ document.addEventListener('DOMContentLoaded', function () {
   const percent = document.getElementById('intro-percent');
   const site = document.getElementById('main-site');
   const steps = [
-    { value: 10, delay: 0 },
-    { value: 27, delay: 2500 },
-    { value: 44, delay: 5500 },
-    { value: 88, delay: 9000 },
-    { value: 100, delay: 11500 }
+    { value: 10, duration: 2500 },
+    { value: 27, duration: 3000 },
+    { value: 44, duration: 3500 },
+    { value: 88, duration: 2500 },
+    { value: 100, duration: 0 }
   ];
-  steps.forEach(function (step) {
-    window.setTimeout(function () {
-      percent.textContent = step.value + '%';
-      if (step.value === 100) {
+
+  window.setTimeout(function () {
+    percent.textContent = '10%';
+
+    function countToStep(index, fromValue) {
+      const step = steps[index];
+      if (!step) return;
+
+      if (step.duration === 0) {
+        percent.textContent = step.value + '%';
         window.setTimeout(function () {
           overlay.classList.add('is-hidden');
           site.classList.add('is-loaded');
         }, 1800);
+        return;
       }
-    }, step.delay + 3000);
-  });
+
+      const startTime = performance.now();
+      function updateCount(now) {
+        const progress = Math.min((now - startTime) / step.duration, 1);
+        const currentValue = Math.round(fromValue + (step.value - fromValue) * progress);
+        percent.textContent = currentValue + '%';
+
+        if (progress < 1) {
+          window.requestAnimationFrame(updateCount);
+        } else {
+          percent.textContent = step.value + '%';
+          countToStep(index + 1, step.value);
+        }
+      }
+      window.requestAnimationFrame(updateCount);
+    }
+
+    countToStep(1, 10);
+  }, 3000);
 });
 </script>
 <!-- Main Black Theme Site Container -->
