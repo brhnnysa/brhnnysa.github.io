@@ -19,12 +19,5 @@
     "type": "PLAYLIST",
     "src": "https://www.boomplay.com/embed/EQF1grGR6V3WCbeAyatoRcQa/PLAYLIST",
     "height": 600
-  },
-  {
-    "title": "Current Artist Pick",
-    "platform": "Boomplay",
-    "type": "MUSIC",
-    "src": "https://www.boomplay.com/embed/EQu27kYzR96vQA5pC7oxvEqW/MUSIC",
-    "height": 420
   }
 ]
