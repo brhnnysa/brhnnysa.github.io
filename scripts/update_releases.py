@@ -89,6 +89,10 @@ def soundcloud_releases() -> list[dict]:
                 artwork = match.group(1)
 
         clean_title = re.sub(r"\s+by\s+BRHN\s+NYSA\s*$", "", title, flags=re.I).strip()
+        # Playlists are collections, not individual music releases.
+        if re.search(r"\bplaylist\b", clean_title, flags=re.I):
+            print(f"Skipping SoundCloud playlist: {clean_title}")
+            continue
         releases.append({
             "id": guid or link.rstrip("/").split("/")[-1],
             "title": clean_title or title,
