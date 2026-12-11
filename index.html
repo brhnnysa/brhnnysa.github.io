@@ -1152,8 +1152,6 @@ Stream & download anywhere.    </p>
   }
   function releaseKey(title){
     return String(title||'').toLocaleLowerCase()
-      .replace(/\\([^)]*\\)/g,' ')
-      .replace(/\\[[^]]*\\]/g,' ')
       .replace(/[^a-z0-9]+/g,' ').trim();
   }
   Promise.allSettled([
