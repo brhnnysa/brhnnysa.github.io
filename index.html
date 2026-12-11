@@ -451,40 +451,34 @@ document.addEventListener('DOMContentLoaded', function () {
   const percent = document.getElementById('intro-percent');
   const site = document.getElementById('main-site');
 
-  // A restrained, continuous count: no milestone jumps or repeated pauses.
-  const openingDelay = 3000;
-  const countDuration = 6800;
+  // Exact displayed milestones and deliberate pauses.
+  const sequence = [
+    { value: 10, hold: 1500 },
+    { value: 27, hold: 520 },
+    { value: 33, hold: 650 },
+    { value: 48, hold: 1600 },
+    { value: 77, hold: 480 },
+    { value: 91, hold: 700 },
+    { value: 100, hold: 900 }
+  ];
+
+  function showStep(index) {
+    const step = sequence[index];
+    percent.textContent = step.value + '%';
+
+    window.setTimeout(function () {
+      if (index + 1 < sequence.length) {
+        showStep(index + 1);
+      } else {
+        overlay.classList.add('is-hidden');
+        site.classList.add('is-loaded');
+      }
+    }, step.hold);
+  }
 
   window.setTimeout(function () {
-    const started = performance.now();
-    let lastValue = -1;
-
-    function animate(now) {
-      const progress = Math.min((now - started) / countDuration, 1);
-      // Gentle acceleration, a measured middle, then a soft landing.
-      const eased = progress < 0.62
-        ? 0.72 * Math.pow(progress / 0.62, 1.22)
-        : 0.72 + 0.28 * (1 - Math.pow(1 - (progress - 0.62) / 0.38, 1.65));
-      const value = Math.min(100, Math.floor(eased * 100));
-
-      if (value !== lastValue) {
-        percent.textContent = value + '%';
-        lastValue = value;
-      }
-
-      if (progress < 1) {
-        window.requestAnimationFrame(animate);
-      } else {
-        percent.textContent = '100%';
-        window.setTimeout(function () {
-          overlay.classList.add('is-hidden');
-          site.classList.add('is-loaded');
-        }, 650);
-      }
-    }
-
-    window.requestAnimationFrame(animate);
-  }, openingDelay);
+    showStep(0);
+  }, 3000);
 });</script>
 <!-- Main Black Theme Site Container -->
 <div id="main-site">
