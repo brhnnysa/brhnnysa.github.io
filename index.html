@@ -898,9 +898,15 @@ document.addEventListener('DOMContentLoaded', function () {
             var button=document.createElement('button');button.type='button';button.className='brhn-artist-pick-play';button.textContent='▶  PLAY';
             button.addEventListener('click',function(){
               dialogTitle.textContent=heading.textContent;
-              player.src=item.src;
-              if(typeof dialog.showModal==='function')dialog.showModal();
-              else window.open(item.src,'_blank','noopener');
+              if(typeof dialog.showModal==='function'){
+                player.removeAttribute('src');
+                dialog.showModal();
+                window.setTimeout(function(){
+                  if(dialog.open)player.src=item.src;
+                },1000);
+              } else {
+                window.setTimeout(function(){window.open(item.src,'_blank','noopener');},1000);
+              }
             });
             card.append(info,button);grid.appendChild(card);
           });
