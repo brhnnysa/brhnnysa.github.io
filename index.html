@@ -3981,5 +3981,17 @@ document.addEventListener('keydown', function(event) {
   border:0 !important;
 }
 </style>
+<style id="brhn-mobile-video-title-single-line">
+/* Keep video titles on one line on phones only; truncate neatly if needed. */
+@media (max-width: 700px) {
+  .video-section .video-info h3 {
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+}
+</style>
 </body>
 </html>
