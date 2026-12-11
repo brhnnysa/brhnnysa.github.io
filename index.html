@@ -190,7 +190,7 @@
         #intro-overlay {
             position: fixed; inset: 0; width: 100%; min-height: 100vh;
             display: flex; align-items: center; justify-content: center;
-            z-index: 99999; background: #080808; color: #fff;
+            z-index: 99999; background: transparent; color: #fff; pointer-events: none;
             text-align: center; padding: 24px;
             transition: opacity 1.8s ease, visibility 1.8s ease;
         }
@@ -459,20 +459,22 @@ document.addEventListener('DOMContentLoaded', function () {
 
   function countUp(now) {
     const progress = Math.min((now - startTime) / duration, 1);
-    // Smooth ease-out, with every percentage displayed along the way.
+    // The page itself gradually appears behind the continuously counting number.
     const eased = 1 - Math.pow(1 - progress, 2.2);
     const value = Math.min(100, Math.floor(eased * 100));
 
     percent.textContent = value + '%';
+    site.style.opacity = String(eased);
 
     if (progress < 1) {
       requestAnimationFrame(countUp);
     } else {
       percent.textContent = '100%';
+      site.style.opacity = '1';
+      site.classList.add('is-loaded');
       window.setTimeout(function () {
         overlay.classList.add('is-hidden');
-        site.classList.add('is-loaded');
-      }, 350);
+      }, 450);
     }
   }
 
