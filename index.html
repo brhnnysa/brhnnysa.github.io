@@ -439,36 +439,23 @@ img, iframe, video { max-width:100%; }
 <div id="intro-overlay" role="status" aria-live="polite">
   <div class="intro-content">
     <div class="intro-percent" id="intro-percent">10%</div>
-    <p class="intro-message" id="intro-message">Please wait...</p>
-    <div class="intro-progress" aria-hidden="true"><div class="intro-progress-fill" id="intro-progress-fill"></div></div>
   </div>
 </div>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
   const overlay = document.getElementById('intro-overlay');
   const percent = document.getElementById('intro-percent');
-  const message = document.getElementById('intro-message');
-  const fill = document.getElementById('intro-progress-fill');
   const site = document.getElementById('main-site');
   const steps = [
-    { value: 10, text: 'Please wait', delay: 0 },
-    { value: 27, text: 'Loading', dots: true, delay: 2500 },
-    { value: 44, text: 'Getting things ready for you.', delay: 5500 },
-    { value: 88, text: 'Almost there', dots: true, delay: 9000 },
-    { value: 100, text: '', delay: 11500 }
+    { value: 10, delay: 0 },
+    { value: 27, delay: 2500 },
+    { value: 44, delay: 5500 },
+    { value: 88, delay: 9000 },
+    { value: 100, delay: 11500 }
   ];
   steps.forEach(function (step) {
     window.setTimeout(function () {
       percent.textContent = step.value + '%';
-      message.textContent = step.text;
-      if (step.dots) {
-        const dots = document.createElement('span');
-        dots.className = 'loading-dots';
-        dots.setAttribute('aria-hidden', 'true');
-        dots.innerHTML = '<span>.</span><span>.</span><span>.</span>';
-        message.appendChild(dots);
-      }
-      fill.style.width = step.value + '%';
       if (step.value === 100) {
         window.setTimeout(function () {
           overlay.classList.add('is-hidden');
