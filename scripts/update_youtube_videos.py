@@ -60,6 +60,17 @@ def model_title(model: dict) -> str:
     return str(title).strip()
 
 
+def clean_song_title(raw_title: str) -> str:
+    """Keep the song/video title, removing artist prefixes and promotional labels."""
+    title = re.sub(r"^\\s*Brhn\\s*Nysa\\s*[-–—:|]*\\s*", "", raw_title, flags=re.I)
+    # Remove promotional video labels wherever they appear, including parenthetical forms.
+    title = re.sub(r"\\s*[([]?\\s*(?:official\\s+)?(?:music\\s+)?video\\s*[)\\]]?\\s*", " ", title, flags=re.I)
+    # Remove trailing promotional descriptions, hashtags and mentions.
+    title = re.split(r"\\s+(?:new song by|out now|watch now|#|@)", title, maxsplit=1, flags=re.I)[0]
+    title = re.sub(r"\\s+", " ", title).strip(" \\t-–—:|.,'\\"")
+    return title or raw_title.strip()
+
+
 def load_existing() -> dict[str, dict]:
     """Keep already-published titles/dates as a safe fallback if YouTube omits them."""
     try:
@@ -172,6 +183,7 @@ def main() -> None:
             or model_title(card_models[video_id])
             or str(previous.get("title") or "").strip()
         )
+        title = clean_song_title(title)
         if not title:
             print(f"Skipping {video_id}: YouTube supplied no title and no previous title exists.")
             continue
