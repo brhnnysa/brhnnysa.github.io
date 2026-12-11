@@ -31,7 +31,7 @@ jobs:
       - name: Install scraper dependency
         run: python -m pip install requests
 
-      - name: Refresh latest SoundCloud RSS releases
+      - name: Refresh SoundCloud RSS and Apple Music catalogue releases
         run: python scripts/update_releases.py
 
       - name: Commit feed when it changes
