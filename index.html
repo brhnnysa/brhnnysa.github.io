@@ -1120,22 +1120,29 @@ Stream & download anywhere.    </p>
   dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
   document.getElementById('brhn-release-prev').addEventListener('click',()=>rail.scrollBy({left:-rail.clientWidth*.75,behavior:'smooth'}));
   document.getElementById('brhn-release-next').addEventListener('click',()=>rail.scrollBy({left:rail.clientWidth*.75,behavior:'smooth'}));
-  // SoundCloud discovers new uploads; Apple's public catalogue supplies verified release dates.
-  // Use JSONP because Apple's iTunes Search API documents callback-based cross-site requests.
-  function loadAppleReleaseDates(){
+  // SoundCloud discovers uploads and provides the legacy dates. Apple supplies catalogue
+  // metadata for Leals Talk and newer releases; older entries keep their SoundCloud dates.
+  function loadAppleReleaseDetails(){
     return new Promise((resolve,reject)=>{
       const callbackName='brhnAppleReleaseLookup_'+Date.now();
       const script=document.createElement('script');
       const timeout=setTimeout(()=>{cleanup();reject(new Error('Apple catalogue timed out'));},12000);
       function cleanup(){clearTimeout(timeout);delete window[callbackName];script.remove();}
       window[callbackName]=payload=>{
-        const dates={};
+        const details={};
         (payload.results||[]).forEach(item=>{
           if(item.wrapperType!=='track'||!item.trackName||!item.releaseDate)return;
           const key=item.trackName.toLocaleLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
-          if(!dates[key]||String(item.releaseDate)<String(dates[key]))dates[key]=item.releaseDate;
+          details[key]={
+            title:item.trackName,
+            artist:item.artistName||'',
+            album:item.collectionName||'',
+            releaseDate:item.releaseDate,
+            artwork:item.artworkUrl100||'',
+            appleMusic:item.trackViewUrl||''
+          };
         });
-        cleanup();resolve(dates);
+        cleanup();resolve(details);
       };
       script.onerror=()=>{cleanup();reject(new Error('Apple catalogue unavailable'));};
       script.src='https://itunes.apple.com/lookup?id=6815074671&entity=song&limit=200&country=ng&callback='+callbackName;
@@ -1146,15 +1153,24 @@ Stream & download anywhere.    </p>
     .then(r=>{if(!r.ok)throw new Error('Feed unavailable');return r.json();})
     .then(async data=>{
       const releases=Array.isArray(data.releases)?data.releases:[];
-      try{
-        const appleDates=await loadAppleReleaseDates();
-        releases.forEach(song=>{
-          const key=String(song.title||'').toLocaleLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
-          // Never fall back to SoundCloud's upload timestamp as a release date.
-          song.releaseDate=appleDates[key]||null;
-        });
-      }catch(error){
-        releases.forEach(song=>{song.releaseDate=null;});
+      const lealsTalkIndex=releases.findIndex(song=>String(song.title||'').trim().toLowerCase()==='leals talk');
+      if(lealsTalkIndex>=0){
+        try{
+          const appleDetails=await loadAppleReleaseDetails();
+          releases.forEach((song,index)=>{
+            if(index>lealsTalkIndex)return; // Leals Mix playlist and older keep SoundCloud dates.
+            const key=String(song.title||'').toLocaleLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+            const match=appleDetails[key];
+            if(match){
+              song.releaseDate=match.releaseDate;
+              song.appleReleaseDetails=match;
+            }else{
+              song.releaseDate=null; // Do not show a SoundCloud upload date for new releases.
+            }
+          });
+        }catch(error){
+          releases.forEach((song,index)=>{if(index<=lealsTalkIndex)song.releaseDate=null;});
+        }
       }
       render(releases);
     })
