@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#0a0a0a"/>
 
 <!-- Website Description for Google -->
-<meta name="description" content="Brhn Nysa official website. Visit his official website for music, videos, tour dates,  News, latest releases, updates and more."/>
+<meta name="description" content="Brhn Nysa official website. Visit his official website for music, videos, tour dates,  News, releases, updates and more."/>
 
 <!-- Canonical Website Address -->
 <link rel="canonical" href="https://www.brhnnysa.com/"/>
@@ -26,14 +26,14 @@
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="Brhn Nysa"/>
 <meta property="og:title" content="Brhn Nysa | Official Website"/>
-<meta property="og:description" content="Official website of Brhn Nysa. Explore music, videos, tour dates, news, latest releases, updates and more."/>
+<meta property="og:description" content="Official website of Brhn Nysa. Explore music, videos, tour dates, news, releases, updates and more."/>
 <meta property="og:url" content="https://www.brhnnysa.com/"/>
 <meta property="og:image" content="/artist-headshot.jpg"/>
 
 <!-- Twitter / X Sharing Preview -->
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="Brhn Nysa | Official Website"/>
-<meta name="twitter:description" content="Official website of Brhn Nysa. Explore music, videos, tour dates, news, latest releases, updates and more."/>
+<meta name="twitter:description" content="Official website of Brhn Nysa. Explore music, videos, tour dates, news, releases, updates and more."/>
 <meta name="twitter:image" content="/artist-headshot.jpg"/>
 
 <!-- Structured Information for Google -->
@@ -962,11 +962,11 @@ Stream & download anywhere.    </p>
 
 <!-- Brhn Nysa AUTOMATIC MUSIC RELEASES -->
 <section id="brhn-auto-releases" class="latest-releases brhn-auto-releases" aria-labelledby="brhn-releases-title">
-  <h2 class="release-heading" id="brhn-releases-title">LATEST RELEASES</h2>
+  <h2 class="release-heading" id="brhn-releases-title">RELEASES</h2>
   <div class="release-carousel brhn-release-carousel">
     <button class="release-arrow" id="brhn-release-prev" type="button" aria-label="Previous releases">‹</button>
     <div class="release-track brhn-release-track" id="brhn-release-rail" aria-live="polite">
-      <p class="brhn-release-status">Loading the latest music…</p>
+      <p class="brhn-release-status">Loading music…</p>
     </div>
     <button class="release-arrow" id="brhn-release-next" type="button" aria-label="Next releases">›</button>
   </div>
@@ -1235,7 +1235,7 @@ Stream & download anywhere.    </p>
 
 <!-- Brhn Nysa AUTOMATIC ALBUMS -->
 <section id="brhn-auto-albums" class="brhn-auto-albums" aria-labelledby="brhn-albums-title">
-  <h2 id="brhn-albums-title" class="brhn-albums-heading">LATEST ALBUMS</h2>
+  <h2 id="brhn-albums-title" class="brhn-albums-heading">ALBUMS</h2>
   <div class="brhn-albums-carousel">
     <button class="brhn-albums-arrow" id="brhn-albums-prev" type="button" aria-label="Previous albums">‹</button>
     <div class="brhn-albums-track" id="brhn-albums-rail" aria-live="polite">
@@ -1581,7 +1581,7 @@ Stream & download anywhere.    </p>
 </style>
 
 <section class="video-section">
-    <h2 class="video-heading">LATEST VIDEOS</h2>
+    <h2 class="video-heading">VIDEOS</h2>
     <div class="video-carousel">
         <button aria-label="Previous videos" class="video-arrow prev">❮</button>
 
@@ -1595,7 +1595,7 @@ Stream & download anywhere.    </p>
                     <button type="button" aria-label="Play video" class="play-button">▶</button>
                 </div>
                 <div class="video-info">
-                    <h3>My Darling (Official Music Video)</h3>
+                    <h3>My Darling</h3>
                     <p>2026</p>
                     <button type="button" class="brhn-watch-now video-watch-now">WATCH NOW</button>
                     <button type="button" class="brhn-watch-now video-watch-now">WATCH NOW</button>
@@ -1611,7 +1611,7 @@ Stream & download anywhere.    </p>
                     <button type="button" aria-label="Play video" class="play-button">▶</button>
                 </div>
                 <div class="video-info">
-                    <h3>Khadija (Official Music Video)</h3>
+                    <h3>Khadija</h3>
                     <p>2026</p>
                 </div>
             </div>
@@ -1624,7 +1624,7 @@ Stream & download anywhere.    </p>
                     <button type="button" aria-label="Play video" class="play-button">▶</button>
                 </div>
                 <div class="video-info">
-                    <h3>Ass Niggas (Official Music Video)</h3>
+                    <h3>Ass Niggas</h3>
                     <p>2026</p>
                 </div>
             </div>
@@ -1637,7 +1637,7 @@ Stream & download anywhere.    </p>
                     <button type="button" aria-label="Play video" class="play-button">▶</button>
                 </div>
                 <div class="video-info">
-                    <h3>Cry (Official Music Video)</h3>
+                    <h3>Cry</h3>
                     <p>2025</p>
                     <button type="button" class="brhn-watch-now video-watch-now">WATCH NOW</button>
                 </div>
@@ -1928,7 +1928,11 @@ track.addEventListener("click", event => {
             const info = document.createElement("div");
             info.className = "video-info";
             const title = document.createElement("h3");
-            title.textContent = video.title.replace(/brhn\\s*nysa/gi, "Brhn Nysa").replace(/brhnnysa/gi, "Brhn Nysa");
+            title.textContent = video.title
+                .replace(/^\\s*Brhn\\s*Nysa\\s*[-–—:|]*\\s*/i, "")
+                .replace(/\\s*[-–—|:]?\\s*(?:\\(|\\[)?(?:official\\s+)?(?:music\\s+)?video(?:\\)|\\])?\\s*$/i, "")
+                .replace(/\\s*(?:#brhnnysa|#brhn|@brhnnysa).*$/i, "")
+                .replace(/\\s+/g, " ").trim();
             const date = document.createElement("p");
             if (video.publishedAt) {
                 const published = new Date(video.publishedAt);
@@ -2474,7 +2478,7 @@ body {
 
 <section class="brhn-news-section" id="brhn-news" aria-labelledby="brhn-news-title">
   <div class="brhn-news-heading">
-    <h2 id="brhn-news-title">LATEST UPDATES</h2>
+    <h2 id="brhn-news-title">UPDATES</h2>
   </div>
   <div class="brhn-news-track" id="brhn-news-track" aria-live="polite">
     <div class="brhn-news-empty">News updates will appear here when you publish on Substack or Blogger.</div>
