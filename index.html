@@ -1120,9 +1120,44 @@ Stream & download anywhere.    </p>
   dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
   document.getElementById('brhn-release-prev').addEventListener('click',()=>rail.scrollBy({left:-rail.clientWidth*.75,behavior:'smooth'}));
   document.getElementById('brhn-release-next').addEventListener('click',()=>rail.scrollBy({left:rail.clientWidth*.75,behavior:'smooth'}));
+  // SoundCloud discovers new uploads; Apple's public catalogue supplies verified release dates.
+  // Use JSONP because Apple's iTunes Search API documents callback-based cross-site requests.
+  function loadAppleReleaseDates(){
+    return new Promise((resolve,reject)=>{
+      const callbackName='brhnAppleReleaseLookup_'+Date.now();
+      const script=document.createElement('script');
+      const timeout=setTimeout(()=>{cleanup();reject(new Error('Apple catalogue timed out'));},12000);
+      function cleanup(){clearTimeout(timeout);delete window[callbackName];script.remove();}
+      window[callbackName]=payload=>{
+        const dates={};
+        (payload.results||[]).forEach(item=>{
+          if(item.wrapperType!=='track'||!item.trackName||!item.releaseDate)return;
+          const key=item.trackName.toLocaleLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+          if(!dates[key]||String(item.releaseDate)<String(dates[key]))dates[key]=item.releaseDate;
+        });
+        cleanup();resolve(dates);
+      };
+      script.onerror=()=>{cleanup();reject(new Error('Apple catalogue unavailable'));};
+      script.src='https://itunes.apple.com/lookup?id=6815074671&entity=song&limit=200&country=ng&callback='+callbackName;
+      document.head.appendChild(script);
+    });
+  }
   fetch('./data/releases.json?updated='+Date.now(),{cache:'no-store'})
     .then(r=>{if(!r.ok)throw new Error('Feed unavailable');return r.json();})
-    .then(data=>render(Array.isArray(data.releases)?data.releases:[]))
+    .then(async data=>{
+      const releases=Array.isArray(data.releases)?data.releases:[];
+      try{
+        const appleDates=await loadAppleReleaseDates();
+        releases.forEach(song=>{
+          const key=String(song.title||'').toLocaleLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+          // Never fall back to SoundCloud's upload timestamp as a release date.
+          song.releaseDate=appleDates[key]||null;
+        });
+      }catch(error){
+        releases.forEach(song=>{song.releaseDate=null;});
+      }
+      render(releases);
+    })
     .catch(()=>{const p=document.createElement('p');p.className='brhn-release-status';p.textContent='Music releases are temporarily unavailable. Please check again soon.';rail.replaceChildren(p);});
 })();
 </script>
