@@ -1929,10 +1929,10 @@ track.addEventListener("click", event => {
             info.className = "video-info";
             const title = document.createElement("h3");
             title.textContent = video.title
-                .replace(/^\\s*Brhn\\s*Nysa\\s*[-–—:|]*\\s*/i, "")
-                .replace(/\\s*[-–—|:]?\\s*(?:\\(|\\[)?(?:official\\s+)?(?:music\\s+)?video(?:\\)|\\])?\\s*$/i, "")
-                .replace(/\\s*(?:#brhnnysa|#brhn|@brhnnysa).*$/i, "")
-                .replace(/\\s+/g, " ").trim();
+                .replace(/^\s*Brhn\s*Nysa\s*[-–—:|]*\s*/i, "")
+                .replace(/\s*[-–—|:]?\s*(?:\(|\[)?(?:official\s+)?(?:music\s+)?video(?:\)|\])?\s*$/i, "")
+                .replace(/\s*(?:#brhnnysa|#brhn|@brhnnysa).*$/i, "")
+                .replace(/\s+/g, " ").trim();
             const date = document.createElement("p");
             if (video.publishedAt) {
                 const published = new Date(video.publishedAt);
