@@ -192,7 +192,7 @@
             display: flex; align-items: center; justify-content: center;
             z-index: 99999; background: #080808; color: #fff;
             text-align: center; padding: 24px;
-            transition: opacity .8s ease, visibility .8s ease;
+            transition: opacity 1.8s ease, visibility 1.8s ease;
         }
         #intro-overlay.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
         .intro-content { width: min(440px, 100%); }
@@ -448,10 +448,10 @@ document.addEventListener('DOMContentLoaded', function () {
   const site = document.getElementById('main-site');
 
   const milestones = [
-    { value: 27, tick: 28, pause: 420 },
-    { value: 44, tick: 24, pause: 420 },
-    { value: 88, tick: 18, pause: 420 },
-    { value: 100, tick: 22, pause: 0 }
+    { value: 27, tick: 55, pause: 750 },
+    { value: 44, tick: 55, pause: 750 },
+    { value: 88, tick: 55, pause: 750 },
+    { value: 100, tick: 65, pause: 0 }
   ];
 
   function runMilestone(index, current) {
