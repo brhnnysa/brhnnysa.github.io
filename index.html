@@ -438,7 +438,6 @@ img, iframe, video { max-width:100%; }
 <!-- Brhn Nysa website loading countdown -->
 <div id="intro-overlay" role="status" aria-live="polite">
   <div class="intro-content">
-    <div class="intro-brand">Brhn Nysa</div>
     <div class="intro-percent" id="intro-percent">10%</div>
     <p class="intro-message" id="intro-message">Please wait...</p>
     <div class="intro-progress" aria-hidden="true"><div class="intro-progress-fill" id="intro-progress-fill"></div></div>
@@ -453,10 +452,10 @@ document.addEventListener('DOMContentLoaded', function () {
   const site = document.getElementById('main-site');
   const steps = [
     { value: 10, text: 'Please wait', delay: 0 },
-    { value: 27, text: 'Loading', dots: true, delay: 1800 },
-    { value: 44, text: 'Getting things ready for you.', delay: 3900 },
-    { value: 88, text: 'Almost there', dots: true, delay: 6500 },
-    { value: 100, text: '', delay: 8500 }
+    { value: 27, text: 'Loading', dots: true, delay: 2500 },
+    { value: 44, text: 'Getting things ready for you.', delay: 5500 },
+    { value: 88, text: 'Almost there', dots: true, delay: 9000 },
+    { value: 100, text: '', delay: 11500 }
   ];
   steps.forEach(function (step) {
     window.setTimeout(function () {
@@ -474,7 +473,7 @@ document.addEventListener('DOMContentLoaded', function () {
         window.setTimeout(function () {
           overlay.classList.add('is-hidden');
           site.classList.add('is-loaded');
-        }, 1500);
+        }, 1800);
       }
     }, step.delay);
   });
