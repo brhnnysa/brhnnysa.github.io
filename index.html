@@ -454,6 +454,7 @@ document.addEventListener('DOMContentLoaded', function () {
   // Smooth, continuous count from 0 to 100 — no fixed percentage stops.
   const duration = 4200;
   const startTime = performance.now();
+  let overlayFading = false;
 
   percent.textContent = '0%';
 
@@ -466,15 +467,18 @@ document.addEventListener('DOMContentLoaded', function () {
     percent.textContent = value + '%';
     site.style.opacity = String(eased);
 
+    // Begin fading the counter/overlay as soon as the count moves past 74%.
+    if (value > 74 && !overlayFading) {
+      overlayFading = true;
+      overlay.classList.add('is-hidden');
+    }
+
     if (progress < 1) {
       requestAnimationFrame(countUp);
     } else {
       percent.textContent = '100%';
       site.style.opacity = '1';
       site.classList.add('is-loaded');
-      window.setTimeout(function () {
-        overlay.classList.add('is-hidden');
-      }, 450);
     }
   }
 
