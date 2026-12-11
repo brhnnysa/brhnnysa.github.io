@@ -447,48 +447,54 @@ document.addEventListener('DOMContentLoaded', function () {
   const percent = document.getElementById('intro-percent');
   const site = document.getElementById('main-site');
 
-  const milestones = [
-    { value: 27, tick: 55, pause: 750 },
-    { value: 44, tick: 55, pause: 750 },
-    { value: 88, tick: 55, pause: 750 },
-    { value: 100, tick: 65, pause: 0 }
+  const stages = [
+    { target: 27, duration: 1050, pause: 420 },
+    { target: 44, duration: 1850, pause: 1050 },
+    { target: 88, duration: 900, pause: 280 },
+    { target: 100, duration: 1750, pause: 0 }
   ];
 
-  function runMilestone(index, current) {
-    if (index >= milestones.length) {
+  function runStage(index, from) {
+    if (index === stages.length) {
       window.setTimeout(function () {
         overlay.classList.add('is-hidden');
         site.classList.add('is-loaded');
-      }, 1800);
+      }, 2200);
       return;
     }
 
-    const milestone = milestones[index];
-    const timer = window.setInterval(function () {
-      current = Math.min(current + 1, milestone.value);
-      percent.textContent = current + '%';
+    const stage = stages[index];
+    const started = performance.now();
+    let lastShown = from;
 
-      if (current >= milestone.value) {
-        window.clearInterval(timer);
-        if (milestone.value === 100) {
-          window.setTimeout(function () {
-            overlay.classList.add('is-hidden');
-            site.classList.add('is-loaded');
-          }, 1800);
-        } else {
-          window.setTimeout(function () {
-            runMilestone(index + 1, milestone.value);
-          }, milestone.pause);
-        }
+    function animate(now) {
+      const progress = Math.min((now - started) / stage.duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 1.65);
+      const value = Math.min(stage.target, Math.max(lastShown, Math.round(from + (stage.target - from) * eased)));
+
+      if (value !== lastShown) {
+        percent.textContent = value + '%';
+        lastShown = value;
       }
-    }, milestone.tick);
+
+      if (progress < 1) {
+        window.requestAnimationFrame(animate);
+      } else {
+        percent.textContent = stage.target + '%';
+        window.setTimeout(function () {
+          runStage(index + 1, stage.target);
+        }, stage.pause);
+      }
+    }
+
+    window.requestAnimationFrame(animate);
   }
 
   window.setTimeout(function () {
     percent.textContent = '10%';
     window.setTimeout(function () {
-      runMilestone(0, 10);
-    }, 250);
+      runStage(0, 10);
+    }, 180);
   }, 3000);
 });</script>
 <!-- Main Black Theme Site Container -->
