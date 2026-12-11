@@ -6,21 +6,6 @@
   "updatedAt": "2026-12-11T05:30:41.170616+00:00",
   "releases": [
     {
-      "id": "tag:soundcloud,2010:tracks/2439061284",
-      "title": "Leals Mix (Playlist)",
-      "artist": "Brhn Nysa",
-      "releaseDate": "2026-11-16",
-      "artwork": "https://i1.sndcdn.com/artworks-0F6kMkXhoZ2lbi8B-vyAXwA-t3000x3000.jpg",
-      "links": {
-        "soundcloud": "https://soundcloud.com/brhnnysa-466715604/leals-mix",
-        "audiomack": "https://audiomack.com/brhnnysa",
-        "boomplay": "https://www.boomplay.com/artists/EQJZtA_A5BuhoOCxLVWDxWpn",
-        "mdundo": "https://play.mdundo.com/artist/717441/Brhn-Nysa",
-        "genius": "https://genius.com/Brhn-nysa"
-      },
-      "dateSource": "soundcloud"
-    },
-    {
       "id": "tag:soundcloud,2010:tracks/2426689311",
       "title": "My Darling (SpeedUP )",
       "artist": "Brhn Nysa",
