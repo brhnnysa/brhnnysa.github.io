@@ -1,23 +1,10 @@
 {
   "artist": "Brhn Nysa",
-  "source": "SoundCloud artist RSS",
+  "source": "SoundCloud RSS + Apple Music catalogue",
   "sourceUrl": "https://feeds.soundcloud.com/users/soundcloud:users:1559781363/sounds.rss",
-  "updatedAt": "2026-12-10T18:55:00.318918+00:00",
+  "appleArtistId": "6815074671",
+  "updatedAt": "2026-12-11T05:24:06.585384+00:00",
   "releases": [
-    {
-      "id": "tag:soundcloud,2010:tracks/2450073720",
-      "title": "Leals Talk",
-      "artist": "Brhn Nysa",
-      "releaseDate": "2026-12-04",
-      "artwork": "https://i1.sndcdn.com/artworks-G7jLnD44yvao77Rh-Jxu5bw-t3000x3000.jpg",
-      "links": {
-        "soundcloud": "https://soundcloud.com/brhnnysa-466715604/leals-talk",
-        "audiomack": "https://audiomack.com/brhnnysa",
-        "boomplay": "https://www.boomplay.com/artists/EQJZtA_A5BuhoOCxLVWDxWpn",
-        "mdundo": "https://play.mdundo.com/artist/717441/Brhn-Nysa",
-        "genius": "https://genius.com/Brhn-nysa"
-      }
-    },
     {
       "id": "tag:soundcloud,2010:tracks/2439061284",
       "title": "Leals Mix (Playlist)",
@@ -142,6 +129,30 @@
         "boomplay": "https://www.boomplay.com/artists/EQJZtA_A5BuhoOCxLVWDxWpn",
         "mdundo": "https://play.mdundo.com/artist/717441/Brhn-Nysa",
         "genius": "https://genius.com/Brhn-nysa"
+      }
+    },
+    {
+      "id": "tag:soundcloud,2010:tracks/2450073720",
+      "title": "Leals Talk",
+      "artist": "Brhn Nysa",
+      "releaseDate": "2026-09-10",
+      "artwork": "https://i1.sndcdn.com/artworks-G7jLnD44yvao77Rh-Jxu5bw-t3000x3000.jpg",
+      "links": {
+        "soundcloud": "https://soundcloud.com/brhnnysa-466715604/leals-talk",
+        "audiomack": "https://audiomack.com/brhnnysa",
+        "boomplay": "https://www.boomplay.com/artists/EQJZtA_A5BuhoOCxLVWDxWpn",
+        "mdundo": "https://play.mdundo.com/artist/717441/Brhn-Nysa",
+        "genius": "https://genius.com/Brhn-nysa",
+        "applemusic": "https://music.apple.com/ng/album/leals-talk/6838730668?i=6838730669&uo=4"
+      },
+      "appleReleaseDetails": {
+        "title": "Leals Talk",
+        "artist": "Brhn Nysa",
+        "album": "Leals Talk - Single",
+        "releaseDate": "2026-09-10",
+        "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a9/ba/66/a9ba6615-bc1f-5f9d-58ae-7aefc8f0cfc3/5064140408015_cover.jpg/100x100bb.jpg",
+        "appleMusic": "https://music.apple.com/ng/album/leals-talk/6838730668?i=6838730669&uo=4",
+        "trackId": 6838730669
       }
     },
     {
