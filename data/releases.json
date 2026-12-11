@@ -3,7 +3,7 @@
   "source": "SoundCloud RSS + Apple Music catalogue",
   "sourceUrl": "https://feeds.soundcloud.com/users/soundcloud:users:1559781363/sounds.rss",
   "appleArtistId": "6815074671",
-  "updatedAt": "2026-12-11T05:24:06.585384+00:00",
+  "updatedAt": "2026-12-11T05:30:41.170616+00:00",
   "releases": [
     {
       "id": "tag:soundcloud,2010:tracks/2439061284",
@@ -17,7 +17,8 @@
         "boomplay": "https://www.boomplay.com/artists/EQJZtA_A5BuhoOCxLVWDxWpn",
         "mdundo": "https://play.mdundo.com/artist/717441/Brhn-Nysa",
         "genius": "https://genius.com/Brhn-nysa"
-      }
+      },
+      "dateSource": "soundcloud"
     },
     {
       "id": "tag:soundcloud,2010:tracks/2426689311",
@@ -31,7 +32,8 @@
         "boomplay": "https://www.boomplay.com/artists/EQJZtA_A5BuhoOCxLVWDxWpn",
         "mdundo": "https://play.mdundo.com/artist/717441/Brhn-Nysa",
         "genius": "https://genius.com/Brhn-nysa"
-      }
+      },
+      "dateSource": "soundcloud"
     },
     {
       "id": "tag:soundcloud,2010:tracks/2425824015",
@@ -45,7 +47,8 @@
         "boomplay": "https://www.boomplay.com/artists/EQJZtA_A5BuhoOCxLVWDxWpn",
         "mdundo": "https://play.mdundo.com/artist/717441/Brhn-Nysa",
         "genius": "https://genius.com/Brhn-nysa"
-      }
+      },
+      "dateSource": "soundcloud"
     },
     {
       "id": "tag:soundcloud,2010:tracks/2421421647",
@@ -59,7 +62,8 @@
         "boomplay": "https://www.boomplay.com/artists/EQJZtA_A5BuhoOCxLVWDxWpn",
         "mdundo": "https://play.mdundo.com/artist/717441/Brhn-Nysa",
         "genius": "https://genius.com/Brhn-nysa"
-      }
+      },
+      "dateSource": "soundcloud"
     },
     {
       "id": "tag:soundcloud,2010:tracks/2418384792",
@@ -73,7 +77,8 @@
         "boomplay": "https://www.boomplay.com/artists/EQJZtA_A5BuhoOCxLVWDxWpn",
         "mdundo": "https://play.mdundo.com/artist/717441/Brhn-Nysa",
         "genius": "https://genius.com/Brhn-nysa"
-      }
+      },
+      "dateSource": "soundcloud"
     },
     {
       "id": "tag:soundcloud,2010:tracks/2412316791",
@@ -87,7 +92,8 @@
         "boomplay": "https://www.boomplay.com/artists/EQJZtA_A5BuhoOCxLVWDxWpn",
         "mdundo": "https://play.mdundo.com/artist/717441/Brhn-Nysa",
         "genius": "https://genius.com/Brhn-nysa"
-      }
+      },
+      "dateSource": "soundcloud"
     },
     {
       "id": "tag:soundcloud,2010:tracks/2410506099",
@@ -101,7 +107,8 @@
         "boomplay": "https://www.boomplay.com/artists/EQJZtA_A5BuhoOCxLVWDxWpn",
         "mdundo": "https://play.mdundo.com/artist/717441/Brhn-Nysa",
         "genius": "https://genius.com/Brhn-nysa"
-      }
+      },
+      "dateSource": "soundcloud"
     },
     {
       "id": "tag:soundcloud,2010:tracks/2404205406",
@@ -115,7 +122,8 @@
         "boomplay": "https://www.boomplay.com/artists/EQJZtA_A5BuhoOCxLVWDxWpn",
         "mdundo": "https://play.mdundo.com/artist/717441/Brhn-Nysa",
         "genius": "https://genius.com/Brhn-nysa"
-      }
+      },
+      "dateSource": "soundcloud"
     },
     {
       "id": "tag:soundcloud,2010:tracks/2398453728",
@@ -129,7 +137,8 @@
         "boomplay": "https://www.boomplay.com/artists/EQJZtA_A5BuhoOCxLVWDxWpn",
         "mdundo": "https://play.mdundo.com/artist/717441/Brhn-Nysa",
         "genius": "https://genius.com/Brhn-nysa"
-      }
+      },
+      "dateSource": "soundcloud"
     },
     {
       "id": "tag:soundcloud,2010:tracks/2450073720",
@@ -145,6 +154,7 @@
         "genius": "https://genius.com/Brhn-nysa",
         "applemusic": "https://music.apple.com/ng/album/leals-talk/6838730668?i=6838730669&uo=4"
       },
+      "dateSource": "apple",
       "appleReleaseDetails": {
         "title": "Leals Talk",
         "artist": "Brhn Nysa",
@@ -167,7 +177,8 @@
         "boomplay": "https://www.boomplay.com/artists/EQJZtA_A5BuhoOCxLVWDxWpn",
         "mdundo": "https://play.mdundo.com/artist/717441/Brhn-Nysa",
         "genius": "https://genius.com/Brhn-nysa"
-      }
+      },
+      "dateSource": "soundcloud"
     },
     {
       "id": "tag:soundcloud,2010:tracks/2350214981",
@@ -181,7 +192,8 @@
         "boomplay": "https://www.boomplay.com/artists/EQJZtA_A5BuhoOCxLVWDxWpn",
         "mdundo": "https://play.mdundo.com/artist/717441/Brhn-Nysa",
         "genius": "https://genius.com/Brhn-nysa"
-      }
+      },
+      "dateSource": "soundcloud"
     },
     {
       "id": "tag:soundcloud,2010:tracks/2277669464",
@@ -195,7 +207,8 @@
         "boomplay": "https://www.boomplay.com/artists/EQJZtA_A5BuhoOCxLVWDxWpn",
         "mdundo": "https://play.mdundo.com/artist/717441/Brhn-Nysa",
         "genius": "https://genius.com/Brhn-nysa"
-      }
+      },
+      "dateSource": "soundcloud"
     },
     {
       "id": "tag:soundcloud,2010:tracks/2276073254",
@@ -209,7 +222,8 @@
         "boomplay": "https://www.boomplay.com/artists/EQJZtA_A5BuhoOCxLVWDxWpn",
         "mdundo": "https://play.mdundo.com/artist/717441/Brhn-Nysa",
         "genius": "https://genius.com/Brhn-nysa"
-      }
+      },
+      "dateSource": "soundcloud"
     },
     {
       "id": "tag:soundcloud,2010:tracks/2256030746",
@@ -223,7 +237,8 @@
         "boomplay": "https://www.boomplay.com/artists/EQJZtA_A5BuhoOCxLVWDxWpn",
         "mdundo": "https://play.mdundo.com/artist/717441/Brhn-Nysa",
         "genius": "https://genius.com/Brhn-nysa"
-      }
+      },
+      "dateSource": "soundcloud"
     },
     {
       "id": "tag:soundcloud,2010:tracks/2172295902",
@@ -237,7 +252,8 @@
         "boomplay": "https://www.boomplay.com/artists/EQJZtA_A5BuhoOCxLVWDxWpn",
         "mdundo": "https://play.mdundo.com/artist/717441/Brhn-Nysa",
         "genius": "https://genius.com/Brhn-nysa"
-      }
+      },
+      "dateSource": "soundcloud"
     },
     {
       "id": "tag:soundcloud,2010:tracks/2115946938",
@@ -251,7 +267,8 @@
         "boomplay": "https://www.boomplay.com/artists/EQJZtA_A5BuhoOCxLVWDxWpn",
         "mdundo": "https://play.mdundo.com/artist/717441/Brhn-Nysa",
         "genius": "https://genius.com/Brhn-nysa"
-      }
+      },
+      "dateSource": "soundcloud"
     },
     {
       "id": "tag:soundcloud,2010:tracks/2107371663",
@@ -265,7 +282,8 @@
         "boomplay": "https://www.boomplay.com/artists/EQJZtA_A5BuhoOCxLVWDxWpn",
         "mdundo": "https://play.mdundo.com/artist/717441/Brhn-Nysa",
         "genius": "https://genius.com/Brhn-nysa"
-      }
+      },
+      "dateSource": "soundcloud"
     },
     {
       "id": "tag:soundcloud,2010:tracks/2107357653",
@@ -279,7 +297,8 @@
         "boomplay": "https://www.boomplay.com/artists/EQJZtA_A5BuhoOCxLVWDxWpn",
         "mdundo": "https://play.mdundo.com/artist/717441/Brhn-Nysa",
         "genius": "https://genius.com/Brhn-nysa"
-      }
+      },
+      "dateSource": "soundcloud"
     },
     {
       "id": "tag:soundcloud,2010:tracks/2104641792",
@@ -293,7 +312,8 @@
         "boomplay": "https://www.boomplay.com/artists/EQJZtA_A5BuhoOCxLVWDxWpn",
         "mdundo": "https://play.mdundo.com/artist/717441/Brhn-Nysa",
         "genius": "https://genius.com/Brhn-nysa"
-      }
+      },
+      "dateSource": "soundcloud"
     },
     {
       "id": "tag:soundcloud,2010:tracks/2104639467",
@@ -307,7 +327,8 @@
         "boomplay": "https://www.boomplay.com/artists/EQJZtA_A5BuhoOCxLVWDxWpn",
         "mdundo": "https://play.mdundo.com/artist/717441/Brhn-Nysa",
         "genius": "https://genius.com/Brhn-nysa"
-      }
+      },
+      "dateSource": "soundcloud"
     },
     {
       "id": "tag:soundcloud,2010:tracks/2104629492",
@@ -321,7 +342,8 @@
         "boomplay": "https://www.boomplay.com/artists/EQJZtA_A5BuhoOCxLVWDxWpn",
         "mdundo": "https://play.mdundo.com/artist/717441/Brhn-Nysa",
         "genius": "https://genius.com/Brhn-nysa"
-      }
+      },
+      "dateSource": "soundcloud"
     }
   ]
 }
