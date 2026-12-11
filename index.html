@@ -4034,18 +4034,18 @@ document.addEventListener('keydown', function(event) {
         if (old) { old.cancel(); activeAnimations.delete(span); }
         const overflow = Math.ceil(span.scrollWidth - heading.clientWidth);
         if (overflow <= 3 || !sectionVisible || !span.animate) return;
-        // Pause with the complete title visible at both ends before reversing.
+        // Hold at the first line, scroll once to the end, hold there, then jump back to the start.
         const travelDuration = Math.max(5000, overflow * 48);
-        const pause = 1200;
-        const duration = travelDuration * 2 + pause * 2;
+        const pauseAtStart = 1200;
+        const pauseAtEnd = 1200;
+        const duration = pauseAtStart + travelDuration + pauseAtEnd;
         const endX = 'translateX(-' + overflow + 'px)';
         const animation = span.animate(
           [
             { transform:'translateX(0)', offset:0 },
-            { transform:'translateX(0)', offset:pause / duration },
-            { transform:endX, offset:(pause + travelDuration) / duration },
-            { transform:endX, offset:(pause + travelDuration + pause) / duration },
-            { transform:'translateX(0)', offset:1 }
+            { transform:'translateX(0)', offset:pauseAtStart / duration },
+            { transform:endX, offset:(pauseAtStart + travelDuration) / duration },
+            { transform:endX, offset:1 }
           ],
           { duration, iterations:Infinity, easing:'linear' }
         );
