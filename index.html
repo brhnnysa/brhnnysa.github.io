@@ -198,8 +198,12 @@
         .intro-content { width: min(440px, 100%); }
         .intro-brand { color: #d6b56d; font-size: .78rem; font-weight: 800;
             letter-spacing: .34em; margin-bottom: 28px; }
-        .intro-percent { font-size: clamp(3.6rem, 13vw, 6rem); line-height: 1;
-            font-weight: 800; letter-spacing: -.06em; color: #f5f5f5; }
+        .intro-percent {
+            font-size: clamp(2.8rem, 8vw, 4.2rem);
+            line-height: 1; font-weight: 300; letter-spacing: .025em;
+            font-variant-numeric: tabular-nums; color: rgba(255,255,255,.88);
+            opacity: .96; transform: translateY(0);
+        }
         .intro-message { min-height: 30px; margin-top: 18px; color: #d6b56d;
             font-size: clamp(1rem, 3vw, 1.2rem); letter-spacing: .04em; }
         .loading-dots span { display: inline-block; animation: loading-dot 1.2s infinite; }
@@ -447,55 +451,40 @@ document.addEventListener('DOMContentLoaded', function () {
   const percent = document.getElementById('intro-percent');
   const site = document.getElementById('main-site');
 
-  const stages = [
-    { target: 27, duration: 1050, pause: 420 },
-    { target: 44, duration: 1850, pause: 1050 },
-    { target: 88, duration: 900, pause: 280 },
-    { target: 100, duration: 1750, pause: 0 }
-  ];
+  // A restrained, continuous count: no milestone jumps or repeated pauses.
+  const openingDelay = 3000;
+  const countDuration = 6800;
 
-  function runStage(index, from) {
-    if (index === stages.length) {
-      window.setTimeout(function () {
-        overlay.classList.add('is-hidden');
-        site.classList.add('is-loaded');
-      }, 2200);
-      return;
-    }
-
-    const stage = stages[index];
+  window.setTimeout(function () {
     const started = performance.now();
-    let lastShown = from;
+    let lastValue = -1;
 
     function animate(now) {
-      const progress = Math.min((now - started) / stage.duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 1.65);
-      const value = Math.min(stage.target, Math.max(lastShown, Math.round(from + (stage.target - from) * eased)));
+      const progress = Math.min((now - started) / countDuration, 1);
+      // Gentle acceleration, a measured middle, then a soft landing.
+      const eased = progress < 0.62
+        ? 0.72 * Math.pow(progress / 0.62, 1.22)
+        : 0.72 + 0.28 * (1 - Math.pow(1 - (progress - 0.62) / 0.38, 1.65));
+      const value = Math.min(100, Math.floor(eased * 100));
 
-      if (value !== lastShown) {
+      if (value !== lastValue) {
         percent.textContent = value + '%';
-        lastShown = value;
+        lastValue = value;
       }
 
       if (progress < 1) {
         window.requestAnimationFrame(animate);
       } else {
-        percent.textContent = stage.target + '%';
+        percent.textContent = '100%';
         window.setTimeout(function () {
-          runStage(index + 1, stage.target);
-        }, stage.pause);
+          overlay.classList.add('is-hidden');
+          site.classList.add('is-loaded');
+        }, 650);
       }
     }
 
     window.requestAnimationFrame(animate);
-  }
-
-  window.setTimeout(function () {
-    percent.textContent = '10%';
-    window.setTimeout(function () {
-      runStage(0, 10);
-    }, 180);
-  }, 3000);
+  }, openingDelay);
 });</script>
 <!-- Main Black Theme Site Container -->
 <div id="main-site">
