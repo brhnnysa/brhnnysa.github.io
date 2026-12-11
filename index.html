@@ -901,10 +901,12 @@ document.addEventListener('DOMContentLoaded', function () {
           if(!Array.isArray(items))throw new Error('Invalid Artist Picks data');
           grid.replaceChildren();
           items.forEach(function(item,index){
-            if(!item||!/^https:\/\/www\.boomplay\.com\/embed\/[A-Za-z0-9_-]+\/(MUSIC|PLAYLIST)$/.test(item.src||''))return;
+            var validBoomplay=!!item&&/^https:\/\/www\.boomplay\.com\/embed\/[A-Za-z0-9_-]+\/(MUSIC|PLAYLIST)$/.test(item.src||'');
+            var validSoundCloud=!!item&&/^https:\/\/w\.soundcloud\.com\/player\/\?/.test(item.src||'');
+            if(!validBoomplay&&!validSoundCloud)return;
             var card=document.createElement('article');card.className='brhn-artist-pick-card';
             var info=document.createElement('div');
-            var type=document.createElement('div');type.className='brhn-artist-pick-type';type.textContent=item.type==='PLAYLIST'?'BOOMPLAY PLAYLIST':'ARTIST PICK';
+            var type=document.createElement('div');type.className='brhn-artist-pick-type';type.textContent=item.type==='PLAYLIST'?'BOOMPLAY PLAYLIST':(item.platform==='SoundCloud'?'SOUNDCLOUD TRACK':'ARTIST PICK');
             var heading=document.createElement('h3');heading.textContent=item.title||('ARTIST PICK '+(index+1));
             info.append(type,heading);
             var button=document.createElement('button');button.type='button';button.className='brhn-artist-pick-play';button.textContent='▶  PLAY';
