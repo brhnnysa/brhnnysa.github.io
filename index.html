@@ -446,50 +446,51 @@ document.addEventListener('DOMContentLoaded', function () {
   const overlay = document.getElementById('intro-overlay');
   const percent = document.getElementById('intro-percent');
   const site = document.getElementById('main-site');
-  const steps = [
-    { value: 10, duration: 2500 },
-    { value: 27, duration: 3000 },
-    { value: 44, duration: 3500 },
-    { value: 88, duration: 2500 },
-    { value: 100, duration: 0 }
+
+  const milestones = [
+    { value: 27, tick: 28, pause: 420 },
+    { value: 44, tick: 24, pause: 420 },
+    { value: 88, tick: 18, pause: 420 },
+    { value: 100, tick: 22, pause: 0 }
   ];
+
+  function runMilestone(index, current) {
+    if (index >= milestones.length) {
+      window.setTimeout(function () {
+        overlay.classList.add('is-hidden');
+        site.classList.add('is-loaded');
+      }, 1800);
+      return;
+    }
+
+    const milestone = milestones[index];
+    const timer = window.setInterval(function () {
+      current = Math.min(current + 1, milestone.value);
+      percent.textContent = current + '%';
+
+      if (current >= milestone.value) {
+        window.clearInterval(timer);
+        if (milestone.value === 100) {
+          window.setTimeout(function () {
+            overlay.classList.add('is-hidden');
+            site.classList.add('is-loaded');
+          }, 1800);
+        } else {
+          window.setTimeout(function () {
+            runMilestone(index + 1, milestone.value);
+          }, milestone.pause);
+        }
+      }
+    }, milestone.tick);
+  }
 
   window.setTimeout(function () {
     percent.textContent = '10%';
-
-    function countToStep(index, fromValue) {
-      const step = steps[index];
-      if (!step) return;
-
-      if (step.duration === 0) {
-        percent.textContent = step.value + '%';
-        window.setTimeout(function () {
-          overlay.classList.add('is-hidden');
-          site.classList.add('is-loaded');
-        }, 1800);
-        return;
-      }
-
-      const startTime = performance.now();
-      function updateCount(now) {
-        const progress = Math.min((now - startTime) / step.duration, 1);
-        const currentValue = Math.round(fromValue + (step.value - fromValue) * progress);
-        percent.textContent = currentValue + '%';
-
-        if (progress < 1) {
-          window.requestAnimationFrame(updateCount);
-        } else {
-          percent.textContent = step.value + '%';
-          countToStep(index + 1, step.value);
-        }
-      }
-      window.requestAnimationFrame(updateCount);
-    }
-
-    countToStep(1, 10);
+    window.setTimeout(function () {
+      runMilestone(0, 10);
+    }, 250);
   }, 3000);
-});
-</script>
+});</script>
 <!-- Main Black Theme Site Container -->
 <div id="main-site">
 <header>
