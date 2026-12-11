@@ -962,7 +962,7 @@ Stream & download anywhere.    </p>
 
 <!-- Brhn Nysa AUTOMATIC MUSIC RELEASES -->
 <section id="brhn-auto-releases" class="latest-releases brhn-auto-releases" aria-labelledby="brhn-releases-title">
-  <h2 class="release-heading" id="brhn-releases-title">RELEASES</h2>
+  <h2 class="release-heading" id="brhn-releases-title">MUSIC</h2>
   <div class="release-carousel brhn-release-carousel">
     <button class="release-arrow" id="brhn-release-prev" type="button" aria-label="Previous releases">‹</button>
     <div class="release-track brhn-release-track" id="brhn-release-rail" aria-live="polite">
@@ -4189,6 +4189,24 @@ document.addEventListener('keydown', function(event) {
   else setup();
 })();
 </script>
+
+
+<style id="brhn-consistent-section-headlines">
+/* Keep all primary section headlines consistently centered. */
+#brhn-auto-releases > .release-heading,
+#brhn-albums-title,
+.video-section > .video-heading,
+#brhn-news-title,
+.brhn-news-heading h2,
+.events-section > .section-heading,
+.events-section .section-heading h1,
+#brhn-listen-title {
+  text-align: center !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+.brhn-news-heading { justify-content: center !important; text-align: center !important; }
+</style>
 
 </body>
 </html>
