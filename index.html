@@ -1120,8 +1120,8 @@ Stream & download anywhere.    </p>
   dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
   document.getElementById('brhn-release-prev').addEventListener('click',()=>rail.scrollBy({left:-rail.clientWidth*.75,behavior:'smooth'}));
   document.getElementById('brhn-release-next').addEventListener('click',()=>rail.scrollBy({left:rail.clientWidth*.75,behavior:'smooth'}));
-  // SoundCloud discovers uploads and provides the legacy dates. Apple supplies catalogue
-  // metadata for Leals Talk and newer releases; older entries keep their SoundCloud dates.
+  // SoundCloud remains the primary upload feed. Apple Music fills any gap before
+  // SoundCloud catches up, and matching titles are merged into one card.
   function loadAppleReleaseDetails(){
     return new Promise((resolve,reject)=>{
       const callbackName='brhnAppleReleaseLookup_'+Date.now();
@@ -1129,52 +1129,98 @@ Stream & download anywhere.    </p>
       const timeout=setTimeout(()=>{cleanup();reject(new Error('Apple catalogue timed out'));},12000);
       function cleanup(){clearTimeout(timeout);delete window[callbackName];script.remove();}
       window[callbackName]=payload=>{
-        const details={};
+        const tracks=[];
         (payload.results||[]).forEach(item=>{
           if(item.wrapperType!=='track'||!item.trackName||!item.releaseDate)return;
-          const key=item.trackName.toLocaleLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
-          details[key]={
+          if(String(item.artistName||'').trim().toLowerCase()!=='brhn nysa')return;
+          tracks.push({
             title:item.trackName,
-            artist:item.artistName||'',
+            artist:item.artistName||'Brhn Nysa',
             album:item.collectionName||'',
             releaseDate:item.releaseDate,
             artwork:item.artworkUrl100||'',
-            appleMusic:item.trackViewUrl||''
-          };
+            appleMusic:item.trackViewUrl||'',
+            trackId:item.trackId||null
+          });
         });
-        cleanup();resolve(details);
+        cleanup();resolve(tracks);
       };
       script.onerror=()=>{cleanup();reject(new Error('Apple catalogue unavailable'));};
       script.src='https://itunes.apple.com/lookup?id=6815074671&entity=song&limit=200&country=ng&callback='+callbackName;
       document.head.appendChild(script);
     });
   }
-  fetch('./data/releases.json?updated='+Date.now(),{cache:'no-store'})
-    .then(r=>{if(!r.ok)throw new Error('Feed unavailable');return r.json();})
-    .then(async data=>{
-      const releases=Array.isArray(data.releases)?data.releases:[];
-      const lealsTalkIndex=releases.findIndex(song=>String(song.title||'').trim().toLowerCase()==='leals talk');
-      if(lealsTalkIndex>=0){
-        try{
-          const appleDetails=await loadAppleReleaseDetails();
-          releases.forEach((song,index)=>{
-            if(index>lealsTalkIndex)return; // Leals Mix playlist and older keep SoundCloud dates.
-            const key=String(song.title||'').toLocaleLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
-            const match=appleDetails[key];
-            if(match){
-              song.releaseDate=match.releaseDate;
-              song.appleReleaseDetails=match;
-            }else{
-              song.releaseDate=null; // Do not show a SoundCloud upload date for new releases.
-            }
-          });
-        }catch(error){
-          releases.forEach((song,index)=>{if(index<=lealsTalkIndex)song.releaseDate=null;});
-        }
-      }
-      render(releases);
-    })
-    .catch(()=>{const p=document.createElement('p');p.className='brhn-release-status';p.textContent='Music releases are temporarily unavailable. Please check again soon.';rail.replaceChildren(p);});
+  function releaseKey(title){
+    return String(title||'').toLocaleLowerCase()
+      .replace(/\\([^)]*\\)/g,' ')
+      .replace(/\\[[^]]*\\]/g,' ')
+      .replace(/[^a-z0-9]+/g,' ').trim();
+  }
+  Promise.allSettled([
+    fetch('./data/releases.json?updated='+Date.now(),{cache:'no-store'})
+      .then(r=>{if(!r.ok)throw new Error('SoundCloud feed unavailable');return r.json();}),
+    loadAppleReleaseDetails()
+  ]).then(results=>{
+    const soundCloudData=results[0].status==='fulfilled'?results[0].value:null;
+    const appleTracks=results[1].status==='fulfilled'?results[1].value:[];
+    const soundCloudReleases=soundCloudData&&Array.isArray(soundCloudData.releases)?soundCloudData.releases:[];
+    const appleByKey=new Map(appleTracks.map(track=>[releaseKey(track.title),track]));
+    const soundCloudKeys=new Set();
+    const merged=soundCloudReleases.map(song=>{
+      const key=releaseKey(song.title);
+      soundCloudKeys.add(key);
+      const apple=appleByKey.get(key);
+      if(!apple)return song;
+      return {
+        ...song,
+        releaseDate:apple.releaseDate,
+        artwork:song.artwork||apple.artwork,
+        appleReleaseDetails:apple
+      };
+    });
+
+    // Use Leals Talk as the boundary: its Apple catalogue date (when present)
+    // identifies the newer catalogue era; older SoundCloud entries stay untouched.
+    const lealsTalkApple=appleByKey.get('leals talk');
+    const lealsTalkSoundCloud=soundCloudReleases.find(song=>releaseKey(song.title)==='leals talk');
+    const boundaryDate=lealsTalkApple?new Date(lealsTalkApple.releaseDate):
+      (lealsTalkSoundCloud&&lealsTalkSoundCloud.releaseDate?new Date(lealsTalkSoundCloud.releaseDate):null);
+
+    // If Apple lists a newer song before SoundCloud's RSS catches up, show it once.
+    // When the same song later arrives from SoundCloud, the title match above merges
+    // it into that existing release rather than creating a duplicate.
+    appleTracks.forEach(track=>{
+      const key=releaseKey(track.title);
+      if(!key||soundCloudKeys.has(key))return;
+      const released=new Date(track.releaseDate);
+      if(boundaryDate&&(!Number.isFinite(released.getTime())||released<boundaryDate))return;
+      merged.push({
+        id:'apple:'+String(track.trackId||key),
+        title:track.title,
+        artist:'Brhn Nysa',
+        releaseDate:track.releaseDate,
+        artwork:track.artwork,
+        appleReleaseDetails:track,
+        links:{applemusic:track.appleMusic||'https://music.apple.com/us/artist/brhn-nysa/6815074671'}
+      });
+      soundCloudKeys.add(key);
+    });
+
+    // Sort by official release date so Apple-first discoveries appear in the right place.
+    merged.sort((a,b)=>{
+      const da=Date.parse(a.releaseDate||'')||0;
+      const db=Date.parse(b.releaseDate||'')||0;
+      return db-da;
+    });
+    if(merged.length)render(merged);
+    else if(soundCloudData||results[1].status==='fulfilled')render([]);
+    else throw new Error('Both music catalogues are unavailable');
+  }).catch(()=>{
+    const p=document.createElement('p');
+    p.className='brhn-release-status';
+    p.textContent='Music releases are temporarily unavailable. Please check again soon.';
+    rail.replaceChildren(p);
+  });
 })();
 </script>
 <!-- END Brhn Nysa AUTOMATIC MUSIC RELEASES -->
