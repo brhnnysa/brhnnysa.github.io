@@ -30,6 +30,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Install TikTok profile extractor
+        run: python -m pip install --upgrade yt-dlp
+
       - name: Refresh and publish news safely
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
