@@ -6,6 +6,8 @@ import html
 import json
 import os
 import re
+import subprocess
+import sys
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -339,6 +341,56 @@ def fetch_telegram_channel() -> list[tuple[float, dict[str, str]]]:
     return sorted(all_posts.values(), key=lambda item: item[0], reverse=True)[:50]
 
 
+
+def fetch_tiktok_profile() -> list[tuple[float, dict[str, str]]]:
+    """Read recent public videos from Brhn Nysa's TikTok profile using yt-dlp."""
+    command = [
+        sys.executable, "-m", "yt_dlp",
+        "--flat-playlist", "--dump-single-json", "--playlist-end", "30",
+        "--no-warnings", "--ignore-errors",
+        "https://www.tiktok.com/@brhnnysa",
+    ]
+    result = subprocess.run(
+        command, capture_output=True, text=True, timeout=120, check=True
+    )
+    payload = json.loads(result.stdout)
+    entries = payload.get("entries") or []
+    posts: list[tuple[float, dict[str, str]]] = []
+    for entry in entries:
+        if not isinstance(entry, dict):
+            continue
+        video_id = str(entry.get("id") or "").strip()
+        if not video_id:
+            continue
+        url = str(entry.get("webpage_url") or entry.get("url") or "")
+        if not url.startswith("https://www.tiktok.com/"):
+            url = f"https://www.tiktok.com/@brhnnysa/video/{video_id}"
+        title = re.sub(r"\\s+", " ", html.unescape(str(entry.get("title") or ""))).strip()
+        if not title or title.lower() in {"tiktok", "video"}:
+            title = "Brhn Nysa on TikTok"
+        date_value = entry.get("timestamp") or entry.get("release_timestamp") or 0
+        try:
+            timestamp = float(date_value)
+        except (TypeError, ValueError):
+            timestamp = 0.0
+        date_label = datetime.fromtimestamp(timestamp, timezone.utc).strftime("%b %d, %Y").upper() if timestamp else ""
+        post = {
+            "title": title[:90],
+            "url": url,
+            "published": date_label,
+            "published_at": datetime.fromtimestamp(timestamp, timezone.utc).isoformat() if timestamp else "",
+            "summary": title[:230],
+            "source": "TikTok",
+        }
+        thumbnail = str(entry.get("thumbnail") or "")
+        if thumbnail.startswith("https://"):
+            post["image"] = thumbnail
+        posts.append((timestamp, post))
+    if not posts:
+        raise RuntimeError("yt-dlp returned no public TikTok videos")
+    return posts
+
+
 def fetch_youtube_mentions() -> list[tuple[float, dict[str, str]]]:
     """Find recent public videos from other channels mentioning Brhn Nysa."""
     if not YOUTUBE_API_KEY:
@@ -499,16 +551,19 @@ def main() -> None:
                 continue
         source_attempted_at[source] = now.isoformat()
         try:
-            feed_posts = fetch_feed(source, feed_url)
+            if source == "TikTok":
+                feed_posts = fetch_tiktok_profile()
+            else:
+                feed_posts = fetch_feed(source, feed_url)
             if not feed_posts:
-                raise RuntimeError("feed returned no posts")
+                raise RuntimeError("source returned no posts")
             accepted_posts = [post for _, post in feed_posts if not is_fake_event_video(post)]
             sortable.extend((timestamp, post) for timestamp, post in feed_posts if not is_fake_event_video(post))
             source_checked_at[source] = now.isoformat()
             print(f"Loaded {len(accepted_posts)} {source} posts (excluded {len(feed_posts) - len(accepted_posts)} confirmed fake videos)")
         except Exception as error:
             unavailable_sources.add(source)
-            print(f"WARNING: Could not load {source} feed: {error}; keeping its previous posts and retrying on the next run.")
+            print(f"WARNING: Could not load {source}: {error}; keeping its previous posts and retrying later.")
 
 
     # Read the public Telegram channel preview. No bot token or approval is needed.
