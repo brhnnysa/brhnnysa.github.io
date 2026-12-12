@@ -276,7 +276,7 @@ class TelegramChannelParser(HTMLParser):
                 date_value = self.current.get("datetime", "")
                 date_label, timestamp = parse_date(date_value)
                 summary = text[:227].rsplit(" ", 1)[0] + "…" if len(text) > 230 else text
-                is_service_update = text.lower() in {"channel photo updated", "channel title updated", "channel description updated"}
+                is_service_update = text.lower() in {"channel photo updated", "channel title updated", "channel description updated", "channel created"}
                 if (text or self.current.get("image") or self.current.get("has_video")) and not is_service_update:
                     post = {
                         "title": (summary[:90] or "Brhn Nysa on Telegram"),
