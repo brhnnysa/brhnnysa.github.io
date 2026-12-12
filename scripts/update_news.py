@@ -181,7 +181,7 @@ def fetch_feed(source: str, feed_url: str) -> list[tuple[float, dict[str, str]]]
 
 
 class TelegramChannelParser(HTMLParser):
-    """Extract public posts from Telegram's web channel preview."""
+    """Extract each Telegram post's own text and media, never channel avatars."""
     VOID_TAGS = {
         "area", "base", "br", "col", "embed", "hr", "img", "input",
         "link", "meta", "param", "source", "track", "wbr",
@@ -192,8 +192,14 @@ class TelegramChannelParser(HTMLParser):
         self.posts: list[tuple[float, dict[str, str]]] = []
         self.current: dict[str, str] | None = None
         self.tag_stack: list[str] = []
+        self.class_stack: list[set[str]] = []
         self.text_depth = 0
         self.text_parts: list[str] = []
+
+    @staticmethod
+    def css_url(style: str) -> str:
+        match = re.search(r"""url\(["']?(https?://[^)"']+)["']?\)""", style or "", re.I)
+        return html.unescape(match.group(1)) if match else ""
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         values = dict(attrs)
@@ -202,22 +208,49 @@ class TelegramChannelParser(HTMLParser):
             if tag == "div" and "tgme_widget_message" in classes:
                 self.current = {"post_id": values.get("data-post", "")}
                 self.tag_stack = ["div"]
+                self.class_stack = [classes]
                 self.text_depth = 0
                 self.text_parts = []
             return
 
         if tag not in self.VOID_TAGS:
             self.tag_stack.append(tag)
+            self.class_stack.append(classes)
+        ancestors = set().union(*self.class_stack) if self.class_stack else set()
+
         if tag == "div" and "tgme_widget_message_text" in classes:
             self.text_depth += 1
         if tag == "a" and "tgme_widget_message_date" in classes:
             self.current["date_href"] = values.get("href", "")
         if tag == "time" and values.get("datetime"):
             self.current["datetime"] = values["datetime"] or ""
+
+        # Telegram photos are commonly CSS background images on photo-wrap links.
+        if "tgme_widget_message_photo_wrap" in classes:
+            media = self.css_url(values.get("style") or "")
+            if media:
+                self.current.setdefault("image", media)
+        # Video posts expose a per-post thumbnail and a Telegram embed player.
+        if "tgme_widget_message_video_thumb" in classes or "tgme_widget_message_video" in classes:
+            self.current["has_video"] = "1"
+            media = self.css_url(values.get("style") or "")
+            if media:
+                self.current.setdefault("image", media)
+        if tag in ("video", "source"):
+            media = values.get("src") or values.get("data-src") or ""
+            if media.startswith("https://"):
+                self.current.setdefault("video", media)
         if tag == "img":
-            image = values.get("src") or values.get("data-src") or ""
-            if image:
-                self.current.setdefault("image", image)
+            # Do not mistake the channel/user avatar or reply/forward avatars for post media.
+            forbidden = {
+                "tgme_widget_message_user_photo", "tgme_widget_message_author_photo",
+                "tgme_widget_message_reply", "tgme_widget_message_forwarded_from",
+                "tgme_page_photo", "tgme_widget_message_views",
+            }
+            if not ancestors.intersection(forbidden) and not classes.intersection(forbidden):
+                media = values.get("src") or values.get("data-src") or ""
+                if media.startswith("https://") and "user_photo" not in media:
+                    self.current.setdefault("image", media)
 
     def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         self.handle_starttag(tag, attrs)
@@ -235,27 +268,23 @@ class TelegramChannelParser(HTMLParser):
             return
         if tag == "div" and self.text_depth:
             self.text_depth -= 1
-
-        # Pop through the matching open tag. This also tolerates minor
-        # malformed markup in Telegram's server-rendered preview.
         if tag in self.tag_stack:
             index = len(self.tag_stack) - 1 - self.tag_stack[::-1].index(tag)
             del self.tag_stack[index:]
+            del self.class_stack[index:]
 
         if not self.tag_stack:
             raw_id = self.current.get("post_id", "")
             if not raw_id:
-                href = self.current.get("date_href", "")
-                raw_id = href.strip("/")
+                raw_id = self.current.get("date_href", "").strip("/")
             if raw_id and "/" not in raw_id:
                 raw_id = "brhnnysa/" + raw_id
             if raw_id.startswith("brhnnysa/"):
                 text = re.sub(r"\s+", " ", " ".join(self.text_parts)).strip()
                 date_value = self.current.get("datetime", "")
                 date_label, timestamp = parse_date(date_value)
-                image_url = self.current.get("image", "")
-                if text or image_url:
-                    summary = text[:227].rsplit(" ", 1)[0] + "…" if len(text) > 230 else text
+                summary = text[:227].rsplit(" ", 1)[0] + "…" if len(text) > 230 else text
+                if text or self.current.get("image") or self.current.get("has_video"):
                     post = {
                         "title": (summary[:90] or "Brhn Nysa on Telegram"),
                         "url": "https://t.me/" + raw_id,
@@ -264,32 +293,58 @@ class TelegramChannelParser(HTMLParser):
                         "summary": summary,
                         "source": "Telegram",
                     }
+                    image_url = self.current.get("image", "")
                     if image_url.startswith("https://"):
                         post["image"] = image_url
+                    video_url = self.current.get("video", "")
+                    if video_url.startswith("https://"):
+                        post["video"] = video_url
+                    elif self.current.get("has_video"):
+                        post["embed"] = "https://t.me/" + raw_id + "?embed=1"
                     self.posts.append((timestamp, post))
             self.current = None
             self.tag_stack = []
+            self.class_stack = []
             self.text_depth = 0
             self.text_parts = []
 
 
 def fetch_telegram_channel() -> list[tuple[float, dict[str, str]]]:
-    url = "https://t.me/s/brhnnysa"
-    request = urllib.request.Request(
-        url,
-        headers={
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "text/html,application/xhtml+xml",
-            "Accept-Language": "en-US,en;q=0.9",
-        },
-    )
-    with urllib.request.urlopen(request, timeout=25) as response:
-        page = response.read().decode("utf-8", errors="replace")
-    parser = TelegramChannelParser()
-    parser.feed(page)
-    if not parser.posts:
-        raise RuntimeError("public channel preview returned no readable posts; confirm the channel is public and has published posts")
-    return parser.posts
+    """Fetch the newest posts and paginate backwards to recover older posts."""
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
+        "Accept": "text/html,application/xhtml+xml",
+        "Accept-Language": "en-US,en;q=0.9",
+    }
+    all_posts: dict[str, tuple[float, dict[str, str]]] = {}
+    before = ""
+    for page_number in range(10):
+        url = "https://t.me/s/brhnnysa" + (f"?before={before}" if before else "")
+        request = urllib.request.Request(url, headers=headers)
+        with urllib.request.urlopen(request, timeout=25) as response:
+            page = response.read().decode("utf-8", errors="replace")
+        parser = TelegramChannelParser()
+        parser.feed(page)
+        for timestamp, post in parser.posts:
+            all_posts[post["url"]] = (timestamp, post)
+
+        # Telegram's load-more control supplies the next older message cursor.
+        cursors = re.findall(r'data-before=["\'](\d+)["\']', page)
+        if not cursors:
+            cursors = re.findall(r'(?:\?|&)before=(\d+)', page)
+        if not cursors:
+            break
+        next_before = cursors[-1]
+        if next_before == before:
+            break
+        before = next_before
+        if len(all_posts) >= 50:
+            break
+
+    if not all_posts:
+        raise RuntimeError("public channel preview returned no readable posts")
+    return sorted(all_posts.values(), key=lambda item: item[0], reverse=True)[:50]
+
 
 def fetch_youtube_mentions() -> list[tuple[float, dict[str, str]]]:
     """Find recent public videos from other channels mentioning Brhn Nysa."""
