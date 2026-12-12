@@ -1289,6 +1289,7 @@ Stream & download anywhere.    </p>
   letter-spacing:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
 }
 .brhn-album-artist { margin:0; color:#999; font-size:13px; }
+.brhn-album-year { margin:4px 0 0; color:#b8944e; font-size:12px; font-weight:700; letter-spacing:1px; }
 .brhn-album-count { margin:6px 0 12px; color:#888; font-size:12px; }
 .brhn-album-actions { display:flex; justify-content:center; flex-wrap:wrap; gap:8px; }
 .brhn-album-actions button, .brhn-album-listen {
@@ -1379,7 +1380,7 @@ Stream & download anywhere.    </p>
       const title=document.createElement('h3'); title.textContent=album.title||'Untitled album';
       const artist=document.createElement('p'); artist.className='brhn-album-artist'; artist.textContent='Brhn Nysa';
       const year=document.createElement('p'); year.className='brhn-album-year';
-      const releaseYear=String(album.releaseDate||album.release_date||'').match(/\\b(19|20)\\d{2}\\b/);
+      const releaseYear=String(album.releaseDate||album.release_date||'').match(/\b(19|20)\d{2}\b/);
       if(releaseYear){year.textContent=releaseYear[0];}
       const count=document.createElement('p'); count.className='brhn-album-count';
       count.textContent=(album.trackCount||((album.tracks||[]).length))+' tracks';
