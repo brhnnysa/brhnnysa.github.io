@@ -240,17 +240,9 @@ class TelegramChannelParser(HTMLParser):
             media = values.get("src") or values.get("data-src") or ""
             if media.startswith("https://"):
                 self.current.setdefault("video", media)
-        if tag == "img":
-            # Do not mistake the channel/user avatar or reply/forward avatars for post media.
-            forbidden = {
-                "tgme_widget_message_user_photo", "tgme_widget_message_author_photo",
-                "tgme_widget_message_reply", "tgme_widget_message_forwarded_from",
-                "tgme_page_photo", "tgme_widget_message_views",
-            }
-            if not ancestors.intersection(forbidden) and not classes.intersection(forbidden):
-                media = values.get("src") or values.get("data-src") or ""
-                if media.startswith("https://") and "user_photo" not in media:
-                    self.current.setdefault("image", media)
+        # Intentionally do not use generic <img> tags as media: Telegram places
+        # channel and author avatars in the same message container. Actual post
+        # photos/video thumbnails are extracted from their dedicated media wraps.
 
     def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         self.handle_starttag(tag, attrs)
@@ -284,7 +276,8 @@ class TelegramChannelParser(HTMLParser):
                 date_value = self.current.get("datetime", "")
                 date_label, timestamp = parse_date(date_value)
                 summary = text[:227].rsplit(" ", 1)[0] + "…" if len(text) > 230 else text
-                if text or self.current.get("image") or self.current.get("has_video"):
+                is_service_update = text.lower() in {"channel photo updated", "channel title updated", "channel description updated"}
+                if (text or self.current.get("image") or self.current.get("has_video")) and not is_service_update:
                     post = {
                         "title": (summary[:90] or "Brhn Nysa on Telegram"),
                         "url": "https://t.me/" + raw_id,
