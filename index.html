@@ -503,33 +503,22 @@ img, iframe, video { max-width:100%; }
 <style id="brhn-scroll-cue-style">
   #brhn-scroll-cue {
     position:absolute; left:50%; bottom:34px; transform:translateX(-50%);
-    z-index:7; display:flex; flex-direction:column; align-items:center;
-    gap:5px; color:#f4ead4; text-align:center; pointer-events:none;
-    font:700 10px/1 Arial,sans-serif; letter-spacing:3px;
-    text-shadow:0 2px 12px rgba(0,0,0,.9);
-    opacity:1; transition:opacity .45s ease, transform .45s ease;
-    animation:brhn-scroll-breathe 2.2s ease-in-out infinite;
+    z-index:7; display:block; color:#d6b56d; text-align:center;
+    pointer-events:none; font:800 11px/1 Arial,sans-serif;
+    letter-spacing:3px; text-shadow:0 2px 12px rgba(0,0,0,.9);
+    animation:brhn-scroll-bounce 1.5s ease-in-out infinite;
   }
-  #brhn-scroll-cue .brhn-scroll-finger {
-    color:#d6b56d; font:normal 31px/1.1 "Segoe UI Symbol",sans-serif;
-    text-shadow:0 2px 12px rgba(0,0,0,.9);
-    animation:brhn-scroll-point 1.35s ease-in-out infinite;
-  }
-  #brhn-scroll-cue.is-hidden { opacity:0; transform:translate(-50%,12px); }
-  @keyframes brhn-scroll-point {
-    0%,100% { transform:translateY(0); }
-    50% { transform:translateY(7px); }
-  }
-  @keyframes brhn-scroll-breathe {
-    0%,100% { opacity:.82; }
-    50% { opacity:1; }
+  #main-site.brhn-video-loading #brhn-scroll-cue { display:none !important; }
+  #brhn-scroll-cue.is-hidden { opacity:0; }
+  @keyframes brhn-scroll-bounce {
+    0%,100% { transform:translate(-50%,0); }
+    50% { transform:translate(-50%,-9px); }
   }
   @media(max-width:700px) {
-    #brhn-scroll-cue { bottom:27px; font-size:9px; letter-spacing:2.5px; }
-    #brhn-scroll-cue .brhn-scroll-finger { font-size:29px; }
+    #brhn-scroll-cue { bottom:27px; font-size:10px; letter-spacing:2.5px; }
   }
   @media(prefers-reduced-motion:reduce) {
-    #brhn-scroll-cue, #brhn-scroll-cue .brhn-scroll-finger { animation:none; }
+    #brhn-scroll-cue { animation:none; }
   }
 </style>
 
@@ -545,10 +534,7 @@ img, iframe, video { max-width:100%; }
       <source src="/brhn-nysa-landing-home-page.mp4.mp4" type="video/mp4">
     </video>
     <div id="brhn-video-bottom-fade" aria-hidden="true"></div>
-      <div id="brhn-scroll-cue" aria-hidden="true">
-        <span>SCROLL</span>
-        <span class="brhn-scroll-finger">☟</span>
-      </div>
+      <div id="brhn-scroll-cue" aria-hidden="true">SCROLL</div>
     <div id="brhn-video-brand" aria-label="Brhn Nysa">
       <img src="/artist-headshot.jpg" alt="Brhn Nysa profile"/>
       <span>Brhn Nysa</span>
