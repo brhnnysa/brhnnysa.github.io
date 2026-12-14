@@ -469,7 +469,10 @@ img, iframe, video { max-width:100%; }
   #main-site.brhn-video-loading #brhn-home-navigation { display:none !important; }
   #main-site:not(.brhn-video-loading) #brhn-loading-progress { display:none !important; }
   @media (max-width:700px) {
-    #brhn-video-home { height:78vh; height:78svh; min-height:320px; max-height:720px; }
+    #brhn-video-home {
+      height:100vh; height:100svh; min-height:100vh; min-height:100svh;
+      max-height:none;
+    }
   }
   @media (max-width:700px) {
     #main-site.brhn-video-loading #brhn-video-home {
