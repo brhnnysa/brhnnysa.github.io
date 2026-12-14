@@ -898,11 +898,11 @@ document.addEventListener('DOMContentLoaded', function () {
       var mainSite=document.getElementById('main-site');
       function fanIsAtTop(){return window.scrollY<=80;}
       function revealArtistPickCards(){
-        if(picksRevealStarted||!picksDataReady||!picksInteractionDone||!mainSite||!mainSite.classList.contains('is-loaded')||!fanIsAtTop())return;
+        if(picksRevealStarted||!picksDataReady||!picksInteractionDone||!fanIsAtTop())return;
         picksRevealStarted=true;
         grid.classList.add('brhn-picks-visible');
         Array.prototype.forEach.call(grid.querySelectorAll('.brhn-artist-pick-card'),function(card,index){
-          card.style.animationDelay=(index*650)+'ms';
+          card.style.animationDelay=(index*350)+'ms';
           card.classList.add('brhn-pick-card-visible');
         });
       }
@@ -913,21 +913,22 @@ document.addEventListener('DOMContentLoaded', function () {
       }
       function watchCarouselBrowse(element){
         if(!element)return;
-        var fallback;
-        element.addEventListener('scroll',function(){
-          if(picksRevealStarted)return;
-          window.clearTimeout(fallback);
-          fallback=window.setTimeout(recordMusicInteraction,450);
-        },{passive:true});
+        element.addEventListener('scroll',recordMusicInteraction,{passive:true});
         element.addEventListener('scrollend',recordMusicInteraction,{passive:true});
+        element.addEventListener('pointerdown',function(){if(element.scrollWidth>element.clientWidth)recordMusicInteraction();},{passive:true});
+        element.addEventListener('touchstart',function(){if(element.scrollWidth>element.clientWidth)recordMusicInteraction();},{passive:true});
       }
-      // This script appears before the Music, Album and Listen markup.
-      // Wait until the full document has been parsed before binding interactions.
+      // Bind after the complete page markup exists; use delegated events as a fallback.
       function attachMusicInteractions(){
         watchCarouselBrowse(document.getElementById('brhn-release-rail'));
         watchCarouselBrowse(document.getElementById('brhn-albums-rail'));
         var listenDialog=document.getElementById('brhn-listen-dialog');
         if(listenDialog)listenDialog.addEventListener('close',recordMusicInteraction);
+        document.addEventListener('click',function(event){
+          if(event.target.closest('#brhn-listen-dialog, #brhn-listen-close, #brhn-album-tracklist-listen, #brhn-release-rail .release-card, #brhn-albums-rail .brhn-album-card')){
+            recordMusicInteraction();
+          }
+        },true);
       }
       if(document.readyState==='loading'){
         document.addEventListener('DOMContentLoaded',attachMusicInteractions,{once:true});
@@ -935,10 +936,6 @@ document.addEventListener('DOMContentLoaded', function () {
         attachMusicInteractions();
       }
       window.addEventListener('scroll',revealArtistPickCards,{passive:true});
-      if(mainSite){
-        var siteLoadObserver=new MutationObserver(revealArtistPickCards);
-        siteLoadObserver.observe(mainSite,{attributes:true,attributeFilter:['class']});
-      }
       // Hiding the player must not stop Boomplay playback. Keep the iframe loaded
       // when the dialog is closed; the browser ends playback when the page/browser is closed.
       function closePlayer(){if(dialog.open)dialog.close();}
