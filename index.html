@@ -584,8 +584,10 @@ img, iframe, video { max-width:100%; }
   #brhn-scroll-cue {
     position:absolute; left:50%; bottom:34px; transform:translateX(-50%);
     z-index:7; display:block; color:#d6b56d; text-align:center;
-    pointer-events:none; font:800 11px/1 Arial,sans-serif;
-    letter-spacing:3px; text-shadow:0 2px 12px rgba(0,0,0,.9);
+    pointer-events:auto; cursor:pointer; border:0; padding:8px 12px;
+    background:transparent; appearance:none; -webkit-appearance:none;
+    font:800 11px/1 Arial,sans-serif; letter-spacing:3px;
+    text-shadow:0 2px 12px rgba(0,0,0,.9);
     animation:brhn-scroll-bounce 1.5s ease-in-out infinite;
   }
   #main-site.brhn-video-loading #brhn-scroll-cue { display:none !important; }
@@ -643,7 +645,7 @@ img, iframe, video { max-width:100%; }
         <path class="brhn-fire-hot" d="M790 650 C748 657 720 682 735 720 C752 761 710 795 678 830 C645 865 603 891 520 950"/>
       </svg>
     </div>
-      <div id="brhn-scroll-cue" aria-hidden="true">SCROLL</div>
+      <button id="brhn-scroll-cue" type="button" aria-label="Scroll down to music">SCROLL</button>
     <div id="brhn-video-brand" aria-label="Brhn Nysa">
       <img src="/artist-headshot.jpg" alt="Brhn Nysa profile"/>
       <span>Brhn Nysa</span>
@@ -4197,6 +4199,11 @@ document.addEventListener('keydown', function(event) {
   const cue = document.getElementById('brhn-scroll-cue');
   if (!cue) return;
   const main = document.getElementById('main-site');
+  cue.addEventListener('click', () => {
+    const target = document.getElementById('brhn-auto-releases');
+    if (target) target.scrollIntoView({ behavior:'smooth', block:'start' });
+    else window.scrollTo({ top:window.innerHeight, behavior:'smooth' });
+  });
   const update = () => {
     const scrolled = window.scrollY > 35;
     cue.classList.toggle('is-hidden', scrolled);
