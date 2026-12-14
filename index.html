@@ -504,7 +504,7 @@ document.addEventListener('DOMContentLoaded', function () {
       siteProgress = 0.74;
     }
 
-    site.style.opacity = String(1 - Math.pow(1 - siteProgress, 1.4));
+    site.style.opacity = String(Math.pow(siteProgress, 2.6));
     percent.textContent = value + '%';
 
     if (value > 74 && !overlayFading) {
