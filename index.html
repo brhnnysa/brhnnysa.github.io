@@ -993,9 +993,9 @@ Stream & download anywhere.    </p>
 .brhn-release-track::-webkit-scrollbar{display:none}
 .brhn-auto-releases .release-card{flex:0 0 calc(33.333% - 15px);min-width:0;scroll-snap-align:start;text-align:center;background:transparent;border:0;border-radius:0;box-shadow:none;overflow:visible}
 .brhn-auto-releases .release-card img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border:1px solid #b8944e;border-radius:8px;background:#111}
-.brhn-auto-releases .release-card h3{font-size:15px;letter-spacing:1.5px;text-transform:none;color:#d6b56d;margin:17px 0 7px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.brhn-auto-releases .release-card .release-artist{color:#999;font-size:13px;margin:0;text-transform:none !important}
-.brhn-auto-releases .release-card .release-date{color:#999;font-size:12px;margin:5px 0 0}
+.brhn-auto-releases .release-meta-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:17px 0 0;min-width:0}
+.brhn-auto-releases .release-card h3{flex:1;min-width:0;font-size:15px;letter-spacing:.2px;text-transform:none;color:#f0f0f0;margin:0;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
+.brhn-auto-releases .release-card .release-date{flex:0 0 auto;color:#777;font-size:12px;letter-spacing:.5px;margin:0;text-align:right;font-weight:400}
 .brhn-auto-releases .release-card .release-listen{display:inline-block;margin-top:10px;padding:6px 14px;border:1px solid #b8944e;border-radius:18px;background:transparent;color:#d6b56d;font-size:11px;font-weight:800;letter-spacing:1px;cursor:pointer}
 .brhn-auto-releases .release-card .release-listen:hover{background:#d6b56d;color:#080808}
 .brhn-auto-releases .release-arrow{position:absolute;z-index:2;top:42%;transform:translateY(-50%);width:42px;height:42px;border:1px solid #d6b56d;border-radius:50%;background:#080808;color:#d6b56d;font-size:25px;line-height:1;cursor:pointer}
@@ -1129,11 +1129,14 @@ Stream & download anywhere.    </p>
       const card=document.createElement('article');card.className='release-card';
       const img=document.createElement('img');img.src=song.artwork||'';img.alt=(song.title||'Song')+' cover artwork';img.loading='lazy';
       img.addEventListener('error',()=>{img.style.visibility='hidden';img.parentElement.style.background='#171717';});
+      const metaRow=document.createElement('div');metaRow.className='release-meta-row';
       const title=document.createElement('h3');title.textContent=song.title||'Untitled';
-      const artist=document.createElement('p');artist.className='release-artist';artist.textContent='Brhn Nysa';
-      const date=document.createElement('p');date.className='release-date';date.textContent='Released: '+dateText(song.releaseDate);
+      const date=document.createElement('p');date.className='release-date';
+      const parsedDate=song.releaseDate?new Date(song.releaseDate):null;
+      date.textContent=parsedDate&&!Number.isNaN(parsedDate.getTime())?String(parsedDate.getFullYear()):'';
+      metaRow.append(title,date);
       const button=document.createElement('button');button.type='button';button.className='release-listen';button.textContent='LISTEN NOW';button.addEventListener('click',()=>showListen(song));
-      card.append(img,title,artist,date,button);rail.appendChild(card);
+      card.append(img,metaRow,button);rail.appendChild(card);
     });
   }
   document.getElementById('brhn-listen-close').addEventListener('click',()=>dialog.close());
@@ -1615,8 +1618,7 @@ Stream & download anywhere.    </p>
                     <button type="button" aria-label="Play video" class="play-button">▶</button>
                 </div>
                 <div class="video-info">
-                    <h3>My Darling</h3>
-                    <p>2026</p>
+                    <div class="video-meta-row"><h3>My Darling</h3><p>2026</p></div>
                     <button type="button" class="brhn-watch-now video-watch-now">WATCH NOW</button>
                     <button type="button" class="brhn-watch-now video-watch-now">WATCH NOW</button>
                     <button type="button" class="brhn-watch-now video-watch-now">WATCH NOW</button>
@@ -1631,8 +1633,7 @@ Stream & download anywhere.    </p>
                     <button type="button" aria-label="Play video" class="play-button">▶</button>
                 </div>
                 <div class="video-info">
-                    <h3>Khadija</h3>
-                    <p>2026</p>
+                    <div class="video-meta-row"><h3>Khadija</h3><p>2026</p></div>
                 </div>
             </div>
 
@@ -1644,8 +1645,7 @@ Stream & download anywhere.    </p>
                     <button type="button" aria-label="Play video" class="play-button">▶</button>
                 </div>
                 <div class="video-info">
-                    <h3>Ass Niggas</h3>
-                    <p>2026</p>
+                    <div class="video-meta-row"><h3>Ass Niggas</h3><p>2026</p></div>
                 </div>
             </div>
 
@@ -1657,8 +1657,7 @@ Stream & download anywhere.    </p>
                     <button type="button" aria-label="Play video" class="play-button">▶</button>
                 </div>
                 <div class="video-info">
-                    <h3>Cry</h3>
-                    <p>2025</p>
+                    <div class="video-meta-row"><h3>Cry</h3><p>2025</p></div>
                     <button type="button" class="brhn-watch-now video-watch-now">WATCH NOW</button>
                 </div>
             </div>
@@ -1795,6 +1794,9 @@ Stream & download anywhere.    </p>
     text-align: left;
 }
 
+.video-meta-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;width:100%}
+.video-meta-row h3{flex:1;min-width:0;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#f0f0f0;font-size:15px;font-weight:500;letter-spacing:.2px;margin:0}
+.video-meta-row p{flex:0 0 auto;color:#777;font-size:12px;letter-spacing:.5px;margin:0;text-align:right;font-weight:400}
 .video-info h3 {
     text-transform: none !important;
     color: #e3c477;
