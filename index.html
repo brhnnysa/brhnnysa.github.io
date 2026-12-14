@@ -1301,12 +1301,13 @@ Stream & download anywhere.    </p>
   display:block; width:100%; aspect-ratio:1/1; object-fit:cover;
   border:1px solid #b8944e; border-radius:8px; background:#151515;
 }
+.brhn-album-meta-row { display:flex; align-items:center; justify-content:space-between; gap:12px; width:100%; min-width:0; margin:15px 0 0; text-align:left; }
 .brhn-album-card h3 {
-  margin:15px 0 6px; color:#d6b56d; font-size:16px; font-weight:800;
-  letter-spacing:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  flex:1 1 auto; min-width:0; margin:0; color:#f0f0f0; font-size:15px; font-weight:500;
+  letter-spacing:.2px; text-align:left; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
 }
-.brhn-album-artist { margin:0; color:#999; font-size:13px; }
-.brhn-album-year { margin:4px 0 0; color:#b8944e; font-size:12px; font-weight:700; letter-spacing:1px; }
+.brhn-album-artist { display:none !important; }
+.brhn-album-year { flex:0 0 auto; margin:0; color:#777; font-size:12px; font-weight:400; letter-spacing:.5px; text-align:right; }
 .brhn-album-count { margin:6px 0 12px; color:#888; font-size:12px; }
 .brhn-album-actions { display:flex; justify-content:center; flex-wrap:wrap; gap:8px; }
 .brhn-album-actions button, .brhn-album-listen {
@@ -1394,11 +1395,12 @@ Stream & download anywhere.    </p>
       const img=document.createElement('img'); img.className='brhn-album-art';
       img.src=album.artwork||''; img.alt=(album.title||'Album')+' cover artwork'; img.loading='lazy';
       img.addEventListener('error',function(){img.style.visibility='hidden';});
+      const metaRow=document.createElement('div'); metaRow.className='brhn-album-meta-row';
       const title=document.createElement('h3'); title.textContent=album.title||'Untitled album';
-      const artist=document.createElement('p'); artist.className='brhn-album-artist'; artist.textContent='Brhn Nysa';
       const year=document.createElement('p'); year.className='brhn-album-year';
       const releaseYear=String(album.releaseDate||album.release_date||'').match(/\b(19|20)\d{2}\b/);
       if(releaseYear){year.textContent=releaseYear[0];}
+      metaRow.append(title,year);
       const count=document.createElement('p'); count.className='brhn-album-count';
       count.textContent=(album.trackCount||((album.tracks||[]).length))+' tracks';
       const actions=document.createElement('div'); actions.className='brhn-album-actions';
@@ -1409,8 +1411,7 @@ Stream & download anywhere.    </p>
         if(typeof window.brhnShowListen==='function') window.brhnShowListen(album);
       });
       actions.append(view,listen);
-      card.append(img,title,artist);
-      if(year.textContent) card.appendChild(year);
+      card.append(img,metaRow);
       card.append(count,actions); rail.appendChild(card);
     });
   }
@@ -3892,6 +3893,12 @@ document.addEventListener('keydown', function(event) {
 .video-section .video-meta-row{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;width:100%!important;min-width:0!important}
 .video-section .video-meta-row h3{flex:1 1 auto!important;min-width:0!important;margin:0 0 5px!important;text-align:left!important;color:#f0f0f0!important;font-size:15px!important;font-weight:500!important;letter-spacing:.2px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
 .video-section .video-meta-row p{flex:0 0 auto!important;margin:0 0 5px!important;text-align:right!important;color:#777!important;font-size:12px!important;font-weight:400!important;letter-spacing:.5px!important}
+</style>
+<style id="brhn-album-title-year-final">
+.brhn-auto-albums .brhn-album-meta-row{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;width:100%!important;min-width:0!important;margin:15px 0 0!important;text-align:left!important}
+.brhn-auto-albums .brhn-album-meta-row h3{flex:1 1 auto!important;min-width:0!important;margin:0!important;text-align:left!important;color:#f0f0f0!important;font-size:15px!important;font-weight:500!important;letter-spacing:.2px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.brhn-auto-albums .brhn-album-meta-row .brhn-album-year{flex:0 0 auto!important;margin:0!important;text-align:right!important;color:#777!important;font-size:12px!important;font-weight:400!important;letter-spacing:.5px!important}
+.brhn-auto-albums .brhn-album-artist{display:none!important}
 </style>
 </body>
 </html>
