@@ -913,22 +913,44 @@ document.addEventListener('DOMContentLoaded', function () {
       }
       function watchCarouselBrowse(element){
         if(!element)return;
-        element.addEventListener('scroll',recordMusicInteraction,{passive:true});
-        element.addEventListener('scrollend',recordMusicInteraction,{passive:true});
-        element.addEventListener('pointerdown',function(){if(element.scrollWidth>element.clientWidth)recordMusicInteraction();},{passive:true});
-        element.addEventListener('touchstart',function(){if(element.scrollWidth>element.clientWidth)recordMusicInteraction();},{passive:true});
+        var touchStart=null;
+        var pointerStart=null;
+        element.addEventListener('wheel',function(event){
+          if(Math.abs(event.deltaX)>6||(event.shiftKey&&Math.abs(event.deltaY)>6))recordMusicInteraction();
+        },{passive:true});
+        element.addEventListener('touchstart',function(event){
+          if(event.touches&&event.touches.length===1)touchStart={x:event.touches[0].clientX,y:event.touches[0].clientY};
+        },{passive:true});
+        element.addEventListener('touchmove',function(event){
+          if(!touchStart||!event.touches||!event.touches.length)return;
+          var dx=event.touches[0].clientX-touchStart.x;
+          var dy=event.touches[0].clientY-touchStart.y;
+          if(Math.abs(dx)>14&&Math.abs(dx)>Math.abs(dy)*1.2){recordMusicInteraction();touchStart=null;}
+        },{passive:true});
+        element.addEventListener('touchend',function(){touchStart=null;},{passive:true});
+        element.addEventListener('pointerdown',function(event){
+          if(event.pointerType==='mouse')pointerStart={x:event.clientX,y:event.clientY};
+        },{passive:true});
+        element.addEventListener('pointerup',function(event){
+          if(!pointerStart)return;
+          var dx=event.clientX-pointerStart.x,dy=event.clientY-pointerStart.y;
+          if(Math.abs(dx)>14&&Math.abs(dx)>Math.abs(dy)*1.2)recordMusicInteraction();
+          pointerStart=null;
+        },{passive:true});
       }
-      // Bind after the complete page markup exists; use delegated events as a fallback.
       function attachMusicInteractions(){
-        watchCarouselBrowse(document.getElementById('brhn-release-rail'));
-        watchCarouselBrowse(document.getElementById('brhn-albums-rail'));
-        var listenDialog=document.getElementById('brhn-listen-dialog');
-        if(listenDialog)listenDialog.addEventListener('close',recordMusicInteraction);
+        var releaseRail=document.getElementById('brhn-release-rail');
+        var albumRail=document.getElementById('brhn-albums-rail');
+        watchCarouselBrowse(releaseRail);
+        watchCarouselBrowse(albumRail);
+        // Explicit navigation and LISTEN actions count; merely loading or touching a card does not.
         document.addEventListener('click',function(event){
-          if(event.target.closest('#brhn-listen-dialog, #brhn-listen-close, #brhn-album-tracklist-listen, #brhn-release-rail .release-card, #brhn-albums-rail .brhn-album-card')){
+          if(event.target.closest('.release-listen, #brhn-album-tracklist-listen, #brhn-release-next, #brhn-release-prev, #brhn-albums-next, #brhn-albums-prev')){
             recordMusicInteraction();
           }
         },true);
+        var listenDialog=document.getElementById('brhn-listen-dialog');
+        if(listenDialog)listenDialog.addEventListener('close',recordMusicInteraction);
       }
       if(document.readyState==='loading'){
         document.addEventListener('DOMContentLoaded',attachMusicInteractions,{once:true});
