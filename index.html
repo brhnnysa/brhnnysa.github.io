@@ -414,6 +414,22 @@ img, iframe, video { max-width:100%; }
     object-fit:cover; object-position:center;
   }
   #brhn-video-home video.brhn-video-hidden { display:none; }
+  #brhn-video-brand {
+    position:absolute; top:24px; left:28px; z-index:5;
+    display:none; align-items:center; gap:11px;
+    color:#fff; font:700 1.35rem/1.1 Arial,sans-serif;
+    text-shadow:0 2px 12px rgba(0,0,0,.7);
+    pointer-events:none;
+  }
+  #brhn-video-brand.is-visible { display:flex; }
+  #brhn-video-brand img {
+    width:46px; height:46px; border-radius:50%;
+    object-fit:cover; border:2px solid rgba(255,255,255,.9);
+  }
+  @media (max-width:700px) {
+    #brhn-video-brand { top:16px; left:16px; gap:9px; font-size:1.1rem; }
+    #brhn-video-brand img { width:40px; height:40px; }
+  }
   #main-site.brhn-video-loading > :not(#brhn-video-home) { display:none !important; }
   @media (max-width:700px) {
     #brhn-video-home { height:78vh; height:78svh; min-height:320px; max-height:720px; }
@@ -430,6 +446,10 @@ img, iframe, video { max-width:100%; }
     <video id="brhn-landing-video" class="brhn-video-hidden" muted playsinline loop preload="auto" aria-label="Brhn Nysa landing homepage">
       <source src="/brhn-nysa-landing-home-page.mp4.mp4" type="video/mp4">
     </video>
+    <div id="brhn-video-brand" aria-label="Brhn Nysa">
+      <img src="/artist-headshot.jpg" alt="Brhn Nysa profile"/>
+      <span>Brhn Nysa</span>
+    </div>
   </section>
   <script id="brhn-home-video-controller">
     (function () {
@@ -444,6 +464,7 @@ img, iframe, video { max-width:100%; }
         loading.pause();
         loading.classList.add('brhn-video-hidden');
         landing.classList.remove('brhn-video-hidden');
+        document.getElementById('brhn-video-brand').classList.add('is-visible');
         landing.loop = true;
         landing.setAttribute('loop', '');
         landing.addEventListener('ended', function () {
