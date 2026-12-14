@@ -414,6 +414,7 @@ img, iframe, video { max-width:100%; }
     object-fit:cover; object-position:center;
   }
   #brhn-video-home video.brhn-video-hidden { display:none; }
+  #main-site.brhn-video-loading > :not(#brhn-video-home) { display:none !important; }
   @media (max-width:700px) {
     #brhn-video-home { height:78vh; height:78svh; min-height:320px; max-height:720px; }
   }
@@ -421,7 +422,7 @@ img, iframe, video { max-width:100%; }
 </head>
 
 <body>
-<div id="main-site" class="is-loaded">
+<div id="main-site" class="is-loaded brhn-video-loading">
   <section id="brhn-video-home" aria-label="Brhn Nysa homepage video">
     <video id="brhn-loading-video" autoplay muted playsinline preload="auto" aria-label="Brhn Nysa loading">
       <source src="/brhn-nysa-loading.mp4.mp4" type="video/mp4">
@@ -439,6 +440,7 @@ img, iframe, video { max-width:100%; }
       function showLanding() {
         if (landing.dataset.started === 'yes') return;
         landing.dataset.started = 'yes';
+        document.getElementById('main-site').classList.remove('brhn-video-loading');
         loading.pause();
         loading.classList.add('brhn-video-hidden');
         landing.classList.remove('brhn-video-hidden');
