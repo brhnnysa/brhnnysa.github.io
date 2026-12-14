@@ -413,6 +413,7 @@ img, iframe, video { max-width:100%; }
     display:block; width:100%; height:100%;
     object-fit:cover; object-position:center;
   }
+  #brhn-video-home video.brhn-video-hidden { display:none; }
   @media (max-width:700px) {
     #brhn-video-home { height:78vh; height:78svh; min-height:320px; max-height:720px; }
   }
@@ -422,10 +423,38 @@ img, iframe, video { max-width:100%; }
 <body>
 <div id="main-site" class="is-loaded">
   <section id="brhn-video-home" aria-label="Brhn Nysa homepage video">
-    <video autoplay muted playsinline preload="auto" aria-label="Brhn Nysa homepage">
+    <video id="brhn-loading-video" autoplay muted playsinline preload="auto" aria-label="Brhn Nysa loading">
       <source src="/brhn-nysa-loading.mp4.mp4" type="video/mp4">
     </video>
+    <video id="brhn-landing-video" class="brhn-video-hidden" muted playsinline loop preload="auto" aria-label="Brhn Nysa landing homepage">
+      <source src="/brhn-nysa-landing-home-page.mp4.mp4" type="video/mp4">
+    </video>
   </section>
+  <script id="brhn-home-video-controller">
+    (function () {
+      var loading = document.getElementById('brhn-loading-video');
+      var landing = document.getElementById('brhn-landing-video');
+      if (!loading || !landing) return;
+
+      function showLanding() {
+        if (landing.dataset.started === 'yes') return;
+        landing.dataset.started = 'yes';
+        loading.pause();
+        loading.classList.add('brhn-video-hidden');
+        landing.classList.remove('brhn-video-hidden');
+        landing.loop = true;
+        var play = landing.play();
+        if (play && typeof play.catch === 'function') play.catch(function () {});
+      }
+
+      loading.addEventListener('ended', showLanding, { once: true });
+      loading.addEventListener('error', showLanding, { once: true });
+      var play = loading.play();
+      if (play && typeof play.catch === 'function') {
+        play.catch(function () { showLanding(); });
+      }
+    })();
+  </script>
 <header>
 <div class="logo-container" style="display: flex; align-items: center; gap: 8px;">
 <img alt="Brhn Nysa Logo" class="logo-img" src="/artist-headshot.jpg"/>
