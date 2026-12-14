@@ -3900,5 +3900,31 @@ document.addEventListener('keydown', function(event) {
 .brhn-auto-albums .brhn-album-meta-row .brhn-album-year{flex:0 0 auto!important;margin:0!important;text-align:right!important;color:#777!important;font-size:12px!important;font-weight:400!important;letter-spacing:.5px!important}
 .brhn-auto-albums .brhn-album-artist{display:none!important}
 </style>
+<style id="brhn-video-title-year-final">
+/* Final video-card metadata: title left, year right, matching releases/albums. */
+.video-section .video-info .video-meta-row{
+  display:flex!important;flex-direction:row!important;align-items:center!important;
+  justify-content:space-between!important;gap:12px!important;width:100%!important;
+  min-width:0!important;margin:0!important;padding:0!important;text-align:left!important;
+}
+.video-section .video-info .video-meta-row h3{
+  display:block!important;flex:1 1 auto!important;min-width:0!important;width:auto!important;
+  margin:0!important;padding:0!important;text-align:left!important;
+  color:#f0f0f0!important;font-size:15px!important;font-weight:500!important;
+  letter-spacing:.2px!important;line-height:1.4!important;text-transform:none!important;
+  white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+}
+.video-section .video-info .video-meta-row p{
+  display:block!important;flex:0 0 auto!important;width:auto!important;min-width:0!important;
+  margin:0!important;padding:0!important;text-align:right!important;
+  color:#777!important;font-size:12px!important;font-weight:400!important;
+  letter-spacing:.5px!important;line-height:1.4!important;
+}
+.video-section .video-info{ text-align:left!important; }
+@media(max-width:700px){
+  .video-section .video-info .video-meta-row h3{font-size:15px!important}
+  .video-section .video-info .video-meta-row p{font-size:12px!important}
+}
+</style>
 </body>
 </html>
