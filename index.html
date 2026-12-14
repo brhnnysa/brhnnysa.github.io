@@ -2597,17 +2597,7 @@ body {
 
 
 
-<!-- BOTTOM NEWSLETTER AND BOOKING BUTTONS -->
-<div class="bottom-actions">
-    <button type="button" onclick="openPopup('newsletter-modal')">
-        <svg class="bottom-action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m3 6 9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
-        <span>Sign Up for a Newsletter</span>
-    </button>
-    <button type="button" onclick="openPopup('booking-modal')">
-        <svg class="bottom-action-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M7 3v4M17 3v4M3 10h18" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
-        <span>Booking</span>
-    </button>
-</div>
+
 
 <!-- NEWSLETTER POPUP -->
 <div id="newsletter-modal" class="bottom-popup">
@@ -2804,6 +2794,17 @@ document.addEventListener('keydown', function(event) {
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.416 2.22-1.18 3.08-.8.9-2.1 1.6-3.3 1.5-.15-1.1.4-2.28 1.15-3.12.83-.9 2.27-1.55 3.33-1.46zM20.9 17.1c-.56 1.26-.83 1.82-1.55 2.94-1 1.52-2.4 3.42-4.13 3.44-1.55.02-1.95-1.01-4.05-1-2.1.01-2.54 1.03-4.09 1.01-1.73-.02-3.06-1.73-4.06-3.25-2.8-4.27-3.1-9.28-1.37-11.94 1.23-1.9 3.17-3.01 5-3.01 1.86 0 3.03 1.02 4.57 1.02 1.5 0 2.42-1.02 4.55-1.02 1.61 0 3.32.88 4.55 2.4-4 2.2-3.35 7.92.58 9.41z"/></svg>
     </a>
   </div>
+  <!-- BOTTOM NEWSLETTER AND BOOKING BUTTONS -->
+<div class="bottom-actions">
+    <button type="button" onclick="openPopup('newsletter-modal')">
+        <svg class="bottom-action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m3 6 9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+        <span>Sign Up for a Newsletter</span>
+    </button>
+    <button type="button" onclick="openPopup('booking-modal')">
+        <svg class="bottom-action-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M7 3v4M17 3v4M3 10h18" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+        <span>Booking</span>
+    </button>
+</div>
 </section>
 <footer>
     <p>© 2026 Brhn Nysa. All Rights Reserved.</p>
@@ -4090,9 +4091,37 @@ document.addEventListener('keydown', function(event) {
 
 
 
-<style id="brhn-bottom-actions-horizontal-icons">
-.bottom-actions{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:center!important;gap:12px!important}
-.bottom-actions button{display:inline-flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:8px!important;white-space:nowrap!important}
+
+<style id="brhn-social-and-actions-single-row">
+.social-area.brhn-social-minimal{
+ display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+ align-items:center!important;justify-content:center!important;
+ gap:clamp(22px,3.5vw,58px)!important;width:100%!important;max-width:none!important;
+ box-sizing:border-box!important;padding:24px 24px!important;
+}
+.brhn-social-minimal .social-links-container{
+ display:flex!important;flex:0 1 auto!important;flex-direction:row!important;
+ flex-wrap:nowrap!important;align-items:center!important;justify-content:center!important;
+ width:auto!important;min-width:0!important;gap:clamp(18px,2.3vw,34px)!important;
+}
+.brhn-social-minimal .social-icon{flex:0 0 28px!important}
+.brhn-social-minimal .bottom-actions{
+ display:flex!important;flex:0 0 auto!important;flex-direction:row!important;
+ flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important;
+ gap:12px!important;margin:0!important;padding:0!important;
+}
+.brhn-social-minimal .bottom-actions button{
+ display:inline-flex!important;flex-direction:row!important;align-items:center!important;
+ justify-content:center!important;gap:8px!important;white-space:nowrap!important;
+}
 .bottom-action-icon{display:block!important;width:15px!important;height:15px!important;flex:0 0 15px!important}
-@media(max-width:380px){.bottom-actions{gap:7px!important;padding-left:6px!important;padding-right:6px!important}.bottom-actions button{padding:8px 10px!important;font-size:11px!important;gap:6px!important}}
+@media(max-width:900px){
+ .social-area.brhn-social-minimal{flex-wrap:wrap!important;row-gap:18px!important;column-gap:24px!important}
+ .brhn-social-minimal .social-links-container{flex:1 1 100%!important}
+ .brhn-social-minimal .bottom-actions{flex:0 0 auto!important}
+}
+@media(max-width:380px){
+ .brhn-social-minimal .bottom-actions{gap:7px!important}
+ .brhn-social-minimal .bottom-actions button{padding:8px 10px!important;font-size:11px!important;gap:6px!important}
+}
 </style>
