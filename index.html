@@ -3839,21 +3839,30 @@ document.addEventListener('keydown', function(event) {
 </script>
 
 
-<style id="brhn-consistent-section-headlines">
-/* Keep all primary section headlines consistently centered. */
-#brhn-auto-releases > .release-heading,
-#brhn-albums-title,
-.video-section > .video-heading,
-#brhn-news-title,
-.brhn-news-heading h2,
-.events-section > .section-heading,
-.events-section .section-heading h1,
-#brhn-listen-title {
-  text-align: center !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
-}
-.brhn-news-heading { justify-content: center !important; text-align: center !important; }
+<style id="brhn-all-section-headlines-left">
+  /* All main section headings share one left edge. */
+  #brhn-auto-releases > .release-heading,
+  #brhn-albums-title,
+  .video-section > .video-heading,
+  #brhn-news-title,
+  .brhn-news-heading,
+  .brhn-news-heading h2,
+  .events-section > .section-heading,
+  .events-section .section-heading,
+  .events-section .section-heading h1,
+  #brhn-listen-title,
+  .artist-pick-heading,
+  .artist-pick-heading .section-heading {
+    text-align:left !important;
+    margin-left:0 !important;
+    margin-right:auto !important;
+    justify-content:flex-start !important;
+  }
+  .brhn-news-heading { justify-content:flex-start !important; }
+  /* Bring the MUSIC artwork rail closer to its heading. */
+  #brhn-auto-releases > .release-heading {
+    margin-bottom:14px !important;
+  }
 </style>
 
 
@@ -4026,13 +4035,4 @@ document.addEventListener('keydown', function(event) {
 </body>
 </html>
 
-
-<style id="brhn-music-headline-left">
-  /* Align the MUSIC section headline to the left edge of its content. */
-  #brhn-auto-releases > .release-heading {
-    text-align:left !important;
-    margin-left:0 !important;
-    margin-right:0 !important;
-  }
-</style>
 
