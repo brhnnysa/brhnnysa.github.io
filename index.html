@@ -880,9 +880,13 @@ document.addEventListener('DOMContentLoaded', function () {
       var dialogTitle=document.getElementById('brhn-artist-pick-dialog-title');
       var close=document.getElementById('brhn-artist-pick-dialog-close');
       if(!grid||!dialog||!player||!close)return;
-      // Reveal Artist Picks after 20 seconds, then stagger each card in sequence.
+      // Reveal Artist Picks only after the website's loading sequence finishes
+      // and the Artist Picks data has arrived; then animate cards one by one.
+      var picksDataReady=false;
       var picksRevealStarted=false;
+      var mainSite=document.getElementById('main-site');
       function revealArtistPickCards(){
+        if(picksRevealStarted||!picksDataReady||!mainSite||!mainSite.classList.contains('is-loaded'))return;
         picksRevealStarted=true;
         grid.classList.add('brhn-picks-visible');
         Array.prototype.forEach.call(grid.querySelectorAll('.brhn-artist-pick-card'),function(card,index){
@@ -890,7 +894,11 @@ document.addEventListener('DOMContentLoaded', function () {
           card.classList.add('brhn-pick-card-visible');
         });
       }
-      window.setTimeout(revealArtistPickCards,20000);
+      if(mainSite){
+        var siteLoadObserver=new MutationObserver(revealArtistPickCards);
+        siteLoadObserver.observe(mainSite,{attributes:true,attributeFilter:['class']});
+        revealArtistPickCards();
+      }
       // Hiding the player must not stop Boomplay playback. Keep the iframe loaded
       // when the dialog is closed; the browser ends playback when the page/browser is closed.
       function closePlayer(){if(dialog.open)dialog.close();}
@@ -920,9 +928,8 @@ document.addEventListener('DOMContentLoaded', function () {
             card.append(info,button);grid.appendChild(card);
           });
           if(!grid.children.length)throw new Error('No valid Artist Picks found');
-          // If the 20-second timer has already elapsed while data was loading,
-          // animate the cards in sequence as soon as they are ready.
-          if(picksRevealStarted)revealArtistPickCards();
+          picksDataReady=true;
+          revealArtistPickCards();
         })
         .catch(function(error){console.error('Artist Picks could not load:',error);grid.innerHTML='<p class="brhn-release-status">Artist Picks are temporarily unavailable. Please check back shortly.</p>';});
     })();
