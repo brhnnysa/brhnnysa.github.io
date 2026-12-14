@@ -450,6 +450,15 @@ img, iframe, video { max-width:100%; }
     #brhn-video-brand img { width:40px; height:40px; }
   }
   #main-site.brhn-video-loading > :not(#brhn-video-home) { display:none !important; }
+  #brhn-loading-progress {
+    position:absolute; left:50%; bottom:28px; transform:translateX(-50%);
+    z-index:8; color:#fff; font:700 14px/1 Arial,sans-serif;
+    letter-spacing:2px; text-shadow:0 2px 10px rgba(0,0,0,.85);
+    pointer-events:none;
+  }
+  #main-site.brhn-video-loading #brhn-video-brand,
+  #main-site.brhn-video-loading #brhn-home-navigation { display:none !important; }
+  #main-site:not(.brhn-video-loading) #brhn-loading-progress { display:none !important; }
   @media (max-width:700px) {
     #brhn-video-home { height:78vh; height:78svh; min-height:320px; max-height:720px; }
   }
@@ -481,6 +490,7 @@ img, iframe, video { max-width:100%; }
       <a href="#brhn-tour-section">TOUR</a>
       <a href="#brhn-contact-section">CONTACT</a>
     </nav>
+    <div id="brhn-loading-progress" role="status" aria-live="polite">0%</div>
   </section>
 
   <!-- Brhn Nysa AUTOMATIC MUSIC RELEASES -->
@@ -499,6 +509,18 @@ img, iframe, video { max-width:100%; }
       var loading = document.getElementById('brhn-loading-video');
       var landing = document.getElementById('brhn-landing-video');
       if (!loading || !landing) return;
+      var progress = document.getElementById('brhn-loading-progress');
+
+      function updateLoadingProgress() {
+        if (!progress || !isFinite(loading.duration) || loading.duration <= 0) return;
+        var percent = Math.max(0, Math.min(100, Math.floor((loading.currentTime / loading.duration) * 100)));
+        progress.textContent = percent + '%';
+      }
+      loading.addEventListener('loadedmetadata', updateLoadingProgress);
+      loading.addEventListener('timeupdate', updateLoadingProgress);
+      loading.addEventListener('ended', function () {
+        if (progress) progress.textContent = '100%';
+      }, { once: true });
 
       function showLanding() {
         if (landing.dataset.started === 'yes') return;
