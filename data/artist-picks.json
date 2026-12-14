@@ -1,6 +1,6 @@
 [
   {
-    "title": "Featured Track 1",
+    "title": "",
     "platform": "Boomplay",
     "type": "MUSIC",
     "src": "https://www.boomplay.com/embed/EQuT2MAcXxIeiEt_svNCMMVF/MUSIC",
@@ -14,7 +14,7 @@
     "height": 420
   },
   {
-    "title": "Featured Playlist",
+    "title": "",
     "platform": "Boomplay",
     "type": "PLAYLIST",
     "src": "https://www.boomplay.com/embed/EQF1grGR6V3WCbeAyatoRcQa/PLAYLIST",
