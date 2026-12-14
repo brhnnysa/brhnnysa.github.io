@@ -958,6 +958,23 @@ document.addEventListener('DOMContentLoaded', function () {
     </script>
 
 
+
+<style id="brhn-slightly-smaller-music-album-artwork">
+/* Slightly reduce song and album artwork card sizes without changing their layout. */
+.brhn-auto-releases .release-card,
+.brhn-auto-albums .brhn-album-card {
+  flex:0 0 30% !important;
+  width:auto !important;
+}
+@media(max-width:700px) {
+  .brhn-auto-releases .release-card,
+  .brhn-auto-albums .brhn-album-card {
+    flex:0 0 60% !important;
+    width:60% !important;
+  }
+}
+</style>
+
 <!-- Brhn Nysa AUTOMATIC MUSIC RELEASES -->
 <section id="brhn-auto-releases" class="latest-releases brhn-auto-releases" aria-labelledby="brhn-releases-title">
   <h2 class="release-heading" id="brhn-releases-title">MUSIC</h2>
