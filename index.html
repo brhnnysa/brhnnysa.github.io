@@ -403,81 +403,29 @@ img, iframe, video { max-width:100%; }
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2500597420211277"
      crossorigin="anonymous"></script>
 
-<style id="brhn-video-intro-style">
-  #brhn-video-intro {
-    position:fixed; inset:0; z-index:2147483000;
-    display:block; width:100%; height:100%; background:#000;
-    overflow:hidden;
+<style id="brhn-video-home-style">
+  #brhn-video-home {
+    position:relative; display:block; width:100%; height:100vh; height:100svh;
+    min-height:360px; max-height:900px; margin:0; padding:0;
+    overflow:hidden; background:#000;
   }
-  #brhn-video-intro video {
+  #brhn-video-home video {
     display:block; width:100%; height:100%;
     object-fit:cover; object-position:center;
   }
-  #brhn-video-intro.brhn-intro-hidden { display:none; }
+  @media (max-width:700px) {
+    #brhn-video-home { height:78vh; height:78svh; min-height:320px; max-height:720px; }
+  }
 </style>
 </head>
 
 <body>
-<div id="brhn-video-intro" aria-label="Brhn Nysa website introduction">
-  <video id="brhn-video-intro-player" autoplay muted playsinline preload="auto">
-    <source src="/brhn-nysa-loading.mp4.mp4" type="video/mp4">
-  </video>
-</div>
-<script id="brhn-video-intro-controller">
-(function () {
-  var overlay = document.getElementById('brhn-video-intro');
-  var video = document.getElementById('brhn-video-intro-player');
-  if (!overlay || !video) return;
-
-  var pageReady = document.readyState === 'complete';
-  var videoFinished = false;
-  var finished = false;
-
-  function revealWebsite() {
-    if (finished || !pageReady || !videoFinished) return;
-    finished = true;
-    // No fade: the video's final landing-page frame remains visible until
-    // the real page is ready, then the live website takes over immediately.
-    overlay.classList.add('brhn-intro-hidden');
-    video.pause();
-    video.removeAttribute('src');
-    video.querySelectorAll('source').forEach(function (source) {
-      source.removeAttribute('src');
-    });
-    video.load();
-    overlay.remove();
-  }
-
-  video.addEventListener('ended', function () {
-    videoFinished = true;
-    revealWebsite();
-  }, { once: true });
-
-  video.addEventListener('error', function () {
-    // Never leave visitors stuck if the intro video cannot be loaded.
-    videoFinished = true;
-    revealWebsite();
-  }, { once: true });
-
-  window.addEventListener('load', function () {
-    pageReady = true;
-    revealWebsite();
-  }, { once: true });
-
-  if (pageReady) revealWebsite();
-  var playAttempt = video.play();
-  if (playAttempt && typeof playAttempt.catch === 'function') {
-    playAttempt.catch(function () {
-      // A browser autoplay restriction must not trap the visitor.
-      videoFinished = true;
-      revealWebsite();
-    });
-  }
-})();
-</script>
-
-<!-- Main Black Theme Site Container -->
 <div id="main-site" class="is-loaded">
+  <section id="brhn-video-home" aria-label="Brhn Nysa homepage video">
+    <video autoplay muted playsinline preload="auto" aria-label="Brhn Nysa homepage">
+      <source src="/brhn-nysa-loading.mp4.mp4" type="video/mp4">
+    </video>
+  </section>
 <header>
 <div class="logo-container" style="display: flex; align-items: center; gap: 8px;">
 <img alt="Brhn Nysa Logo" class="logo-img" src="/artist-headshot.jpg"/>
