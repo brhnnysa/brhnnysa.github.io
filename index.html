@@ -1621,8 +1621,6 @@ Stream & download anywhere.    </p>
                 <div class="video-info">
                     <div class="video-meta-row"><h3>My Darling</h3><p>2026</p></div>
                     <button type="button" class="brhn-watch-now video-watch-now">WATCH NOW</button>
-                    <button type="button" class="brhn-watch-now video-watch-now">WATCH NOW</button>
-                    <button type="button" class="brhn-watch-now video-watch-now">WATCH NOW</button>
                 </div>
             </div>
 
@@ -1635,6 +1633,7 @@ Stream & download anywhere.    </p>
                 </div>
                 <div class="video-info">
                     <div class="video-meta-row"><h3>Khadija</h3><p>2026</p></div>
+                    <button type="button" class="brhn-watch-now video-watch-now">WATCH NOW</button>
                 </div>
             </div>
 
@@ -1647,6 +1646,7 @@ Stream & download anywhere.    </p>
                 </div>
                 <div class="video-info">
                     <div class="video-meta-row"><h3>Ass Niggas</h3><p>2026</p></div>
+                    <button type="button" class="brhn-watch-now video-watch-now">WATCH NOW</button>
                 </div>
             </div>
 
@@ -3972,6 +3972,53 @@ document.addEventListener('keydown', function(event) {
   line-height:1.4!important;
 }
 .video-section .video-card .video-info{ text-align:left!important; }
+</style>
+<style id="brhn-video-layout-match-album">
+/* Match album cards exactly: artwork, then title-left/year-right on one line, then Watch Now. */
+.video-section .video-card .video-info .video-meta-row{
+  display:flex!important;
+  flex-flow:row nowrap!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:12px!important;
+  width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+  margin:0 0 10px!important;
+  padding:0!important;
+}
+.video-section .video-card .video-info .video-meta-row h3{
+  display:block!important;
+  flex:1 1 auto!important;
+  width:auto!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+  color:#f0f0f0!important;
+  font-size:15px!important;
+  font-weight:500!important;
+  letter-spacing:.2px!important;
+  line-height:1.4!important;
+  text-align:left!important;
+  white-space:nowrap!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+}
+.video-section .video-card .video-info .video-meta-row p{
+  display:block!important;
+  flex:0 0 auto!important;
+  width:auto!important;
+  min-width:max-content!important;
+  margin:0!important;
+  padding:0!important;
+  color:#777!important;
+  font-size:12px!important;
+  font-weight:400!important;
+  letter-spacing:.5px!important;
+  line-height:1.4!important;
+  text-align:right!important;
+}
+.video-section .video-card .video-info .video-watch-now{margin-top:0!important}
 </style>
 </body>
 </html>
