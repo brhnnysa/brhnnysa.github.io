@@ -545,6 +545,7 @@ img, iframe, video { max-width:100%; }
   #main-site.brhn-video-loading > :not(#brhn-video-home) { display:none !important; }
   #main-site.brhn-video-loading #brhn-bat-fire { opacity:0 !important; animation-play-state:paused !important; }
   #main-site.brhn-video-loading #brhn-bat-fire * { animation-play-state:paused !important; }
+  #main-site.brhn-page-scrolled #brhn-bat-fire { display:none !important; }
   #brhn-loading-progress {
     position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
     z-index:8; color:#fff; font:700 14px/1 Arial,sans-serif;
@@ -4184,7 +4185,12 @@ document.addEventListener('keydown', function(event) {
 (function () {
   const cue = document.getElementById('brhn-scroll-cue');
   if (!cue) return;
-  const update = () => cue.classList.toggle('is-hidden', window.scrollY > 35);
+  const main = document.getElementById('main-site');
+  const update = () => {
+    const scrolled = window.scrollY > 35;
+    cue.classList.toggle('is-hidden', scrolled);
+    if (scrolled && main) main.classList.add('brhn-page-scrolled');
+  };
   window.addEventListener('scroll', update, { passive:true });
   update();
 })();
