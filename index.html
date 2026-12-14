@@ -3926,5 +3926,52 @@ document.addEventListener('keydown', function(event) {
   .video-section .video-info .video-meta-row p{font-size:12px!important}
 }
 </style>
+<style id="brhn-video-meta-grid-lock">
+/* Lock video title/year to one horizontal row, overriding legacy card and marquee rules. */
+.video-section .video-card .video-info .video-meta-row{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) max-content!important;
+  align-items:center!important;
+  justify-content:initial!important;
+  column-gap:12px!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+}
+.video-section .video-card .video-info .video-meta-row h3,
+.video-section .video-card .video-info .video-meta-row h3.brhn-video-title{
+  display:block!important;
+  width:auto!important;
+  max-width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+  color:#f0f0f0!important;
+  text-align:left!important;
+  font-size:15px!important;
+  font-weight:500!important;
+  letter-spacing:.2px!important;
+  line-height:1.4!important;
+  text-transform:none!important;
+  white-space:nowrap!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+}
+.video-section .video-card .video-info .video-meta-row p{
+  display:block!important;
+  width:auto!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+  color:#777!important;
+  text-align:right!important;
+  font-size:12px!important;
+  font-weight:400!important;
+  letter-spacing:.5px!important;
+  line-height:1.4!important;
+}
+.video-section .video-card .video-info{ text-align:left!important; }
+</style>
 </body>
 </html>
