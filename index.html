@@ -506,6 +506,20 @@ img, iframe, video { max-width:100%; }
       <a href="#brhn-tour-section">TOUR</a>
       <a href="#brhn-contact-section">CONTACT</a>
     </nav>
+    <script>
+      (function () {
+        var nav = document.getElementById('brhn-home-navigation');
+        if (!nav) return;
+        nav.addEventListener('click', function (event) {
+          var link = event.target.closest('a[href^="#"]');
+          if (!link || !nav.contains(link)) return;
+          var target = document.getElementById(link.getAttribute('href').slice(1));
+          if (!target) return;
+          event.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      })();
+    </script>
     <div id="brhn-loading-progress" role="status" aria-live="polite">0%</div>
   </section>
 
