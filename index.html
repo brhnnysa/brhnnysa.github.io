@@ -4060,3 +4060,21 @@ document.addEventListener('keydown', function(event) {
 .brhn-album-card .release-listen:hover {background:#d6b56d!important;color:#080808!important}
 </style>
 
+
+
+<style id="brhn-compact-music-and-album-artwork-final">
+/* Keep MUSIC and ALBUM artwork cards compact on desktop and phones. */
+#main-site .brhn-auto-releases .release-card,
+#main-site .brhn-auto-albums .brhn-album-card {
+  flex:0 0 25% !important;
+  width:25% !important;
+  min-width:0 !important;
+}
+@media(max-width:700px) {
+  #main-site .brhn-auto-releases .release-card,
+  #main-site .brhn-auto-albums .brhn-album-card {
+    flex:0 0 48% !important;
+    width:48% !important;
+  }
+}
+</style>
