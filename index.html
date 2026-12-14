@@ -1401,18 +1401,11 @@ Stream & download anywhere.    </p>
       const releaseYear=String(album.releaseDate||album.release_date||'').match(/\b(19|20)\d{2}\b/);
       if(releaseYear){year.textContent=releaseYear[0];}
       metaRow.append(title,year);
-      const count=document.createElement('p'); count.className='brhn-album-count';
-      count.textContent=(album.trackCount||((album.tracks||[]).length))+' tracks';
-      const actions=document.createElement('div'); actions.className='brhn-album-actions';
-      const view=document.createElement('button'); view.type='button'; view.textContent='VIEW TRACKLIST';
-      view.addEventListener('click',function(){openTracklist(album);});
-      const listen=document.createElement('button'); listen.type='button'; listen.textContent='LISTEN NOW';
+      const listen=document.createElement('button'); listen.type='button'; listen.className='release-listen'; listen.textContent='LISTEN NOW';
       listen.addEventListener('click',function(){
         if(typeof window.brhnShowListen==='function') window.brhnShowListen(album);
       });
-      actions.append(view,listen);
-      card.append(img,metaRow);
-      card.append(count,actions); rail.appendChild(card);
+      card.append(img,metaRow,listen); rail.appendChild(card);
     });
   }
 
@@ -4156,4 +4149,29 @@ document.addEventListener('keydown', function(event) {
    padding-bottom:44px!important;
  }
 }
+</style>
+
+<style id="brhn-match-listen-button-style">
+/* Match the compact, left-aligned WATCH NOW / LISTEN NOW button style. */
+.brhn-auto-releases .release-card,
+.brhn-album-card { text-align:left!important; }
+.brhn-auto-releases .release-card .release-listen,
+.brhn-album-card .release-listen {
+  display:block!important;
+  width:max-content!important;
+  max-width:100%!important;
+  margin:10px 0 0!important;
+  padding:6px 14px!important;
+  border:1px solid #b8944e!important;
+  border-radius:18px!important;
+  background:transparent!important;
+  color:#d6b56d!important;
+  font-size:11px!important;
+  font-weight:800!important;
+  letter-spacing:1px!important;
+  line-height:1.4!important;
+  cursor:pointer!important;
+}
+.brhn-auto-releases .release-card .release-listen:hover,
+.brhn-album-card .release-listen:hover {background:#d6b56d!important;color:#080808!important}
 </style>
