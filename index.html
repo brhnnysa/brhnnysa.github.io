@@ -414,17 +414,10 @@ img, iframe, video { max-width:100%; }
     object-fit:cover; object-position:center;
   }
   #brhn-video-home video.brhn-video-hidden { display:none; }
-  #brhn-landing-backdrop { display:none !important; }
   @media (max-width:700px) {
-    #brhn-video-home #brhn-landing-backdrop {
-      display:block !important; position:absolute; inset:0; z-index:0;
-      width:100%; height:100%; object-fit:cover; object-position:center;
-      filter:blur(22px); transform:scale(1.08); opacity:.72;
-      pointer-events:none;
-    }
+    #brhn-video-home { height:100vh; height:100svh; min-height:100vh; min-height:100svh; max-height:none; }
     #brhn-video-home #brhn-landing-video {
-      position:relative; z-index:1; width:100%; height:100%;
-      object-fit:contain; object-position:center; background:transparent;
+      width:100%; height:100%; object-fit:fill; object-position:center;
     }
   }
   #brhn-video-brand {
@@ -489,9 +482,6 @@ img, iframe, video { max-width:100%; }
   <section id="brhn-video-home" aria-label="Brhn Nysa homepage video">
     <video id="brhn-loading-video" autoplay muted playsinline preload="auto" aria-label="Brhn Nysa loading">
       <source src="/brhn-nysa-loading.mp4.mp4" type="video/mp4">
-    </video>
-    <video id="brhn-landing-backdrop" muted playsinline loop autoplay preload="auto" aria-hidden="true">
-      <source src="/brhn-nysa-landing-home-page.mp4.mp4" type="video/mp4">
     </video>
     <video id="brhn-landing-video" class="brhn-video-hidden" muted playsinline loop preload="auto" aria-label="Brhn Nysa landing homepage">
       <source src="/brhn-nysa-landing-home-page.mp4.mp4" type="video/mp4">
