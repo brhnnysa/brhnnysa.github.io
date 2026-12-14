@@ -894,13 +894,13 @@ document.addEventListener('DOMContentLoaded', function () {
       var close=document.getElementById('brhn-artist-pick-dialog-close');
       if(!grid||!dialog||!player||!close)return;
 
-      // Reveal Artist Picks after five deliberate clicks on music controls.
+      // Reveal Artist Picks after three deliberate clicks on music controls.
       var picksDataReady=false;
       var musicClickCount=0;
       var picksRevealStarted=false;
 
       function revealArtistPickCards(){
-        if(picksRevealStarted||!picksDataReady||musicClickCount<5)return;
+        if(picksRevealStarted||!picksDataReady||musicClickCount<3)return;
         picksRevealStarted=true;
         grid.classList.add('brhn-picks-visible');
         Array.prototype.forEach.call(grid.querySelectorAll('.brhn-artist-pick-card'),function(card,index){
