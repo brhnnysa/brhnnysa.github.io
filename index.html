@@ -4131,6 +4131,63 @@ document.addEventListener('keydown', function(event) {
 }
 </style>
 
+
+<style id="brhn-social-footer-separation">
+/* Give the social links and footer actions a distinct footer area after Updates */
+#main-site .social-area.brhn-social-minimal{
+  display:flex!important;
+  flex-direction:column!important;
+  flex-wrap:nowrap!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:28px!important;
+  margin:76px auto 0!important;
+  padding:42px 24px 38px!important;
+  border-top:1px solid rgba(214,181,109,.28)!important;
+  box-sizing:border-box!important;
+}
+#main-site .social-area.brhn-social-minimal .social-links-container{
+  display:flex!important;
+  flex:0 1 auto!important;
+  flex-wrap:wrap!important;
+  justify-content:center!important;
+  align-items:center!important;
+  gap:clamp(18px,3vw,34px)!important;
+  width:100%!important;
+}
+#main-site .social-area.brhn-social-minimal .bottom-actions{
+  display:flex!important;
+  flex:0 1 auto!important;
+  flex-wrap:wrap!important;
+  justify-content:center!important;
+  align-items:center!important;
+  gap:16px!important;
+  width:100%!important;
+  margin:0!important;
+}
+#main-site .social-area.brhn-social-minimal .bottom-actions button{
+  margin:0!important;
+}
+#main-site > footer{
+  margin:0 auto!important;
+  padding:22px 12px 30px!important;
+  border-top:1px solid rgba(255,255,255,.08)!important;
+}
+@media(max-width:700px){
+  #main-site .social-area.brhn-social-minimal{
+    margin-top:52px!important;
+    padding:32px 16px 28px!important;
+    gap:24px!important;
+  }
+  #main-site .social-area.brhn-social-minimal .social-links-container{
+    gap:18px 22px!important;
+  }
+  #main-site .social-area.brhn-social-minimal .bottom-actions{
+    gap:12px!important;
+  }
+}
+</style>
+
 </body>
 </html>
 
