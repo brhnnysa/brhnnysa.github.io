@@ -1059,11 +1059,26 @@ Stream & download anywhere.    </p>
     const d=new Date(value);
     return Number.isNaN(d.getTime())?String(value):d.toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'});
   };
+  // Older catalogue releases from My Darling (SpeedUP) onward use only
+  // the six platforms currently available for those releases. Leals Talk is
+  // the explicit full-platform exception; later releases remain unrestricted.
+  const restrictedPlatformOrder=['audiomack','boomplay','soundcloud','mdundo','genius','audiocom'];
+  const restrictedReleaseCutoff='2026-10-27';
+  const restrictedAlbumTitles=new Set(['Second Chances','She Own It']);
   function showListen(song){
     document.getElementById('brhn-listen-song').textContent=(song.title||'Untitled')+' • Brhn Nysa';
     platforms.replaceChildren();
-    Object.entries(platformMeta).forEach(([key,meta])=>{
-      const url=(song.links||{})[key]||meta.profile;
+    const title=String(song.title||'').trim().toLowerCase();
+    const releaseDate=String(song.releaseDate||song.release_date||'').slice(0,10);
+    const isLealsTalk=title==='leals talk';
+    const isRestrictedAlbum=restrictedAlbumTitles.has(String(song.title||'').trim());
+    const isRestrictedRelease=!isLealsTalk && !!releaseDate && releaseDate<='2026-10-27';
+    const restricted=isRestrictedAlbum||isRestrictedRelease;
+    const platformOrder=restricted?restrictedPlatformOrder:Object.keys(platformMeta);
+    platformOrder.forEach(key=>{
+      const meta=platformMeta[key];
+      if(!meta)return;
+      const url=(song.links||{})[key]||(restricted&&key==='audiocom'?'https://audio.com/brhn-nysa':(!restricted?meta.profile:null));
       if(!url)return;
       const a=document.createElement('a');a.className='brhn-platform-link';a.href=url;a.target='_blank';a.rel='noopener noreferrer';
       const main=document.createElement('span');main.className='brhn-platform-link-main';
