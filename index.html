@@ -952,6 +952,23 @@ document.addEventListener('DOMContentLoaded', function () {
 
 
 
+<style id="brhn-artwork-soft-focus-during-opening">
+/* Keep release and album covers softly blurred while the page is revealing, then sharpen when opening completes. */
+#main-site .brhn-auto-releases .release-card img,
+#main-site .brhn-auto-albums .brhn-album-art {
+  filter:blur(3px);
+  transition:filter 1.2s ease;
+}
+#main-site.is-loaded .brhn-auto-releases .release-card img,
+#main-site.is-loaded .brhn-auto-albums .brhn-album-art {
+  filter:blur(0);
+}
+@media(prefers-reduced-motion:reduce) {
+  #main-site .brhn-auto-releases .release-card img,
+  #main-site .brhn-auto-albums .brhn-album-art { transition-duration:.01ms; }
+}
+</style>
+
 <style id="brhn-slightly-smaller-music-album-artwork">
 /* Reduce music and album artwork cards further for a more compact layout. */
 .brhn-auto-releases .release-card,
