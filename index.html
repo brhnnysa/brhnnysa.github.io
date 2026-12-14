@@ -806,7 +806,6 @@ document.addEventListener('DOMContentLoaded', function () {
 <section aria-label="Artist's Pick" class="audio-section site-section artist-pick">
 
     <div class="artist-pick-heading">
-        <span class="artist-pick-kicker">FEATURED MUSIC</span>
 
 
 
@@ -910,7 +909,7 @@ document.addEventListener('DOMContentLoaded', function () {
             var card=document.createElement('article');card.className='brhn-artist-pick-card';
             var info=document.createElement('div');
             var type=document.createElement('div');type.className='brhn-artist-pick-type';type.textContent=item.type==='PLAYLIST'?'ARTIST PLAYLIST':'ARTIST PICK';
-            var heading=document.createElement('h3');heading.textContent=item.title||('ARTIST PICK '+(index+1));
+            var heading=document.createElement('h3');heading.textContent=item.title||'';
             info.append(type,heading);
             var button=document.createElement('button');button.type='button';button.className='brhn-artist-pick-play';button.textContent='▶  PLAY';
             button.addEventListener('click',function(){
