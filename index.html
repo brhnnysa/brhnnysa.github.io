@@ -443,6 +443,12 @@ img, iframe, video { max-width:100%; }
         loading.classList.add('brhn-video-hidden');
         landing.classList.remove('brhn-video-hidden');
         landing.loop = true;
+        landing.setAttribute('loop', '');
+        landing.addEventListener('ended', function () {
+          landing.currentTime = 0;
+          var replay = landing.play();
+          if (replay && typeof replay.catch === 'function') replay.catch(function () {});
+        });
         var play = landing.play();
         if (play && typeof play.catch === 'function') play.catch(function () {});
       }
