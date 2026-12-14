@@ -896,8 +896,6 @@ document.addEventListener('DOMContentLoaded', function () {
       var picksInteractionDone=false;
       var picksRevealStarted=false;
       var mainSite=document.getElementById('main-site');
-      var listenDialog=document.getElementById('brhn-listen-dialog');
-      var browseFallbacks=new WeakMap();
       function fanIsAtTop(){return window.scrollY<=80;}
       function revealArtistPickCards(){
         if(picksRevealStarted||!picksDataReady||!picksInteractionDone||!mainSite||!mainSite.classList.contains('is-loaded')||!fanIsAtTop())return;
@@ -913,26 +911,28 @@ document.addEventListener('DOMContentLoaded', function () {
         picksInteractionDone=true;
         revealArtistPickCards();
       }
-      function finishCarouselBrowse(){
-        recordMusicInteraction();
-      }
       function watchCarouselBrowse(element){
         if(!element)return;
         var fallback;
         element.addEventListener('scroll',function(){
           if(picksRevealStarted)return;
           window.clearTimeout(fallback);
-          if('onscrollend' in element)return;
-          fallback=window.setTimeout(finishCarouselBrowse,500);
+          fallback=window.setTimeout(recordMusicInteraction,450);
         },{passive:true});
-        element.addEventListener('scrollend',finishCarouselBrowse,{passive:true});
-        element.addEventListener('pointerdown',function(){if(fallback)window.clearTimeout(fallback);},{passive:true});
-        element.addEventListener('touchstart',function(){if(fallback)window.clearTimeout(fallback);},{passive:true});
+        element.addEventListener('scrollend',recordMusicInteraction,{passive:true});
       }
-      watchCarouselBrowse(document.getElementById('brhn-release-rail'));
-      watchCarouselBrowse(document.getElementById('brhn-albums-rail'));
-      if(listenDialog){
-        listenDialog.addEventListener('close',recordMusicInteraction);
+      // This script appears before the Music, Album and Listen markup.
+      // Wait until the full document has been parsed before binding interactions.
+      function attachMusicInteractions(){
+        watchCarouselBrowse(document.getElementById('brhn-release-rail'));
+        watchCarouselBrowse(document.getElementById('brhn-albums-rail'));
+        var listenDialog=document.getElementById('brhn-listen-dialog');
+        if(listenDialog)listenDialog.addEventListener('close',recordMusicInteraction);
+      }
+      if(document.readyState==='loading'){
+        document.addEventListener('DOMContentLoaded',attachMusicInteractions,{once:true});
+      }else{
+        attachMusicInteractions();
       }
       window.addEventListener('scroll',revealArtistPickCards,{passive:true});
       if(mainSite){
