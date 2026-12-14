@@ -426,6 +426,25 @@ img, iframe, video { max-width:100%; }
     width:46px; height:46px; border-radius:50%;
     object-fit:cover; border:2px solid rgba(255,255,255,.9);
   }
+  #brhn-home-navigation {
+    position:absolute; top:34px; right:32px; z-index:6;
+    display:flex; align-items:center; justify-content:flex-end;
+    gap:clamp(16px,2.4vw,34px);
+  }
+  #brhn-home-navigation a {
+    color:#fff; text-decoration:none; font:700 13px/1 Arial,sans-serif;
+    letter-spacing:1.5px; text-shadow:0 2px 10px rgba(0,0,0,.8);
+    transition:opacity .2s ease;
+  }
+  #brhn-home-navigation a:hover,
+  #brhn-home-navigation a:focus-visible { opacity:.68; }
+  @media (max-width:700px) {
+    #brhn-home-navigation {
+      top:78px; left:14px; right:14px; justify-content:space-between;
+      gap:8px;
+    }
+    #brhn-home-navigation a { font-size:10px; letter-spacing:1px; }
+  }
   @media (max-width:700px) {
     #brhn-video-brand { top:16px; left:16px; gap:9px; font-size:1.1rem; }
     #brhn-video-brand img { width:40px; height:40px; }
@@ -450,6 +469,12 @@ img, iframe, video { max-width:100%; }
       <img src="/artist-headshot.jpg" alt="Brhn Nysa profile"/>
       <span>Brhn Nysa</span>
     </div>
+    <nav id="brhn-home-navigation" aria-label="Homepage sections">
+      <a href="#brhn-auto-releases">MUSIC</a>
+      <a href="#brhn-video-section">VIDEO</a>
+      <a href="#brhn-tour-section">TOUR</a>
+      <a href="#brhn-contact-section">CONTACT</a>
+    </nav>
   </section>
 
   <!-- Brhn Nysa AUTOMATIC MUSIC RELEASES -->
@@ -1438,7 +1463,7 @@ img, iframe, video { max-width:100%; }
 }
 </style>
 
-<section class="video-section">
+<section class="video-section" id="brhn-video-section">
     <h2 class="video-heading">VIDEO</h2>
     <div class="video-carousel">
         <button aria-label="Previous videos" class="video-arrow prev">❮</button>
@@ -2059,7 +2084,7 @@ body {
 }
 </style>
 
-<section class="events-section">
+<section class="events-section" id="brhn-tour-section">
     <div class="section-heading">
         <h1>TOUR</h1>
 
@@ -2629,7 +2654,7 @@ document.addEventListener('keydown', function(event) {
     </a>
   </div>
   <!-- BOTTOM NEWSLETTER AND BOOKING BUTTONS -->
-<div class="bottom-actions">
+<div class="bottom-actions" id="brhn-contact-section">
     <button type="button" onclick="openPopup('newsletter-modal')">
         <svg class="bottom-action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m3 6 9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
         <span>Sign Up for a Newsletter</span>
