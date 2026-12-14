@@ -1231,8 +1231,11 @@ Stream & download anywhere.    </p>
       soundCloudKeys.add(key);
     });
 
-    // Sort by official release date so Apple-first discoveries appear in the right place.
+    // Keep Leals Talk permanently first; sort every other release newest-first.
     merged.sort((a,b)=>{
+      const aIsLealsTalk=releaseKey(a.title)==='leals talk';
+      const bIsLealsTalk=releaseKey(b.title)==='leals talk';
+      if(aIsLealsTalk!==bIsLealsTalk)return aIsLealsTalk?-1:1;
       const da=Date.parse(a.releaseDate||'')||0;
       const db=Date.parse(b.releaseDate||'')||0;
       return db-da;
