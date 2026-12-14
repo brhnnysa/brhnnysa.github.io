@@ -877,8 +877,8 @@ document.addEventListener('DOMContentLoaded', function () {
       var dialogTitle=document.getElementById('brhn-artist-pick-dialog-title');
       var close=document.getElementById('brhn-artist-pick-dialog-close');
       if(!grid||!dialog||!player||!close)return;
-      // Reveal the Artist Pick cards ten seconds after the visitor opens the site.
-      window.setTimeout(function(){grid.classList.add('brhn-picks-visible');},10000);
+      // Reveal the Artist Pick cards twenty seconds after the visitor opens the site.
+      window.setTimeout(function(){grid.classList.add('brhn-picks-visible');},20000);
       // Hiding the player must not stop Boomplay playback. Keep the iframe loaded
       // when the dialog is closed; the browser ends playback when the page/browser is closed.
       function closePlayer(){if(dialog.open)dialog.close();}
