@@ -891,19 +891,16 @@ document.addEventListener('DOMContentLoaded', function () {
       var grid=document.getElementById('brhn-artist-picks-grid');
       var dialog=document.getElementById('brhn-artist-pick-dialog');
       var player=document.getElementById('brhn-artist-pick-player');
-      var dialogTitle=document.getElementById('brhn-artist-pick-dialog-title');
       var close=document.getElementById('brhn-artist-pick-dialog-close');
       if(!grid||!dialog||!player||!close)return;
-      // Artist Picks are interaction-triggered, never timer-triggered.
-      // A music/album carousel browse or a Listen dialog visit qualifies.
-      // Reveal only once the fan has finished that interaction and is at the top.
+
+      // Reveal Artist Picks after five deliberate clicks on music controls.
       var picksDataReady=false;
-      var picksInteractionDone=false;
+      var musicClickCount=0;
       var picksRevealStarted=false;
-      var mainSite=document.getElementById('main-site');
-      function fanIsAtTop(){return window.scrollY<=80;}
+
       function revealArtistPickCards(){
-        if(picksRevealStarted||!picksDataReady||!picksInteractionDone||!fanIsAtTop())return;
+        if(picksRevealStarted||!picksDataReady||musicClickCount<5)return;
         picksRevealStarted=true;
         grid.classList.add('brhn-picks-visible');
         Array.prototype.forEach.call(grid.querySelectorAll('.brhn-artist-pick-card'),function(card,index){
@@ -911,85 +908,40 @@ document.addEventListener('DOMContentLoaded', function () {
           card.classList.add('brhn-pick-card-visible');
         });
       }
-      function recordMusicInteraction(){
-        if(picksRevealStarted)return;
-        picksInteractionDone=true;
+
+      document.addEventListener('click',function(event){
+        var control=event.target.closest('.release-listen, #brhn-album-tracklist-listen, #brhn-release-next, #brhn-release-prev, #brhn-albums-next, #brhn-albums-prev');
+        if(!control||picksRevealStarted)return;
+        musicClickCount++;
         revealArtistPickCards();
-      }
-      function watchCarouselBrowse(element){
-        if(!element)return;
-        var touchStart=null;
-        var pointerStart=null;
-        element.addEventListener('wheel',function(event){
-          if(Math.abs(event.deltaX)>6||(event.shiftKey&&Math.abs(event.deltaY)>6))recordMusicInteraction();
-        },{passive:true});
-        element.addEventListener('touchstart',function(event){
-          if(event.touches&&event.touches.length===1)touchStart={x:event.touches[0].clientX,y:event.touches[0].clientY};
-        },{passive:true});
-        element.addEventListener('touchmove',function(event){
-          if(!touchStart||!event.touches||!event.touches.length)return;
-          var dx=event.touches[0].clientX-touchStart.x;
-          var dy=event.touches[0].clientY-touchStart.y;
-          if(Math.abs(dx)>14&&Math.abs(dx)>Math.abs(dy)*1.2){recordMusicInteraction();touchStart=null;}
-        },{passive:true});
-        element.addEventListener('touchend',function(){touchStart=null;},{passive:true});
-        element.addEventListener('pointerdown',function(event){
-          if(event.pointerType==='mouse')pointerStart={x:event.clientX,y:event.clientY};
-        },{passive:true});
-        element.addEventListener('pointerup',function(event){
-          if(!pointerStart)return;
-          var dx=event.clientX-pointerStart.x,dy=event.clientY-pointerStart.y;
-          if(Math.abs(dx)>14&&Math.abs(dx)>Math.abs(dy)*1.2)recordMusicInteraction();
-          pointerStart=null;
-        },{passive:true});
-      }
-      function attachMusicInteractions(){
-        var releaseRail=document.getElementById('brhn-release-rail');
-        var albumRail=document.getElementById('brhn-albums-rail');
-        watchCarouselBrowse(releaseRail);
-        watchCarouselBrowse(albumRail);
-        // Explicit navigation and LISTEN actions count; merely loading or touching a card does not.
-        document.addEventListener('click',function(event){
-          if(event.target.closest('.release-listen, #brhn-album-tracklist-listen, #brhn-release-next, #brhn-release-prev, #brhn-albums-next, #brhn-albums-prev')){
-            recordMusicInteraction();
-          }
-        },true);
-        var listenDialog=document.getElementById('brhn-listen-dialog');
-        if(listenDialog)listenDialog.addEventListener('close',recordMusicInteraction);
-      }
-      if(document.readyState==='loading'){
-        document.addEventListener('DOMContentLoaded',attachMusicInteractions,{once:true});
-      }else{
-        attachMusicInteractions();
-      }
-      window.addEventListener('scroll',revealArtistPickCards,{passive:true});
-      // Hiding the player must not stop Boomplay playback. Keep the iframe loaded
-      // when the dialog is closed; the browser ends playback when the page/browser is closed.
+      },true);
+
+      // If the fifth click happens before the picks data finishes loading,
+      // reveal them as soon as the data is ready.
       function closePlayer(){if(dialog.open)dialog.close();}
       close.addEventListener('click',closePlayer);
       dialog.addEventListener('click',function(event){if(event.target===dialog)closePlayer();});
       document.addEventListener('keydown',function(event){if(event.key==='Escape'&&dialog.open)closePlayer();});
+
       fetch('data/artist-picks.json?refresh='+Date.now(),{cache:'no-store'})
         .then(function(response){if(!response.ok)throw new Error('Artist Picks data unavailable');return response.json();})
         .then(function(items){
           if(!Array.isArray(items))throw new Error('Invalid Artist Picks data');
-          grid.replaceChildren();
-          items.forEach(function(item,index){
-            var validBoomplay=!!item&&/^https:\/\/www\.boomplay\.com\/embed\/[A-Za-z0-9_-]+\/(MUSIC|PLAYLIST)$/.test(item.src||'');
-            if(!validBoomplay)return;
+          grid.innerHTML='';
+          items.forEach(function(item){
+            if(!item||!item.title||!item.url)return;
             var card=document.createElement('article');card.className='brhn-artist-pick-card';
-            var info=document.createElement('div');
+            var details=document.createElement('div');
             var type=document.createElement('div');type.className='brhn-artist-pick-type';type.textContent=item.type==='PLAYLIST'?'ARTIST PLAYLIST':'ARTIST PICK';
-            var heading=document.createElement('h3');heading.textContent=item.title||'';
-            info.append(type,heading);
+            var title=document.createElement('h3');title.textContent=item.title;
+            details.appendChild(type);details.appendChild(title);
             var button=document.createElement('button');button.type='button';button.className='brhn-artist-pick-play';button.textContent='▶  PLAY';
             button.addEventListener('click',function(){
-              dialogTitle.textContent=heading.textContent;
-              player.src=item.src;
+              dialogTitle.textContent='Brhn Nysa — '+item.title;
+              player.src=item.url;
               if(typeof dialog.showModal==='function')dialog.showModal();
-              else window.open(item.src,'_blank','noopener');
             });
-            card.append(info,button);grid.appendChild(card);
+            card.appendChild(details);card.appendChild(button);grid.appendChild(card);
           });
           if(!grid.children.length)throw new Error('No valid Artist Picks found');
           picksDataReady=true;
