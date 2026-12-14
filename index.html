@@ -4133,7 +4133,7 @@ document.addEventListener('keydown', function(event) {
 
 
 <style id="brhn-social-footer-separation">
-/* Keep social links and footer actions grouped at the bottom-right */
+/* Place the social links and footer actions at the desktop's right edge */
 #main-site .social-area.brhn-social-minimal{
   display:flex!important;
   flex-direction:column!important;
@@ -4141,11 +4141,11 @@ document.addEventListener('keydown', function(event) {
   align-items:flex-end!important;
   justify-content:flex-end!important;
   gap:20px!important;
-  width:min(100% - 40px,1100px)!important;
-  max-width:1100px!important;
-  margin:92px auto 0!important;
-  padding:36px 0 28px!important;
-  border-top:1px solid rgba(214,181,109,.28)!important;
+  width:calc(100% - 48px)!important;
+  max-width:none!important;
+  margin:92px 24px 0!important;
+  padding:0 0 12px!important;
+  border:0!important;
   box-sizing:border-box!important;
 }
 #main-site .social-area.brhn-social-minimal .social-links-container{
@@ -4169,16 +4169,19 @@ document.addEventListener('keydown', function(event) {
 }
 #main-site .social-area.brhn-social-minimal .bottom-actions button{margin:0!important}
 #main-site > footer{
-  margin:0 auto!important;
-  padding:18px 12px 30px!important;
+  width:calc(100% - 48px)!important;
+  max-width:none!important;
+  margin:0 24px!important;
+  padding:12px 0 24px!important;
   text-align:right!important;
-  border-top:1px solid rgba(255,255,255,.08)!important;
+  border:0!important;
+  box-sizing:border-box!important;
 }
 @media(max-width:700px){
   #main-site .social-area.brhn-social-minimal{
     width:calc(100% - 32px)!important;
-    margin-top:64px!important;
-    padding:30px 0 24px!important;
+    margin:64px 16px 0!important;
+    padding:0 0 12px!important;
     gap:20px!important;
   }
   #main-site .social-area.brhn-social-minimal .social-links-container,
@@ -4186,7 +4189,11 @@ document.addEventListener('keydown', function(event) {
     justify-content:flex-end!important;
     gap:14px!important;
   }
-  #main-site > footer{text-align:right!important}
+  #main-site > footer{
+    width:calc(100% - 32px)!important;
+    margin:0 16px!important;
+    text-align:right!important;
+  }
 }
 </style>
 
