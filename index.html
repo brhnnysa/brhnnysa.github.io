@@ -450,67 +450,76 @@ document.addEventListener('DOMContentLoaded', function () {
   const percent = document.getElementById('intro-percent');
   const site = document.getElementById('main-site');
 
-  // Deliberate count with visible pauses at 33% and 46%.
-  const startTime = performance.now();
+  // Keep the established pauses, but let the browser's real page-load event
+  // control the final 74% -> 100% reveal.
   const firstRun = 2400;
   const firstPause = 800;
   const secondRun = 1350;
   const secondPause = 900;
-  // After the 46% pause, accelerate quickly to 74%, then finish and fade.
   const thirdRun = 650;
   const finalRun = 450;
-  const totalDuration = firstRun + firstPause + secondRun + secondPause + thirdRun + finalRun;
+  const revealBeforeLoad = firstRun + firstPause + secondRun + secondPause + thirdRun;
+  const startTime = performance.now();
+  let pageLoaded = document.readyState === 'complete';
+  let finishStart = null;
   let overlayFading = false;
+
+  window.addEventListener('load', function () {
+    pageLoaded = true;
+  }, { once: true });
 
   percent.textContent = '0%';
 
   function countUp(now) {
-    const elapsed = Math.min(now - startTime, totalDuration);
+    const elapsed = Math.max(0, now - startTime);
+    const preLoadElapsed = Math.min(elapsed, revealBeforeLoad);
     let value;
-    let eased;
+    let siteProgress;
 
-    if (elapsed < firstRun) {
-      const p = elapsed / firstRun;
-      eased = 1 - Math.pow(1 - p, 1.7);
-      value = Math.floor(eased * 33);
-    } else if (elapsed < firstRun + firstPause) {
+    if (preLoadElapsed < firstRun) {
+      const p = preLoadElapsed / firstRun;
+      value = Math.floor((1 - Math.pow(1 - p, 1.7)) * 33);
+    } else if (preLoadElapsed < firstRun + firstPause) {
       value = 33;
-      eased = 1 - Math.pow(1 - 0.33, 1.7);
-    } else if (elapsed < firstRun + firstPause + secondRun) {
-      const p = (elapsed - firstRun - firstPause) / secondRun;
-      eased = 1 - Math.pow(1 - p, 1.35);
-      value = 33 + Math.floor(eased * 13);
-    } else if (elapsed < firstRun + firstPause + secondRun + secondPause) {
+    } else if (preLoadElapsed < firstRun + firstPause + secondRun) {
+      const p = (preLoadElapsed - firstRun - firstPause) / secondRun;
+      value = 33 + Math.floor((1 - Math.pow(1 - p, 1.35)) * 13);
+    } else if (preLoadElapsed < firstRun + firstPause + secondRun + secondPause) {
       value = 46;
-      eased = 1 - Math.pow(1 - 0.46, 1.35);
-    } else if (elapsed < firstRun + firstPause + secondRun + secondPause + thirdRun) {
-      const p = (elapsed - firstRun - firstPause - secondRun - secondPause) / thirdRun;
-      eased = 1 - Math.pow(1 - p, 1.15);
-      value = 46 + Math.floor(eased * 28);
     } else {
-      const p = Math.min(1, (elapsed - firstRun - firstPause - secondRun - secondPause - thirdRun) / finalRun);
-      eased = 1 - Math.pow(1 - p, 1.1);
-      value = 74 + Math.floor(eased * 26);
+      const p = (preLoadElapsed - firstRun - firstPause - secondRun - secondPause) / thirdRun;
+      value = 46 + Math.floor((1 - Math.pow(1 - p, 1.15)) * 28);
     }
 
-    // The site gradually appears behind the number throughout the count.
-    const overallProgress = elapsed / totalDuration;
-    site.style.opacity = String(1 - Math.pow(1 - overallProgress, 1.4));
+    siteProgress = 0.74 * (preLoadElapsed / revealBeforeLoad);
+
+    if (preLoadElapsed >= revealBeforeLoad && pageLoaded) {
+      if (finishStart === null) finishStart = now;
+      const p = Math.min(1, (now - finishStart) / finalRun);
+      const eased = 1 - Math.pow(1 - p, 1.1);
+      value = 74 + Math.floor(eased * 26);
+      siteProgress = 0.74 + (0.26 * eased);
+    } else if (preLoadElapsed >= revealBeforeLoad) {
+      value = 74;
+      siteProgress = 0.74;
+    }
+
+    site.style.opacity = String(1 - Math.pow(1 - siteProgress, 1.4));
     percent.textContent = value + '%';
 
-    // Fade the counter immediately after it passes 74%.
     if (value > 74 && !overlayFading) {
       overlayFading = true;
       overlay.classList.add('is-hidden');
     }
 
-    if (elapsed < totalDuration) {
-      requestAnimationFrame(countUp);
-    } else {
+    if (finishStart !== null && now - finishStart >= finalRun) {
       percent.textContent = '100%';
       site.style.opacity = '1';
       site.classList.add('is-loaded');
+      return;
     }
+
+    requestAnimationFrame(countUp);
   }
 
   requestAnimationFrame(countUp);
