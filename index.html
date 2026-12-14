@@ -456,8 +456,9 @@ document.addEventListener('DOMContentLoaded', function () {
   const firstPause = 800;
   const secondRun = 1350;
   const secondPause = 900;
-  const thirdRun = 1800;
-  const finalRun = 1500;
+  // After the 46% pause, accelerate quickly to 74%, then finish and fade.
+  const thirdRun = 650;
+  const finalRun = 450;
   const totalDuration = firstRun + firstPause + secondRun + secondPause + thirdRun + finalRun;
   let overlayFading = false;
 
