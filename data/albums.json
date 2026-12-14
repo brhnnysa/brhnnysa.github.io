@@ -1,7 +1,7 @@
 {
   "artist": "Brhn Nysa",
   "source": "Audio.com authenticated API",
-  "updatedAt": "2026-12-14T07:11:42.156658+00:00",
+  "updatedAt": "2026-12-14T13:24:57.531Z",
   "albums": [
     {
       "id": "1880177422512361",
@@ -48,7 +48,7 @@
       "title": "She Own It",
       "artist": "Brhn Nysa",
       "releaseDate": "2026-10-27",
-      "artwork": "https://audio.com/s3w/audio.com.static/audio/image/42/38/1880177065933842-1880177131096439.jpeg",
+      "artwork": "https://audio.com/s3w/audio.com.static/collection/image/70/91/1880177273879170-1884556281820692.jpeg",
       "url": "https://audio.com/brhn-nysa/collections/she-own-it",
       "links": {
         "audiomack": "https://audiomack.com/brhnnysa/",
