@@ -956,7 +956,7 @@ document.addEventListener('DOMContentLoaded', function () {
 /* Keep release and album covers softly blurred while the page is revealing, then sharpen when opening completes. */
 #main-site .brhn-auto-releases .release-card img,
 #main-site .brhn-auto-albums .brhn-album-art {
-  filter:blur(3px);
+  filter:blur(3px) brightness(.48);
   transition:filter 1.2s ease;
 }
 #main-site.is-loaded .brhn-auto-releases .release-card img,
