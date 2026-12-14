@@ -441,68 +441,71 @@ img, iframe, video { max-width:100%; }
       rgba(10,10,10,.72) 70%,
       #0a0a0a 100%);
   }
-  /* Animated fire overlay, positioned at the described lower-right bat area. */
+  /* Sky-to-bat lightning and fire-breath overlay. */
   #brhn-bat-fire {
-    position:absolute; left:82%; top:67%; width:22px; height:180px;
-    z-index:6; pointer-events:none; opacity:0;
-    transform:translateX(-50%);
-    animation:brhn-bat-fire-breath 3.6s ease-in-out infinite;
-    filter:drop-shadow(0 0 7px rgba(255,105,20,.65));
+    position:absolute; inset:0; z-index:6; pointer-events:none;
+    overflow:hidden; opacity:0;
+    animation:brhn-storm-cycle 4.8s ease-in-out infinite;
   }
-  #brhn-bat-fire::before {
-    content:""; position:absolute; left:50%; top:0;
-    width:30px; height:30px; border-radius:50%;
-    transform:translate(-50%,-35%);
-    background:radial-gradient(circle,rgba(255,245,170,.98) 0 12%,rgba(255,143,30,.88) 28%,rgba(255,65,10,.42) 52%,transparent 74%);
-    opacity:0;
-    animation:brhn-bat-fire-burst 3.6s ease-out infinite;
+  #brhn-bat-fire svg { width:100%; height:100%; display:block; overflow:visible; }
+  #brhn-bat-fire .brhn-sky-glow {
+    fill:url(#brhn-storm-glow); opacity:0;
+    animation:brhn-sky-flash 4.8s ease-in-out infinite;
   }
-  #brhn-bat-fire .brhn-fire-stream {
-    position:absolute; left:50%; top:5px; width:15px; height:142px;
-    transform:translateX(-50%) scaleY(0); transform-origin:top center;
-    border-radius:55% 45% 60% 40% / 8% 8% 92% 92%;
-    background:linear-gradient(to bottom,#fff6bd 0%,#ffe05a 13%,#ff9826 38%,#f04412 72%,rgba(180,20,0,0) 100%);
-    filter:blur(1px);
-    animation:brhn-bat-fire-stream 3.6s ease-in-out infinite;
+  #brhn-bat-fire .brhn-lightning {
+    fill:none; stroke:#e8f6ff; stroke-width:5; stroke-linecap:round;
+    stroke-linejoin:round; stroke-dasharray:650; stroke-dashoffset:650;
+    filter:url(#brhn-lightning-glow);
+    animation:brhn-lightning-strike 4.8s ease-out infinite;
   }
-  #brhn-bat-fire .brhn-fire-core {
-    position:absolute; left:50%; top:7px; width:6px; height:112px;
-    transform:translateX(-50%) scaleY(0); transform-origin:top center;
-    border-radius:50% 50% 60% 60%;
-    background:linear-gradient(to bottom,#fff 0%,#fff0a0 25%,#ffb02e 68%,rgba(255,80,0,0) 100%);
-    filter:blur(.5px);
-    animation:brhn-bat-fire-core 3.6s ease-in-out infinite;
+  #brhn-bat-fire .brhn-lightning-core {
+    fill:none; stroke:#fff; stroke-width:2; stroke-linecap:round;
+    stroke-linejoin:round; stroke-dasharray:650; stroke-dashoffset:650;
+    animation:brhn-lightning-strike 4.8s ease-out infinite;
   }
-  @keyframes brhn-bat-fire-breath {
-    0%,8%,78%,100% { opacity:0; }
-    12%,68% { opacity:1; }
+  #brhn-bat-fire .brhn-fire-outer {
+    fill:none; stroke:#f04412; stroke-width:27; stroke-linecap:round;
+    stroke-linejoin:round; stroke-dasharray:560; stroke-dashoffset:560;
+    filter:url(#brhn-fire-glow);
+    animation:brhn-fire-release 4.8s ease-in-out infinite;
   }
-  @keyframes brhn-bat-fire-burst {
-    0%,8%,78%,100% { opacity:0; transform:translate(-50%,-35%) scale(.35); }
-    13% { opacity:1; transform:translate(-50%,-35%) scale(1.25); }
-    23%,65% { opacity:.7; transform:translate(-50%,-35%) scale(.8); }
+  #brhn-bat-fire .brhn-fire-mid {
+    fill:none; stroke:#ff9b20; stroke-width:15; stroke-linecap:round;
+    stroke-linejoin:round; stroke-dasharray:560; stroke-dashoffset:560;
+    animation:brhn-fire-release 4.8s ease-in-out infinite;
   }
-  @keyframes brhn-bat-fire-stream {
-    0%,10%,78%,100% { transform:translateX(-50%) scaleY(0); opacity:0; }
-    16% { transform:translateX(-50%) scaleY(.28); opacity:1; }
-    27%,64% { transform:translateX(-50%) scaleY(1); opacity:.96; }
-    74% { transform:translateX(-50%) scaleY(.15); opacity:0; }
+  #brhn-bat-fire .brhn-fire-hot {
+    fill:none; stroke:#fff2a6; stroke-width:6; stroke-linecap:round;
+    stroke-linejoin:round; stroke-dasharray:560; stroke-dashoffset:560;
+    animation:brhn-fire-release 4.8s ease-in-out infinite;
   }
-  @keyframes brhn-bat-fire-core {
-    0%,10%,78%,100% { transform:translateX(-50%) scaleY(0); opacity:0; }
-    18% { transform:translateX(-50%) scaleY(.25); opacity:1; }
-    30%,62% { transform:translateX(-50%) scaleY(1); opacity:.95; }
-    73% { transform:translateX(-50%) scaleY(.1); opacity:0; }
+  @keyframes brhn-storm-cycle {
+    0%,9%,86%,100% { opacity:0; }
+    11%,74% { opacity:1; }
   }
-  @media(max-width:700px) {
-    #brhn-bat-fire { left:82%; top:67%; height:145px; }
-    #brhn-bat-fire .brhn-fire-stream { height:112px; }
-    #brhn-bat-fire .brhn-fire-core { height:88px; }
+  @keyframes brhn-sky-flash {
+    0%,8%,86%,100% { opacity:0; }
+    10% { opacity:.9; }
+    13%,20% { opacity:.15; }
+    23% { opacity:.75; }
+    27%,100% { opacity:0; }
+  }
+  @keyframes brhn-lightning-strike {
+    0%,8%,100% { stroke-dashoffset:650; opacity:0; }
+    10% { stroke-dashoffset:430; opacity:1; }
+    14% { stroke-dashoffset:0; opacity:1; }
+    19% { stroke-dashoffset:0; opacity:.25; }
+    22% { stroke-dashoffset:0; opacity:1; }
+    29%,100% { stroke-dashoffset:0; opacity:0; }
+  }
+  @keyframes brhn-fire-release {
+    0%,22%,100% { stroke-dashoffset:560; opacity:0; }
+    29% { stroke-dashoffset:420; opacity:1; }
+    43%,70% { stroke-dashoffset:0; opacity:.95; }
+    80% { stroke-dashoffset:0; opacity:0; }
   }
   @media(prefers-reduced-motion:reduce) {
-    #brhn-bat-fire, #brhn-bat-fire::before,
-    #brhn-bat-fire .brhn-fire-stream,
-    #brhn-bat-fire .brhn-fire-core { animation:none !important; opacity:0 !important; }
+    #brhn-bat-fire { display:none !important; }
   }
   #brhn-video-brand {
     position:absolute; top:24px; left:28px; z-index:5;
@@ -598,8 +601,29 @@ img, iframe, video { max-width:100%; }
     </video>
     <div id="brhn-video-bottom-fade" aria-hidden="true"></div>
     <div id="brhn-bat-fire" aria-hidden="true">
-      <span class="brhn-fire-stream"></span>
-      <span class="brhn-fire-core"></span>
+      <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" role="presentation">
+        <defs>
+          <radialGradient id="brhn-storm-glow">
+            <stop offset="0" stop-color="#d9efff" stop-opacity=".9"/>
+            <stop offset=".38" stop-color="#8bbcff" stop-opacity=".34"/>
+            <stop offset="1" stop-color="#8bbcff" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="brhn-lightning-glow" x="-100%" y="-100%" width="300%" height="300%">
+            <feGaussianBlur stdDeviation="9" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <filter id="brhn-fire-glow" x="-100%" y="-100%" width="300%" height="300%">
+            <feGaussianBlur stdDeviation="7" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <ellipse class="brhn-sky-glow" cx="860" cy="330" rx="260" ry="310"/>
+        <path class="brhn-lightning" d="M930 25 L878 132 L910 176 L842 256 L866 302 L812 390 L835 438 L790 650"/>
+        <path class="brhn-lightning-core" d="M930 25 L878 132 L910 176 L842 256 L866 302 L812 390 L835 438 L790 650"/>
+        <path class="brhn-fire-outer" d="M790 650 C748 657 720 682 735 720 C752 761 710 795 678 830 C645 865 603 891 520 950"/>
+        <path class="brhn-fire-mid" d="M790 650 C748 657 720 682 735 720 C752 761 710 795 678 830 C645 865 603 891 520 950"/>
+        <path class="brhn-fire-hot" d="M790 650 C748 657 720 682 735 720 C752 761 710 795 678 830 C645 865 603 891 520 950"/>
+      </svg>
     </div>
       <div id="brhn-scroll-cue" aria-hidden="true">SCROLL</div>
     <div id="brhn-video-brand" aria-label="Brhn Nysa">
