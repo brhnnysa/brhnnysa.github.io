@@ -4403,9 +4403,17 @@ document.addEventListener('keydown', function(event) {
 </style>
 
 <style id="brhn-uniform-site-black">
-/* One exact solid-black canvas across the page's actual direct-child sections. */
+/* One exact solid-black canvas across every homepage section. */
 html, body, #main-site {
   background:#050505 !important;
+  background-color:#050505 !important;
+}
+/* Explicitly lock the album and video sections, whose older rules set #080808. */
+#main-site > #brhn-auto-albums,
+#main-site > #brhn-video-section {
+  background:#050505 !important;
+  background-color:#050505 !important;
+  background-image:none !important;
 }
 #main-site > section:not(#brhn-video-home),
 #main-site > .social-area,
@@ -4414,5 +4422,5 @@ html, body, #main-site {
   background-color:#050505 !important;
   background-image:none !important;
 }
-/* Keep content cards and artwork surfaces unchanged; only section canvases are unified. */
+/* Keep artwork cards and their individual designs unchanged. */
 </style>
