@@ -1110,7 +1110,7 @@ Stream & download anywhere.    </p>
       const arrow=document.createElement('span');arrow.textContent='↗';a.append(main,arrow);platforms.appendChild(a);
     });
     // Ensure JOOX is always available in the WHERE DO YOU WANT TO LISTEN? dialog.
-    if(!platforms.querySelector('a[href="https://www.joox.com/hk/artist/fWvNu17U9zekJiYucu3ccw=="]')){
+    if(!restricted && !platforms.querySelector('a[href="https://www.joox.com/hk/artist/fWvNu17U9zekJiYucu3ccw=="]')){
       const joox=document.createElement('a');
       joox.className='brhn-platform-link';
       joox.href='https://www.joox.com/hk/artist/fWvNu17U9zekJiYucu3ccw==';
