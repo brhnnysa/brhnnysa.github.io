@@ -4403,17 +4403,16 @@ document.addEventListener('keydown', function(event) {
 </style>
 
 <style id="brhn-uniform-site-black">
-/* Keep the main page sections on one consistent solid-black canvas. */
-#main-site main > .site-section,
-#main-site main > .audio-section,
-#main-site main > .latest-releases,
-#main-site main > .brhn-auto-albums,
-#main-site main > .video-section,
-#main-site main > .events-section,
-#main-site main > .brhn-news-section,
+/* One exact solid-black canvas across the page's actual direct-child sections. */
+html, body, #main-site {
+  background:#050505 !important;
+}
+#main-site > section:not(#brhn-video-home),
 #main-site > .social-area,
 #main-site > footer {
+  background:#050505 !important;
   background-color:#050505 !important;
   background-image:none !important;
 }
+/* Keep content cards and artwork surfaces unchanged; only section canvases are unified. */
 </style>
