@@ -535,19 +535,21 @@ img, iframe, video { max-width:100%; }
     display:flex; align-items:center; justify-content:flex-end;
     gap:clamp(16px,2.4vw,34px);
   }
-  #brhn-home-navigation a {
-    color:#fff; text-decoration:none; font:700 13px/1 Arial,sans-serif;
-    letter-spacing:1.5px; text-shadow:0 2px 10px rgba(0,0,0,.8);
+  #brhn-home-navigation button {
+    appearance:none; -webkit-appearance:none; border:0; padding:0;
+    background:transparent; color:#fff; cursor:pointer;
+    font:700 13px/1 Arial,sans-serif; letter-spacing:1.5px;
+    text-shadow:0 2px 10px rgba(0,0,0,.8);
     transition:opacity .2s ease;
   }
-  #brhn-home-navigation a:hover,
-  #brhn-home-navigation a:focus-visible { opacity:.68; }
+  #brhn-home-navigation button:hover,
+  #brhn-home-navigation button:focus-visible { opacity:.68; }
   @media (max-width:700px) {
     #brhn-home-navigation {
       top:78px; left:14px; right:14px; justify-content:space-between;
       gap:8px;
     }
-    #brhn-home-navigation a { font-size:10px; letter-spacing:1px; }
+    #brhn-home-navigation button { font-size:10px; letter-spacing:1px; }
   }
   @media (max-width:700px) {
     #brhn-video-brand { top:16px; left:16px; gap:9px; font-size:1.1rem; }
@@ -651,21 +653,20 @@ img, iframe, video { max-width:100%; }
       <span>Brhn Nysa</span>
     </div>
     <nav id="brhn-home-navigation" aria-label="Homepage sections">
-      <a href="#brhn-auto-releases">MUSIC</a>
-      <a href="#brhn-video-section">VIDEO</a>
-      <a href="#brhn-tour-section">TOUR</a>
-      <a href="#brhn-contact-section">CONTACT</a>
+      <button type="button" data-scroll-target="brhn-auto-releases">MUSIC</button>
+      <button type="button" data-scroll-target="brhn-video-section">VIDEO</button>
+      <button type="button" data-scroll-target="brhn-tour-section">TOUR</button>
+      <button type="button" data-scroll-target="brhn-contact-section">CONTACT</button>
     </nav>
     <script>
       (function () {
         var nav = document.getElementById('brhn-home-navigation');
         if (!nav) return;
         nav.addEventListener('click', function (event) {
-          var link = event.target.closest('a[href^="#"]');
-          if (!link || !nav.contains(link)) return;
-          var target = document.getElementById(link.getAttribute('href').slice(1));
+          var control = event.target.closest('button[data-scroll-target]');
+          if (!control || !nav.contains(control)) return;
+          var target = document.getElementById(control.getAttribute('data-scroll-target'));
           if (!target) return;
-          event.preventDefault();
           target.scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
       })();
