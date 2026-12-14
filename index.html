@@ -841,54 +841,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
 
 
-        <p id="brhn-featured-music-message" class="brhn-lyric-message" aria-label="Press play and enjoy Brhn Nysa's featured music right here on the website." aria-live="polite"></p>
-        <style id="brhn-featured-music-lyric-style">
-          .brhn-lyric-message{min-height:1.6em;margin:12px auto 0;max-width:620px;text-align:center;color:inherit}
-          .brhn-lyric-message span{display:inline-block;margin-right:.25em;opacity:0;transform:translateY(9px);animation:brhnLyricWord .42s ease forwards}
-          .brhn-lyric-message span:last-child{margin-right:0}
-          @keyframes brhnLyricWord{to{opacity:1;transform:translateY(0)}}
-          .brhn-lyric-message.brhn-lyric-out{animation:brhnLyricFade .55s ease forwards}
-          @keyframes brhnLyricFade{to{opacity:0;transform:translateY(-5px)}}
-          @media(max-width:700px){
-            .brhn-lyric-message{box-sizing:border-box;width:calc(100vw - 32px);max-width:100%;margin-left:auto;margin-right:auto;padding:0 8px;white-space:normal;overflow-wrap:break-word;text-align:center;font-size:clamp(9px,2.8vw,11px);letter-spacing:-.02em;line-height:1.5}
-            .brhn-lyric-message span{margin-right:.16em}
-          }
-          @media(prefers-reduced-motion:reduce){.brhn-lyric-message span,.brhn-lyric-message.brhn-lyric-out{animation:none;opacity:1;transform:none}}
-        </style>
-        <script id="brhn-featured-music-lyric-script">
-        (function(){
-          var message=document.getElementById('brhn-featured-music-message');
-          if(!message)return;
-          var words="Press play and enjoy Brhn Nysa's featured music right here on the website.".split(' ');
-          function showMessage(){
-            message.classList.remove('brhn-lyric-out');
-            message.replaceChildren();
-            words.forEach(function(word,index){
-              var span=document.createElement('span');
-              span.textContent=word;
-              span.style.animationDelay=(index*0.12)+'s';
-              message.appendChild(span);
-            });
-            window.setTimeout(function(){message.classList.add('brhn-lyric-out');},3650);
-          }
-          var cycle=null;
-          function isAtPageTop(){return window.scrollY<=24;}
-          function hideMessage(){message.classList.add('brhn-lyric-out');}
-          function runCycle(){
-            if(!isAtPageTop()){hideMessage();return;}
-            showMessage();
-          }
-          window.addEventListener('scroll',function(){
-            if(!isAtPageTop())hideMessage();
-          },{passive:true});
-          window.addEventListener('load',function(){
-            window.setTimeout(function(){
-              if(isAtPageTop())showMessage();
-              cycle=window.setInterval(runCycle,5000);
-            },5000);
-          },{once:true});
-        })();
-        </script>
+        
     </div>
 
     <style id="brhn-artist-picks-style">
