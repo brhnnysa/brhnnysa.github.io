@@ -4969,3 +4969,24 @@ html, body, #main-site {
   }
 }
 </style>
+
+
+<style id="brhn-footer-restore-original-divider">
+@media(min-width:701px){
+  /* Restore the single existing divider above the social icons. */
+  #main-site .social-area.brhn-social-minimal .social-links-container{
+    border-top:1px solid #242424!important;
+    padding-top:12px!important;
+    padding-bottom:0!important;
+  }
+  /* Remove the two artificial button underlines; keep only the original divider. */
+  #main-site .social-area.brhn-social-minimal .bottom-actions button::after{
+    content:none!important;
+    display:none!important;
+  }
+  /* Lower the button row closer to the original divider, without moving the icons. */
+  #main-site .social-area.brhn-social-minimal .bottom-actions{
+    transform:translateY(28px)!important;
+  }
+}
+</style>
