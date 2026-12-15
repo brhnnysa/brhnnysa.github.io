@@ -1323,6 +1323,16 @@ img, iframe, video { max-width:100%; }
 </script>
 <!-- END Brhn Nysa AUTOMATIC MUSIC RELEASES -->
 
+<!-- Brhn Nysa homepage video preview strip -->
+<section class="brhn-homepage-video-preview" aria-label="Brhn Nysa homepage video preview">
+  <video class="brhn-homepage-video-preview-player" autoplay muted playsinline loop preload="metadata"
+         disablepictureinpicture controlslist="nodownload noplaybackrate"
+         draggable="false" oncontextmenu="return false"
+         aria-label="Brhn Nysa homepage video">
+    <source src="/brhn-nysa-landing-home-page.mp4.mp4" type="video/mp4">
+  </video>
+</section>
+
 <!-- Brhn Nysa AUTOMATIC ALBUMS -->
 <section id="brhn-auto-albums" class="brhn-auto-albums" aria-labelledby="brhn-albums-title">
   <h2 id="brhn-albums-title" class="brhn-albums-heading">ALBUM</h2>
@@ -5011,5 +5021,60 @@ html, body, #main-site {
   padding:0!important;
   line-height:1.15!important;
   text-align:center!important;
+}
+</style>
+
+
+<style id="brhn-homepage-video-preview-strip-style">
+/* A wide, shallow, autoplaying preview of the same homepage landing video. */
+#main-site > .brhn-auto-releases{
+  margin-bottom:0!important;
+  padding-bottom:0!important;
+}
+#main-site > .brhn-homepage-video-preview{
+  position:relative!important;
+  display:block!important;
+  width:100%!important;
+  height:clamp(95px,12.6vw,188px)!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:0!important;
+  overflow:hidden!important;
+  background:#050505!important;
+  box-sizing:border-box!important;
+  line-height:0!important;
+  isolation:isolate!important;
+}
+#main-site .brhn-homepage-video-preview-player{
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:0!important;
+  object-fit:cover!important;
+  object-position:center 42%!important;
+  border:0!important;
+  outline:0!important;
+  pointer-events:none!important;
+}
+#main-site > .brhn-auto-albums{
+  margin-top:0!important;
+  padding-top:32px!important;
+}
+@media(max-width:700px){
+  #main-site > .brhn-homepage-video-preview{
+    height:clamp(95px,24vw,150px)!important;
+  }
+  #main-site > .brhn-auto-albums{
+    padding-top:26px!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  #main-site .brhn-homepage-video-preview-player{
+    animation:none!important;
+  }
 }
 </style>
