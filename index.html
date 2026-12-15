@@ -4700,3 +4700,29 @@ html, body, #main-site {
   #main-site .social-area.brhn-social-minimal .social-links-container{justify-content:flex-start!important}
 }
 </style>
+
+<style id="brhn-footer-social-divider-compact-copyright">
+/* A fine horizontal divider sits directly above the social icons. */
+#main-site .social-area.brhn-social-minimal .social-links-container{
+  border-top:1px solid #242424!important;
+  padding-top:12px!important;
+  padding-bottom:0!important;
+}
+/* Keep the copyright close to its top divider, with no spare space below. */
+#main-site footer{
+  padding:7px 24px 0!important;
+  margin:0!important;
+  min-height:0!important;
+}
+#main-site footer p{
+  margin:0!important;
+  padding:0!important;
+  line-height:1.15!important;
+}
+@media(max-width:700px){
+  #main-site .social-area.brhn-social-minimal .social-links-container{
+    padding-top:9px!important;
+  }
+  #main-site footer{padding:6px 16px 0!important}
+}
+</style>
