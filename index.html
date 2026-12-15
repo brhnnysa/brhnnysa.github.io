@@ -4744,3 +4744,66 @@ html, body, #main-site {
   #main-site footer{padding:6px 16px 0!important}
 }
 </style>
+
+
+<style id="brhn-footer-final-desktop-mobile-order">
+/* Desktop: Booking and Newsletter form a horizontal row above the social icons. */
+@media(min-width:701px){
+  #main-site .social-area.brhn-social-minimal{
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:stretch!important;
+    justify-content:flex-start!important;
+    min-height:0!important;
+    gap:18px!important;
+  }
+  #main-site .social-area.brhn-social-minimal .bottom-actions{
+    order:1!important;
+    display:flex!important;
+    flex-direction:row!important;
+    flex-wrap:nowrap!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+    gap:14px!important;
+    width:100%!important;
+    margin:0!important;
+  }
+  #main-site .social-area.brhn-social-minimal .bottom-actions button{
+    width:auto!important;
+    max-width:none!important;
+    margin:0!important;
+  }
+  #main-site .social-area.brhn-social-minimal .social-links-container{
+    order:2!important;
+    width:100%!important;
+    align-self:stretch!important;
+    justify-content:flex-end!important;
+    border-top:1px solid #242424!important;
+    padding:12px 0 0!important;
+    margin:0!important;
+  }
+}
+/* Mobile: keep Booking and Newsletter side by side. */
+@media(max-width:700px){
+  #main-site .social-area.brhn-social-minimal .bottom-actions{
+    display:flex!important;
+    flex-direction:row!important;
+    flex-wrap:nowrap!important;
+  }
+  #main-site footer{
+    padding-bottom:0!important;
+    margin-bottom:0!important;
+    min-height:0!important;
+  }
+}
+/* Compact copyright with no extra space beneath it, on every screen. */
+#main-site footer{
+  padding-bottom:0!important;
+  margin-bottom:0!important;
+  min-height:0!important;
+}
+#main-site footer p{
+  margin-bottom:0!important;
+  padding-bottom:0!important;
+}
+</style>
