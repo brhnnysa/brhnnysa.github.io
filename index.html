@@ -4465,3 +4465,114 @@ html, body, #main-site {
   font-size:12px !important;
 }
 </style>
+
+
+<style id="brhn-footer-redesign">
+/* Footer layout: newsletter and booking stacked on the left; social links on the right. */
+#main-site > .social-area.brhn-social-minimal{
+  display:grid!important;
+  grid-template-columns:minmax(190px,1fr) minmax(0,auto)!important;
+  grid-template-areas:"actions socials"!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  column-gap:32px!important;
+  row-gap:18px!important;
+  width:calc(100% - 48px)!important;
+  max-width:none!important;
+  margin:18px 24px 0!important;
+  padding:18px 0 20px!important;
+  box-sizing:border-box!important;
+  border:0!important;
+}
+#main-site > .social-area.brhn-social-minimal .bottom-actions{
+  grid-area:actions!important;
+  display:flex!important;
+  flex-direction:column!important;
+  flex-wrap:nowrap!important;
+  align-items:flex-start!important;
+  justify-content:center!important;
+  gap:24px!important;
+  width:max-content!important;
+  max-width:100%!important;
+  margin:0!important;
+}
+#main-site > .social-area.brhn-social-minimal .bottom-actions button{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  min-height:38px!important;
+  margin:0!important;
+  padding:8px 14px!important;
+  white-space:nowrap!important;
+}
+#main-site > .social-area.brhn-social-minimal .social-links-container{
+  grid-area:socials!important;
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  align-content:center!important;
+  gap:clamp(14px,2vw,26px)!important;
+  width:auto!important;
+  max-width:100%!important;
+  margin:0!important;
+}
+#main-site > .footer, #main-site > footer{
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:12px 24px 14px!important;
+  border-top:1px solid #1f1f1f!important;
+  text-align:center!important;
+  box-sizing:border-box!important;
+}
+#main-site > footer p{
+  margin:0!important;
+  padding:0!important;
+  line-height:1.2!important;
+  font-size:12px!important;
+}
+@media(max-width:700px){
+  #main-site > .social-area.brhn-social-minimal{
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+    column-gap:12px!important;
+    width:calc(100% - 32px)!important;
+    margin:18px 16px 0!important;
+    padding:16px 0 18px!important;
+  }
+  #main-site > .social-area.brhn-social-minimal .bottom-actions{
+    align-items:flex-start!important;
+    gap:18px!important;
+  }
+  #main-site > .social-area.brhn-social-minimal .bottom-actions button{
+    max-width:100%!important;
+    padding:7px 10px!important;
+    font-size:11px!important;
+  }
+  #main-site > .social-area.brhn-social-minimal .social-links-container{
+    justify-content:flex-end!important;
+    gap:12px!important;
+  }
+  #main-site > .social-area.brhn-social-minimal .social-icon{
+    flex:0 0 22px!important;
+    width:22px!important;
+    min-width:22px!important;
+  }
+  #main-site > .social-area.brhn-social-minimal .social-icon svg{
+    width:20px!important;
+    height:20px!important;
+  }
+  #main-site > footer{padding:10px 16px 12px!important}
+}
+@media(max-width:360px){
+  #main-site > .social-area.brhn-social-minimal{
+    grid-template-columns:1fr!important;
+    grid-template-areas:"actions" "socials"!important;
+    row-gap:20px!important;
+  }
+  #main-site > .social-area.brhn-social-minimal .social-links-container{
+    justify-content:flex-start!important;
+  }
+}
+</style>
