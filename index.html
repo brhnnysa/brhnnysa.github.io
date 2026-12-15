@@ -4955,3 +4955,17 @@ html, body, #main-site {
   padding-bottom:0!important;
 }
 </style>
+
+
+<style id="brhn-footer-button-line-spacing-fix">
+@media(min-width:701px){
+  /* Lower the Booking/Newsletter row so each button nearly touches its own divider.
+     Compensate the divider offset to keep both lines and the social icons in place. */
+  #main-site .social-area.brhn-social-minimal .bottom-actions{
+    transform:translateY(15px)!important;
+  }
+  #main-site .social-area.brhn-social-minimal .bottom-actions button::after{
+    bottom:-2px!important;
+  }
+}
+</style>
