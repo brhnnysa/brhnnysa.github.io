@@ -4807,3 +4807,63 @@ html, body, #main-site {
   padding-bottom:0!important;
 }
 </style>
+
+
+<style id="brhn-footer-right-aligned-group">
+/* Keep the action buttons, divider, social icons and copyright together as one right-aligned footer group. */
+@media(min-width:701px){
+  #main-site .social-area.brhn-social-minimal{
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:flex-end!important;
+    justify-content:flex-start!important;
+    width:max-content!important;
+    max-width:100%!important;
+    min-height:0!important;
+    margin:18px 24px 0 auto!important;
+    gap:0!important;
+  }
+  #main-site .social-area.brhn-social-minimal .bottom-actions{
+    order:1!important;
+    display:flex!important;
+    flex-direction:row!important;
+    flex-wrap:nowrap!important;
+    justify-content:flex-end!important;
+    align-items:center!important;
+    width:max-content!important;
+    padding:0!important;
+    margin:0 0 12px!important;
+    gap:14px!important;
+  }
+  #main-site .social-area.brhn-social-minimal .bottom-actions button{
+    width:auto!important;
+    max-width:none!important;
+    margin:0!important;
+  }
+  #main-site .social-area.brhn-social-minimal .social-links-container{
+    order:2!important;
+    display:flex!important;
+    width:max-content!important;
+    max-width:100%!important;
+    justify-content:flex-end!important;
+    align-self:flex-end!important;
+    border-top:1px solid #242424!important;
+    padding:12px 0 0!important;
+    margin:0!important;
+  }
+  #main-site footer{
+    width:max-content!important;
+    max-width:100%!important;
+    margin:6px 24px 0 auto!important;
+    padding:0!important;
+    text-align:right!important;
+    min-height:0!important;
+  }
+  #main-site footer p{
+    margin:0!important;
+    padding:0!important;
+    line-height:1.15!important;
+    text-align:right!important;
+  }
+}
+</style>
