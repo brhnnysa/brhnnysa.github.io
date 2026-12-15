@@ -4601,7 +4601,7 @@ html, body, #main-site {
 /* Apply the footer redesign to the real nested social-area element, not only a direct child. */
 #main-site .social-area.brhn-social-minimal{
   display:grid!important;
-  grid-template-columns:minmax(190px,1fr) minmax(0,auto)!important;
+  grid-template-columns:minmax(190px,1fr) minmax(0,1fr)!important;
   grid-template-areas:"actions socials"!important;
   align-items:end!important;
   justify-content:space-between!important;
@@ -4640,6 +4640,10 @@ html, body, #main-site {
 #main-site .social-area.brhn-social-minimal .social-links-container{
   grid-area:socials!important;
   display:flex!important;
+  width:100%!important;
+  box-sizing:border-box!important;
+  border-top:1px solid #242424!important;
+  padding-top:12px!important;
   flex-direction:row!important;
   flex-wrap:wrap!important;
   justify-content:flex-end!important;
@@ -4710,9 +4714,10 @@ html, body, #main-site {
 }
 /* Keep the copyright close to its top divider, with no spare space below. */
 #main-site footer{
-  padding:7px 24px 0!important;
+  padding:4px 24px 0!important;
   margin:0!important;
   min-height:0!important;
+  border-top:0!important;
 }
 #main-site footer p{
   margin:0!important;
