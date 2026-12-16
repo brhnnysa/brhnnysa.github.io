@@ -4270,56 +4270,6 @@ document.addEventListener('keydown', function(event) {
 }
 </style>
 
-
-<style id="brhn-album-onward-stop-desktop-video-overlay">
-/* Desktop only: once ALBUM reaches the top, stop the pinned homepage video.
-   MUSIC remains over the video; the site returns to its normal black canvas from ALBUM onward. */
-@media (min-width:701px) {
-  #main-site.brhn-album-started > #brhn-video-home {
-    visibility:hidden !important;
-    pointer-events:none !important;
-  }
-  #main-site > section#brhn-auto-albums,
-  #main-site > section#brhn-video-section {
-    width:100% !important;
-    max-width:none !important;
-    margin-left:0 !important;
-    margin-right:0 !important;
-    background:#050505 !important;
-    background-color:#050505 !important;
-    background-image:none !important;
-  }
-  #main-site > section#brhn-auto-albums::before,
-  #main-site > section#brhn-video-section::before {
-    background:#050505 !important;
-    opacity:1 !important;
-  }
-}
-</style>
-<script id="brhn-album-video-overlay-switch">
-(function () {
-  var site = document.getElementById('main-site');
-  var album = document.getElementById('brhn-auto-albums');
-  if (!site || !album) return;
-
-  function updateAlbumVideoState() {
-    if (window.innerWidth < 701 || site.classList.contains('brhn-video-loading')) {
-      site.classList.remove('brhn-album-started');
-      return;
-    }
-    site.classList.toggle('brhn-album-started', album.getBoundingClientRect().top <= 0);
-  }
-
-  window.addEventListener('scroll', updateAlbumVideoState, { passive:true });
-  window.addEventListener('resize', updateAlbumVideoState);
-  new MutationObserver(updateAlbumVideoState).observe(site, { attributes:true, attributeFilter:['class'] });
-  updateAlbumVideoState();
-})();
-</script>
-
-
-
-
 </body>
 </html>
 
