@@ -606,6 +606,31 @@ img, iframe, video { max-width:100%; }
   }
 </style>
 
+
+<style id="brhn-pinned-video-scroll-overlay">
+  /* Keep the landing video pinned while the rest of the page scrolls over it. */
+  #main-site > #brhn-video-home {
+    position:sticky !important;
+    top:0 !important;
+    align-self:stretch !important;
+    flex:0 0 auto !important;
+    z-index:0 !important;
+  }
+  /* Place all page content above the pinned video. */
+  #main-site > :not(#brhn-video-home):not(script):not(style) {
+    position:relative;
+    z-index:1;
+  }
+  /* The black page sections progressively cover the video as they scroll upward. */
+  #main-site > section:not(#brhn-video-home),
+  #main-site > header,
+  #main-site > main,
+  #main-site > .social-area,
+  #main-site > footer {
+    background-color:#050505 !important;
+  }
+</style>
+
 </head>
 
 <body>
