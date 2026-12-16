@@ -1371,8 +1371,8 @@ img, iframe, video { max-width:100%; }
 <!-- END Brhn Nysa AUTOMATIC MUSIC RELEASES -->
 
 <!-- Brhn Nysa AUTOMATIC ALBUMS -->
-<section id="brhn-auto-albums" class="brhn-auto-albums" aria-labelledby="brhn-albums-title">
-  <h2 id="brhn-albums-title" class="brhn-albums-heading">ALBUM</h2>
+<section id="brhn-auto-albums" class="brhn-auto-albums brhn-auto-releases latest-releases" aria-labelledby="brhn-albums-title">
+  <h2 id="brhn-albums-title" class="brhn-albums-heading release-heading">ALBUM</h2>
   <div class="brhn-albums-carousel">
     <button class="brhn-albums-arrow" id="brhn-albums-prev" type="button" aria-label="Previous albums">‹</button>
     <div class="brhn-albums-track" id="brhn-albums-rail" aria-live="polite">
@@ -5315,23 +5315,26 @@ html, body, #main-site {
 </style>
 
 <style id="brhn-album-exact-music-clone-final">
-/* Clone the MUSIC panel's section-level styling for ALBUM; retain album content. */
+/* ALBUM shares MUSIC's exact section-panel classes and panel edge treatment. */
+#main-site > section#brhn-auto-releases,
 #main-site > section#brhn-auto-albums {
   display:block !important;
   width:100% !important;
   max-width:none !important;
-  margin:34px 0 !important;
-  padding:55px 5% !important;
   box-sizing:border-box !important;
+  margin:34px 0 0 !important;
+  padding:55px 5% 0 !important;
   color:#d6b56d !important;
-  background:#080808 !important;
-  background-color:#080808 !important;
-  background-image:none !important;
-  border:0 !important;
-  overflow:hidden !important;
   position:relative !important;
   isolation:isolate !important;
+  overflow:visible !important;
+  background:transparent !important;
+  background-color:transparent !important;
+  background-image:none !important;
+  border:0 !important;
+  box-shadow:none !important;
 }
+#main-site > section#brhn-auto-releases::before,
 #main-site > section#brhn-auto-albums::before {
   content:"";
   position:absolute;
@@ -5346,6 +5349,7 @@ html, body, #main-site {
     rgba(5,5,5,.18) 97%,
     rgba(5,5,5,0) 100%);
 }
+#main-site > section#brhn-auto-releases > *,
 #main-site > section#brhn-auto-albums > * {
   position:relative !important;
   z-index:1 !important;
@@ -5359,10 +5363,10 @@ html, body, #main-site {
   font-weight:800 !important;
 }
 @media(max-width:700px) {
+  #main-site > section#brhn-auto-releases,
   #main-site > section#brhn-auto-albums {
-    width:100% !important;
-    margin:22px 0 !important;
-    padding:42px 5% !important;
+    padding:42px 5% 0 !important;
+    margin-top:22px !important;
   }
   #main-site > section#brhn-auto-albums > .brhn-albums-heading {
     font-size:23px !important;
