@@ -5156,16 +5156,55 @@ html, body, #main-site {
 
 
 <style id="brhn-video-visible-between-panels">
-  /* Keep the page wrapper transparent so the pinned landing video shows through panel margins. */
+  /* The pinned homepage video is the visible canvas around the separate black panels. */
   #main-site {
     background:transparent !important;
     background-color:transparent !important;
   }
-  /* ALBUM and VIDEO remain solid black; only their outside spacing reveals the moving video. */
+  #main-site > #brhn-video-home {
+    z-index:0 !important;
+  }
+  /* ALBUM and VIDEO are independent black panels; their margins stay transparent. */
   #main-site > #brhn-auto-albums,
   #main-site > #brhn-video-section {
+    position:relative !important;
+    z-index:2 !important;
     background:#000 !important;
     background-color:#000 !important;
     background-image:none !important;
+  }
+  /* Fade the MUSIC panel's top and bottom edges gradually into the moving homepage video. */
+  #main-site > #brhn-auto-releases {
+    position:relative !important;
+    z-index:10 !important;
+    isolation:isolate !important;
+    background:#000 !important;
+    background-color:#000 !important;
+  }
+  #main-site > #brhn-auto-releases::before,
+  #main-site > #brhn-auto-releases::after {
+    content:"";
+    position:absolute;
+    left:0;
+    right:0;
+    height:76px;
+    z-index:-1;
+    pointer-events:none;
+  }
+  #main-site > #brhn-auto-releases::before {
+    top:-76px;
+    background:linear-gradient(to bottom,rgba(0,0,0,0),#000);
+  }
+  #main-site > #brhn-auto-releases::after {
+    bottom:-76px;
+    background:linear-gradient(to bottom,#000,rgba(0,0,0,0));
+  }
+  @media(max-width:700px) {
+    #main-site > #brhn-auto-releases::before,
+    #main-site > #brhn-auto-releases::after {
+      height:58px;
+    }
+    #main-site > #brhn-auto-releases::before { top:-58px; }
+    #main-site > #brhn-auto-releases::after { bottom:-58px; }
   }
 </style>
