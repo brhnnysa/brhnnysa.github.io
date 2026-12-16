@@ -713,6 +713,14 @@ img, iframe, video { max-width:100%; }
   </div>
 </section>
 
+<!-- Brhn Nysa TTSR SECTION: static design duplicate of MUSIC; no automatic feed or scripts. -->
+<section id="brhn-ttsr-section" class="latest-releases brhn-auto-releases" aria-labelledby="brhn-ttsr-title">
+  <h2 class="release-heading" id="brhn-ttsr-title">TTSR</h2>
+  <div class="release-carousel brhn-release-carousel">
+    <div class="release-track brhn-release-track" id="brhn-ttsr-rail" aria-live="off"></div>
+  </div>
+</section>
+
 <!-- Transparent spacing preserves the album's current scroll position without a black block. -->
 <div id="brhn-music-album-spacer" aria-hidden="true"></div>
 <style id="brhn-music-album-spacer-style">
@@ -5219,6 +5227,7 @@ html, body, #main-site {
 <style id="brhn-panel-video-edge-fades">
 /* Let the moving homepage video show through the soft edges of each black panel. */
 #main-site > section#brhn-auto-releases,
+#main-site > section#brhn-ttsr-section,
 #main-site > section#brhn-auto-albums,
 #main-site > section#brhn-video-section {
   position:relative!important;
@@ -5229,6 +5238,7 @@ html, body, #main-site {
   background-image:none!important;
 }
 #main-site > section#brhn-auto-releases::before,
+#main-site > section#brhn-ttsr-section::before,
 #main-site > section#brhn-auto-albums::before,
 #main-site > section#brhn-video-section::before {
   content:"";
@@ -5245,6 +5255,7 @@ html, body, #main-site {
     rgba(5,5,5,0) 100%);
 }
 #main-site > section#brhn-auto-releases > *,
+#main-site > section#brhn-ttsr-section > *,
 #main-site > section#brhn-auto-albums > *,
 #main-site > section#brhn-video-section > * {
   position:relative;
@@ -5252,6 +5263,7 @@ html, body, #main-site {
 }
 @media(max-width:700px){
   #main-site > section#brhn-auto-releases::before,
+  #main-site > section#brhn-ttsr-section::before,
   #main-site > section#brhn-auto-albums::before,
   #main-site > section#brhn-video-section::before {
     background:linear-gradient(to bottom,
@@ -5317,6 +5329,7 @@ html, body, #main-site {
 <style id="brhn-album-exact-music-clone-final">
 /* ALBUM shares MUSIC's exact section-panel classes and panel edge treatment. */
 #main-site > section#brhn-auto-releases,
+#main-site > section#brhn-ttsr-section,
 #main-site > section#brhn-auto-albums {
   display:block !important;
   width:100% !important;
@@ -5335,6 +5348,7 @@ html, body, #main-site {
   box-shadow:none !important;
 }
 #main-site > section#brhn-auto-releases::before,
+#main-site > section#brhn-ttsr-section::before,
 #main-site > section#brhn-auto-albums::before {
   content:"";
   position:absolute;
@@ -5350,6 +5364,7 @@ html, body, #main-site {
     rgba(5,5,5,0) 100%);
 }
 #main-site > section#brhn-auto-releases > *,
+#main-site > section#brhn-ttsr-section > *,
 #main-site > section#brhn-auto-albums > * {
   position:relative !important;
   z-index:1 !important;
