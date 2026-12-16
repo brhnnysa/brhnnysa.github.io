@@ -4270,6 +4270,42 @@ document.addEventListener('keydown', function(event) {
 }
 </style>
 
+
+<style id="brhn-album-onward-desktop-only">
+/* Desktop: remove the pinned homepage video from ALBUM onward.
+   This rule only activates after the landing video has started. */
+@media (min-width:701px) {
+  #main-site.brhn-album-started > #brhn-video-home {
+    visibility:hidden !important;
+    pointer-events:none !important;
+  }
+}
+</style>
+<script id="brhn-album-onward-desktop-only-switch">
+(function () {
+  var site = document.getElementById('main-site');
+  var album = document.getElementById('brhn-auto-albums');
+  var landing = document.getElementById('brhn-landing-video');
+  if (!site || !album || !landing) return;
+
+  function updateAlbumVideoState() {
+    if (window.innerWidth < 701 || landing.dataset.started !== 'yes') {
+      site.classList.remove('brhn-album-started');
+      return;
+    }
+    site.classList.toggle('brhn-album-started', album.getBoundingClientRect().top <= 0);
+  }
+
+  window.addEventListener('scroll', updateAlbumVideoState, { passive:true });
+  window.addEventListener('resize', updateAlbumVideoState);
+  new MutationObserver(updateAlbumVideoState).observe(landing, {
+    attributes:true,
+    attributeFilter:['data-started']
+  });
+  updateAlbumVideoState();
+})();
+</script>
+
 </body>
 </html>
 
