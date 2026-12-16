@@ -5071,3 +5071,22 @@ html, body, #main-site {
     }
   }
 </style>
+
+
+<style id="brhn-album-section-spacing-only">
+  /* ALBUM: give this section its own horizontal layout footprint, like MUSIC.
+     Keep brhn-uniform-site-black and every existing background rule unchanged. */
+  #main-site > #brhn-auto-albums {
+    display:block !important;
+    box-sizing:border-box !important;
+    width:calc(100% - 80px) !important;
+    max-width:none !important;
+    margin:24px auto !important;
+  }
+  @media (max-width:700px) {
+    #main-site > #brhn-auto-albums {
+      width:calc(100% - 28px) !important;
+      margin:18px auto !important;
+    }
+  }
+</style>
