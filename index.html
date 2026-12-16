@@ -5092,7 +5092,7 @@ html, body, #main-site {
 </style>
 
 <style id="brhn-panel-video-edge-fades">
-/* Let the moving homepage video show through the soft edges of each black panel. */
+/* Fade every outer edge of each black panel into the moving homepage video. */
 #main-site > section#brhn-auto-releases,
 #main-site > section#brhn-auto-albums,
 #main-site > section#brhn-video-section {
@@ -5111,12 +5111,12 @@ html, body, #main-site {
   inset:0;
   z-index:0;
   pointer-events:none;
-  background:linear-gradient(to bottom,
-    rgba(5,5,5,0) 0%,
-    rgba(5,5,5,.18) 3%,
-    #050505 18%,
-    #050505 82%,
-    rgba(5,5,5,.18) 97%,
+  background:radial-gradient(ellipse at center,
+    #050505 0%,
+    #050505 58%,
+    rgba(5,5,5,.96) 68%,
+    rgba(5,5,5,.78) 78%,
+    rgba(5,5,5,.42) 89%,
     rgba(5,5,5,0) 100%);
 }
 #main-site > section#brhn-auto-releases > *,
@@ -5129,12 +5129,12 @@ html, body, #main-site {
   #main-site > section#brhn-auto-releases::before,
   #main-site > section#brhn-auto-albums::before,
   #main-site > section#brhn-video-section::before {
-    background:linear-gradient(to bottom,
-      rgba(5,5,5,0) 0%,
-      rgba(5,5,5,.2) 4%,
-      #050505 22%,
-      #050505 78%,
-      rgba(5,5,5,.2) 96%,
+    background:radial-gradient(ellipse at center,
+      #050505 0%,
+      #050505 52%,
+      rgba(5,5,5,.94) 65%,
+      rgba(5,5,5,.72) 78%,
+      rgba(5,5,5,.35) 91%,
       rgba(5,5,5,0) 100%);
   }
 }
