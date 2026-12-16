@@ -4240,31 +4240,6 @@ document.addEventListener('keydown', function(event) {
 })();
 </script>
 
-
-<style id="brhn-music-video-overlay-panel">
-  /* MUSIC alone: a distinct horizontal black panel that rises over the bottom of the homepage video. */
-  #main-site #brhn-auto-releases {
-    position:relative !important;
-    z-index:10 !important;
-    box-sizing:border-box !important;
-    display:block !important;
-    width:96% !important;
-    max-width:none !important;
-    margin:-110px auto 0 !important;
-    padding:48px 5% 54px !important;
-    background:#000 !important;
-    background-color:#000 !important;
-    background-image:none !important;
-  }
-  @media(max-width:700px) {
-    #main-site #brhn-auto-releases {
-      width:96% !important;
-      margin-top:-72px !important;
-      padding:40px 5% 44px !important;
-    }
-  }
-</style>
-
 </body>
 </html>
 
@@ -5074,137 +5049,44 @@ html, body, #main-site {
 
 
 <style id="brhn-album-horizontal-panel">
-  /* Keep ALBUM as its own inset panel, with a clear strip of the site canvas above and below it. */
-  #main-site #brhn-auto-albums {
+  /* Give ALBUM its own horizontal black panel, matching the MUSIC section.
+     This changes only the album section container, not its carousel or cards. */
+  #main-site > #brhn-auto-albums {
     display:block !important;
-    box-sizing:border-box !important;
-    width:96% !important;
-    max-width:none !important;
-    margin:56px auto !important;
-    background:#080808 !important;
-    background-color:#080808 !important;
-    background-image:none !important;
-    border:0 !important;
-    padding:48px 5% 54px !important;
-  }
-  @media (max-width:700px) {
-    #main-site #brhn-auto-albums {
-      width:96% !important;
-      margin:36px auto !important;
-      padding:40px 5% 44px !important;
-    }
-  }
-</style>
-
-
-<style id="brhn-video-horizontal-panel">
-  /* VIDEO panel: match the separate inset black album panel; preserve all video content and behavior. */
-  #main-site #brhn-video-section {
-    display:block !important;
-    box-sizing:border-box !important;
     width:96% !important;
     max-width:none !important;
     margin:24px auto !important;
+    box-sizing:border-box !important;
     background:#080808 !important;
     background-color:#080808 !important;
     background-image:none !important;
     border:0 !important;
-    padding:48px 5% 54px !important;
+    position:relative !important;
+    z-index:1 !important;
   }
   @media (max-width:700px) {
-    #main-site #brhn-video-section {
+    #main-site > #brhn-auto-albums {
       width:96% !important;
       margin:18px auto !important;
-      padding:40px 5% 44px !important;
     }
   }
 </style>
 
-<style id="brhn-album-video-scroll-overlay-panels">
-  /* ALBUM and VIDEO are separate inset black panels, with the site canvas visibly separating them. */
-  #main-site > #brhn-auto-albums,
-  #main-site > #brhn-video-section {
-    position:relative !important;
-    z-index:2 !important;
+
+<style id="brhn-album-section-spacing-only">
+  /* ALBUM: give this section its own horizontal layout footprint, like MUSIC.
+     Keep brhn-uniform-site-black and every existing background rule unchanged. */
+  #main-site > #brhn-auto-albums {
     display:block !important;
     box-sizing:border-box !important;
-    width:96% !important;
+    width:calc(100% - 80px) !important;
     max-width:none !important;
-    padding:48px 5% 54px !important;
-    background:#000 !important;
-    background-color:#000 !important;
-    background-image:none !important;
-    border:0 !important;
+    margin:24px auto !important;
   }
-  #main-site > #brhn-auto-albums {
-    margin:56px auto 30px !important;
-  }
-  #main-site > #brhn-video-section {
-    margin:30px auto 56px !important;
-  }
-  @media(max-width:700px) {
+  @media (max-width:700px) {
     #main-site > #brhn-auto-albums {
-      margin:36px auto 22px !important;
-      padding:40px 5% 44px !important;
+      width:calc(100% - 28px) !important;
+      margin:18px auto !important;
     }
-    #main-site > #brhn-video-section {
-      margin:22px auto 36px !important;
-      padding:40px 5% 44px !important;
-    }
-  }
-</style>
-
-
-<style id="brhn-video-visible-between-panels">
-  /* The pinned homepage video is the visible canvas around the separate black panels. */
-  #main-site {
-    background:transparent !important;
-    background-color:transparent !important;
-  }
-  #main-site > #brhn-video-home {
-    z-index:0 !important;
-  }
-  /* ALBUM and VIDEO are independent black panels; their margins stay transparent. */
-  #main-site > #brhn-auto-albums,
-  #main-site > #brhn-video-section {
-    position:relative !important;
-    z-index:2 !important;
-    background:#000 !important;
-    background-color:#000 !important;
-    background-image:none !important;
-  }
-  /* Fade the MUSIC panel's top and bottom edges gradually into the moving homepage video. */
-  #main-site > #brhn-auto-releases {
-    position:relative !important;
-    z-index:10 !important;
-    isolation:isolate !important;
-    background:#000 !important;
-    background-color:#000 !important;
-  }
-  #main-site > #brhn-auto-releases::before,
-  #main-site > #brhn-auto-releases::after {
-    content:"";
-    position:absolute;
-    left:0;
-    right:0;
-    height:76px;
-    z-index:-1;
-    pointer-events:none;
-  }
-  #main-site > #brhn-auto-releases::before {
-    top:-76px;
-    background:linear-gradient(to bottom,rgba(0,0,0,0),#000);
-  }
-  #main-site > #brhn-auto-releases::after {
-    bottom:-76px;
-    background:linear-gradient(to bottom,#000,rgba(0,0,0,0));
-  }
-  @media(max-width:700px) {
-    #main-site > #brhn-auto-releases::before,
-    #main-site > #brhn-auto-releases::after {
-      height:58px;
-    }
-    #main-site > #brhn-auto-releases::before { top:-58px; }
-    #main-site > #brhn-auto-releases::after { bottom:-58px; }
   }
 </style>
