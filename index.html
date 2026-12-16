@@ -5121,10 +5121,9 @@ html, body, #main-site {
 </style>
 
 <style id="brhn-album-video-scroll-overlay-panels">
-  /* ALBUM and VIDEO: same separate black horizontal overlay panels as MUSIC.
-     Each panel rises over the pinned homepage video as the visitor scrolls. */
-  #main-site #brhn-auto-albums,
-  #main-site #brhn-video-section {
+  /* Match the MUSIC overlay: stronger selectors override older section-spacing rules. */
+  #main-site main > #brhn-auto-albums,
+  #main-site main > #brhn-video-section {
     position:relative !important;
     z-index:10 !important;
     display:block !important;
@@ -5138,8 +5137,8 @@ html, body, #main-site {
     background-image:none !important;
   }
   @media(max-width:700px) {
-    #main-site #brhn-auto-albums,
-    #main-site #brhn-video-section {
+    #main-site main > #brhn-auto-albums,
+    #main-site main > #brhn-video-section {
       width:96% !important;
       margin-top:-72px !important;
       padding:40px 5% 44px !important;
