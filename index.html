@@ -4240,6 +4240,63 @@ document.addEventListener('keydown', function(event) {
 })();
 </script>
 
+
+
+<style id="brhn-album-onward-full-width-side-blur">
+/* From ALBUM onward only: full-width sections with soft dark side edges.
+   The MUSIC section and its existing layout/styles are deliberately untouched. */
+#main-site > section#brhn-auto-albums,
+#main-site > section#brhn-video-section {
+  width:100% !important;
+  max-width:none !important;
+  box-sizing:border-box !important;
+  margin-left:0 !important;
+  margin-right:0 !important;
+}
+#main-site > section#brhn-auto-albums::after,
+#main-site > section#brhn-video-section::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  background:linear-gradient(to right,
+    #050505 0%,
+    rgba(5,5,5,.96) 2%,
+    rgba(5,5,5,.78) 5%,
+    rgba(5,5,5,.38) 10%,
+    rgba(5,5,5,0) 18%,
+    rgba(5,5,5,0) 82%,
+    rgba(5,5,5,.38) 90%,
+    rgba(5,5,5,.78) 95%,
+    rgba(5,5,5,.96) 98%,
+    #050505 100%);
+}
+#main-site > section#brhn-auto-albums > *,
+#main-site > section#brhn-video-section > * {
+  position:relative;
+  z-index:1;
+}
+@media(max-width:700px) {
+  #main-site > section#brhn-auto-albums::after,
+  #main-site > section#brhn-video-section::after {
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+    background:linear-gradient(to right,
+      #050505 0%,
+      rgba(5,5,5,.92) 3%,
+      rgba(5,5,5,.58) 9%,
+      rgba(5,5,5,0) 17%,
+      rgba(5,5,5,0) 83%,
+      rgba(5,5,5,.58) 91%,
+      rgba(5,5,5,.92) 97%,
+      #050505 100%);
+  }
+}
+</style>
+
 </body>
 </html>
 
