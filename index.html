@@ -713,7 +713,7 @@ img, iframe, video { max-width:100%; }
   </div>
 </section>
 
-<!-- Real blank scroll space separating MUSIC from ALBUM. -->
+<!-- Transparent spacing preserves the album's current scroll position without a black block. -->
 <div id="brhn-music-album-spacer" aria-hidden="true"></div>
 <style id="brhn-music-album-spacer-style">
   #brhn-music-album-spacer {
@@ -721,7 +721,7 @@ img, iframe, video { max-width:100%; }
     width:100% !important;
     height:520px !important;
     min-height:520px !important;
-    background:#050505 !important;
+    background:transparent !important;
     pointer-events:none !important;
   }
   #main-site > #brhn-auto-albums { margin-top:0 !important; }
