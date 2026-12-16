@@ -4317,56 +4317,7 @@ document.addEventListener('keydown', function(event) {
 </script>
 
 
-<style id="brhn-loading-screen-visible-fallback">
-/* Keep a visible branded loading state even while the loading video is black or buffering. */
-#main-site.brhn-video-loading > #brhn-video-home {
-  background:
-    radial-gradient(ellipse at 50% 44%, rgba(25,48,68,.34) 0%, rgba(8,13,20,.2) 34%, #050505 76%),
-    #050505 !important;
-}
-#main-site.brhn-video-loading #brhn-loading-progress {
-  position:absolute !important;
-  left:50% !important;
-  top:50% !important;
-  transform:translate(-50%,-50%) !important;
-  z-index:20 !important;
-  display:flex !important;
-  flex-direction:column !important;
-  align-items:center !important;
-  justify-content:center !important;
-  gap:13px !important;
-  width:max-content !important;
-  min-width:190px !important;
-  padding:22px 28px !important;
-  color:#fff !important;
-  font:600 13px/1.2 Arial,sans-serif !important;
-  letter-spacing:3px !important;
-  text-align:center !important;
-  text-shadow:0 2px 16px rgba(0,0,0,.95) !important;
-  pointer-events:none !important;
-}
-#main-site.brhn-video-loading #brhn-loading-progress::before {
-  content:"BRHN NYSA" !important;
-  display:block !important;
-  color:#fff !important;
-  font:800 clamp(20px,3vw,30px)/1 Arial,sans-serif !important;
-  letter-spacing:5px !important;
-}
-#main-site.brhn-video-loading #brhn-loading-progress::after {
-  content:"LOADING" !important;
-  display:block !important;
-  width:100% !important;
-  height:2px !important;
-  margin-top:2px !important;
-  background:linear-gradient(90deg,rgba(255,255,255,.12),#d6b56d,rgba(255,255,255,.12)) !important;
-  transform-origin:left center !important;
-  animation:brhn-loading-line 1.5s ease-in-out infinite !important;
-}
-@keyframes brhn-loading-line {
-  0%,100% { opacity:.35; transform:scaleX(.35); }
-  50% { opacity:1; transform:scaleX(1); }
-}
-</style>
+
 
 </body>
 </html>
