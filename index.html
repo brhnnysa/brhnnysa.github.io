@@ -5314,3 +5314,60 @@ html, body, #main-site {
 }
 </style>
 
+<style id="brhn-album-exact-music-clone-final">
+/* Clone the MUSIC panel's section-level styling for ALBUM; retain album content. */
+#main-site > section#brhn-auto-albums {
+  display:block !important;
+  width:100% !important;
+  max-width:none !important;
+  margin:34px 0 !important;
+  padding:55px 5% !important;
+  box-sizing:border-box !important;
+  color:#d6b56d !important;
+  background:#080808 !important;
+  background-color:#080808 !important;
+  background-image:none !important;
+  border:0 !important;
+  overflow:hidden !important;
+  position:relative !important;
+  isolation:isolate !important;
+}
+#main-site > section#brhn-auto-albums::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background:linear-gradient(to bottom,
+    rgba(5,5,5,0) 0%,
+    rgba(5,5,5,.18) 3%,
+    #050505 18%,
+    #050505 82%,
+    rgba(5,5,5,.18) 97%,
+    rgba(5,5,5,0) 100%);
+}
+#main-site > section#brhn-auto-albums > * {
+  position:relative !important;
+  z-index:1 !important;
+}
+#main-site > section#brhn-auto-albums > .brhn-albums-heading {
+  text-align:left !important;
+  color:#f5f5f5 !important;
+  font-size:28px !important;
+  letter-spacing:5px !important;
+  margin:0 0 14px !important;
+  font-weight:800 !important;
+}
+@media(max-width:700px) {
+  #main-site > section#brhn-auto-albums {
+    width:100% !important;
+    margin:22px 0 !important;
+    padding:42px 5% !important;
+  }
+  #main-site > section#brhn-auto-albums > .brhn-albums-heading {
+    font-size:23px !important;
+    letter-spacing:4px !important;
+  }
+}
+</style>
+
