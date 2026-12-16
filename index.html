@@ -5154,3 +5154,18 @@ html, body, #main-site {
   }
 </style>
 
+
+<style id="brhn-video-visible-between-panels">
+  /* Keep the page wrapper transparent so the pinned landing video shows through panel margins. */
+  #main-site {
+    background:transparent !important;
+    background-color:transparent !important;
+  }
+  /* ALBUM and VIDEO remain solid black; only their outside spacing reveals the moving video. */
+  #main-site > #brhn-auto-albums,
+  #main-site > #brhn-video-section {
+    background:#000 !important;
+    background-color:#000 !important;
+    background-image:none !important;
+  }
+</style>
