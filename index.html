@@ -5079,3 +5079,46 @@ html, body, #main-site {
 </style>
 
 
+
+
+<style id="brhn-final-separated-panels-fix">
+  /* The page wrapper must be transparent so the pinned landing video is visible
+     in the gutters between the individual content panels. This rule is placed
+     last because earlier legacy styles set #main-site back to solid black. */
+  html, body, #main-site {
+    background:transparent !important;
+    background-color:transparent !important;
+    background-image:none !important;
+  }
+
+  /* MUSIC remains exactly as currently styled. Give the later content sections
+     separate black surfaces, with the landing video visible between them. */
+  #main-site > #brhn-auto-albums,
+  #main-site > .artist-pick,
+  #main-site > #brhn-video-section,
+  #main-site > #brhn-tour-section,
+  #main-site > #brhn-news,
+  #main-site > .social-area {
+    box-sizing:border-box !important;
+    width:calc(100% - 60px) !important;
+    max-width:none !important;
+    margin:24px auto !important;
+    background:#050505 !important;
+    background-color:#050505 !important;
+    background-image:none !important;
+    position:relative !important;
+    z-index:1 !important;
+  }
+
+  @media (max-width:700px) {
+    #main-site > #brhn-auto-albums,
+    #main-site > .artist-pick,
+    #main-site > #brhn-video-section,
+    #main-site > #brhn-tour-section,
+    #main-site > #brhn-news,
+    #main-site > .social-area {
+      width:calc(100% - 20px) !important;
+      margin:16px auto !important;
+    }
+  }
+</style>
