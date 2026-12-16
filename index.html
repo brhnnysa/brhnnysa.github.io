@@ -5074,18 +5074,22 @@ html, body, #main-site {
 
 
 <style id="brhn-album-section-spacing-only">
-  /* ALBUM: give this section its own horizontal layout footprint, like MUSIC.
-     Keep brhn-uniform-site-black and every existing background rule unchanged. */
-  #main-site > #brhn-auto-albums {
+  /* Give ALBUM the same distinct inset black panel treatment as MUSIC.
+     Only the ALBUM section container changes; carousel, cards, and MUSIC stay untouched. */
+  #brhn-auto-albums.brhn-auto-albums {
     display:block !important;
     box-sizing:border-box !important;
-    width:calc(100% - 80px) !important;
+    width:96% !important;
     max-width:none !important;
     margin:24px auto !important;
+    background:#080808 !important;
+    background-color:#080808 !important;
+    background-image:none !important;
+    border:0 !important;
   }
   @media (max-width:700px) {
-    #main-site > #brhn-auto-albums {
-      width:calc(100% - 28px) !important;
+    #brhn-auto-albums.brhn-auto-albums {
+      width:96% !important;
       margin:18px auto !important;
     }
   }
