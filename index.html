@@ -633,29 +633,39 @@ img, iframe, video { max-width:100%; }
 
 
 <style id="brhn-separated-section-panels">
-  /* Give every section after MUSIC its own clean panel, matching the MUSIC section.
-     Keep the MUSIC section itself untouched. */
+  /* The pinned landing video must remain visible in the gaps between panels. */
+  html, body { background:transparent !important; }
+  #main-site {
+    background:transparent !important;
+    background-color:transparent !important;
+  }
+
+  /* MUSIC is intentionally excluded: preserve its approved appearance. */
   #main-site > #brhn-auto-albums,
   #main-site > .artist-pick,
   #main-site > #brhn-video-section,
   #main-site > #brhn-tour-section,
   #main-site > #brhn-news {
+    display:block !important;
     box-sizing:border-box !important;
-    width:96% !important;
+    width:calc(100% - 60px) !important;
     max-width:none !important;
-    margin:26px auto !important;
+    margin:24px auto !important;
     background:#050505 !important;
     background-color:#050505 !important;
     background-image:none !important;
+    position:relative !important;
+    z-index:1 !important;
   }
+
   @media (max-width:700px) {
     #main-site > #brhn-auto-albums,
     #main-site > .artist-pick,
     #main-site > #brhn-video-section,
     #main-site > #brhn-tour-section,
     #main-site > #brhn-news {
-      width:96% !important;
-      margin:18px auto !important;
+      width:calc(100% - 20px) !important;
+      margin:16px auto !important;
     }
   }
 </style>
