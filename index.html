@@ -5046,3 +5046,28 @@ html, body, #main-site {
 
 
 
+
+
+<style id="brhn-album-horizontal-panel">
+  /* Give ALBUM its own horizontal black panel, matching the MUSIC section.
+     This changes only the album section container, not its carousel or cards. */
+  #main-site > #brhn-auto-albums {
+    display:block !important;
+    width:96% !important;
+    max-width:none !important;
+    margin:24px auto !important;
+    box-sizing:border-box !important;
+    background:#080808 !important;
+    background-color:#080808 !important;
+    background-image:none !important;
+    border:0 !important;
+    position:relative !important;
+    z-index:1 !important;
+  }
+  @media (max-width:700px) {
+    #main-site > #brhn-auto-albums {
+      width:96% !important;
+      margin:18px auto !important;
+    }
+  }
+</style>
