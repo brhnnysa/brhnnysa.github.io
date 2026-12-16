@@ -712,6 +712,26 @@ img, iframe, video { max-width:100%; }
     <button class="release-arrow" id="brhn-release-next" type="button" aria-label="Next releases">›</button>
   </div>
 </section>
+
+<!-- Real blank scroll space separating MUSIC from ALBUM. -->
+<div id="brhn-music-album-spacer" aria-hidden="true"></div>
+<style id="brhn-music-album-spacer-style">
+  #brhn-music-album-spacer {
+    display:block !important;
+    width:100% !important;
+    height:520px !important;
+    min-height:520px !important;
+    background:#050505 !important;
+    pointer-events:none !important;
+  }
+  #main-site > #brhn-auto-albums { margin-top:0 !important; }
+  @media (max-width:700px) {
+    #brhn-music-album-spacer {
+      height:420px !important;
+      min-height:420px !important;
+    }
+  }
+</style>
   <script id="brhn-home-video-controller">
     (function () {
       var loading = document.getElementById('brhn-loading-video');
@@ -5246,16 +5266,9 @@ html, body, #main-site {
 </style>
 
 <style id="brhn-music-album-scroll-distance-final">
-/* Keep a genuinely large empty scroll gap between MUSIC and ALBUM.
-   This is deliberately last so older album margin rules cannot override it. */
+/* The dedicated spacer above creates the separation; prevent a second gap here. */
 #main-site > #brhn-auto-albums,
 #main-site > main > #brhn-auto-albums {
-  margin-top:520px !important;
-}
-@media (max-width:700px) {
-  #main-site > #brhn-auto-albums,
-  #main-site > main > #brhn-auto-albums {
-    margin-top:380px !important;
-  }
+  margin-top:0 !important;
 }
 </style>
