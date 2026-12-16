@@ -5244,3 +5244,18 @@ html, body, #main-site {
   }
 }
 </style>
+
+<style id="brhn-music-album-scroll-distance-final">
+/* Keep a genuinely large empty scroll gap between MUSIC and ALBUM.
+   This is deliberately last so older album margin rules cannot override it. */
+#main-site > #brhn-auto-albums,
+#main-site > main > #brhn-auto-albums {
+  margin-top:520px !important;
+}
+@media (max-width:700px) {
+  #main-site > #brhn-auto-albums,
+  #main-site > main > #brhn-auto-albums {
+    margin-top:380px !important;
+  }
+}
+</style>
