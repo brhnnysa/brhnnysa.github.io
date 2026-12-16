@@ -4303,7 +4303,7 @@ document.addEventListener('keydown', function(event) {
   if (!site || !album) return;
 
   function updateAlbumVideoState() {
-    if (window.innerWidth < 701) {
+    if (window.innerWidth < 701 || site.classList.contains('brhn-video-loading')) {
       site.classList.remove('brhn-album-started');
       return;
     }
@@ -4312,6 +4312,7 @@ document.addEventListener('keydown', function(event) {
 
   window.addEventListener('scroll', updateAlbumVideoState, { passive:true });
   window.addEventListener('resize', updateAlbumVideoState);
+  new MutationObserver(updateAlbumVideoState).observe(site, { attributes:true, attributeFilter:['class'] });
   updateAlbumVideoState();
 })();
 </script>
