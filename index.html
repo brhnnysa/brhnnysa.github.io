@@ -5401,30 +5401,31 @@ html, body, #main-site {
 
 
 <style id="brhn-album-top-edge-soft-shadow-only">
-/* Hide the hard-looking top boundary with a broad, feathered shadow. */
+/* Broaden the ALBUM-only top shadow so the edge melts into the homepage video. */
 #main-site > section#brhn-auto-albums::after {
   content:"";
   position:absolute;
   left:0;
   right:0;
-  top:-34px;
-  height:150px;
+  top:-58px;
+  height:220px;
   z-index:0;
   pointer-events:none;
   background:linear-gradient(to bottom,
-    rgba(0,0,0,.78) 0%,
-    rgba(0,0,0,.58) 22%,
-    rgba(0,0,0,.28) 55%,
-    rgba(0,0,0,.08) 82%,
+    rgba(0,0,0,.66) 0%,
+    rgba(0,0,0,.52) 24%,
+    rgba(0,0,0,.30) 52%,
+    rgba(0,0,0,.12) 78%,
+    rgba(0,0,0,.035) 92%,
     rgba(0,0,0,0) 100%);
-  filter:blur(18px);
+  filter:blur(26px);
   transform:translateZ(0);
 }
 @media(max-width:700px) {
   #main-site > section#brhn-auto-albums::after {
-    top:-28px;
-    height:128px;
-    filter:blur(16px);
+    top:-46px;
+    height:190px;
+    filter:blur(23px);
   }
 }
 #main-site > section#brhn-auto-albums > * {
