@@ -5398,3 +5398,37 @@ html, body, #main-site {
   }
 }
 </style>
+
+
+<style id="brhn-album-top-edge-soft-shadow-only">
+/* Hide the hard-looking top boundary with a broad, feathered shadow. */
+#main-site > section#brhn-auto-albums::after {
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  top:-34px;
+  height:150px;
+  z-index:0;
+  pointer-events:none;
+  background:linear-gradient(to bottom,
+    rgba(0,0,0,.78) 0%,
+    rgba(0,0,0,.58) 22%,
+    rgba(0,0,0,.28) 55%,
+    rgba(0,0,0,.08) 82%,
+    rgba(0,0,0,0) 100%);
+  filter:blur(18px);
+  transform:translateZ(0);
+}
+@media(max-width:700px) {
+  #main-site > section#brhn-auto-albums::after {
+    top:-28px;
+    height:128px;
+    filter:blur(16px);
+  }
+}
+#main-site > section#brhn-auto-albums > * {
+  position:relative !important;
+  z-index:1 !important;
+}
+</style>
