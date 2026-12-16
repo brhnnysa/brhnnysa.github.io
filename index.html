@@ -4306,6 +4306,30 @@ document.addEventListener('keydown', function(event) {
 })();
 </script>
 
+
+<style id="brhn-album-top-edge-blend">
+/* Give only the TOP edge of the ALBUM panel the same soft dark blend as MUSIC. */
+#main-site > section#brhn-auto-albums {
+  position:relative !important;
+}
+#main-site > section#brhn-auto-albums::after {
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  top:-76px;
+  height:112px;
+  z-index:0;
+  pointer-events:none;
+  background:linear-gradient(to bottom,
+    rgba(5,5,5,0) 0%,
+    rgba(5,5,5,.12) 28%,
+    rgba(5,5,5,.48) 62%,
+    #050505 100%);
+  filter:blur(13px);
+}
+</style>
+
 </body>
 </html>
 
