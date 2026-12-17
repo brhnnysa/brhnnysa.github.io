@@ -503,7 +503,7 @@ def canonical_post_key(post: dict[str, str]) -> str:
 
 def main() -> None:
     sortable: list[tuple[float, dict[str, str]]] = []
-    unavailable_sources: set[str] = set()
+    cached_sources: set[str] = set()
     source_checked_at: dict[str, str] = {}
     source_attempted_at: dict[str, str] = {}
     previous_updated_at = ""
@@ -534,7 +534,7 @@ def main() -> None:
             except (TypeError, ValueError):
                 elapsed = retry_interval
             if elapsed < retry_interval:
-                unavailable_sources.add(source)
+                cached_sources.add(source)
                 print(f"Skipping {source}: retry cooldown has about {int((retry_interval - elapsed) / 60)} minutes remaining.")
                 continue
 
@@ -546,7 +546,7 @@ def main() -> None:
             except (TypeError, ValueError):
                 elapsed = interval
             if elapsed < interval:
-                unavailable_sources.add(source)
+                cached_sources.add(source)
                 print(f"Skipping {source}: next check in about {int((interval - elapsed) / 60)} minutes (rate-limit protection).")
                 continue
         source_attempted_at[source] = now.isoformat()
@@ -562,8 +562,8 @@ def main() -> None:
             source_checked_at[source] = now.isoformat()
             print(f"Loaded {len(accepted_posts)} {source} posts (excluded {len(feed_posts) - len(accepted_posts)} confirmed fake videos)")
         except Exception as error:
-            unavailable_sources.add(source)
-            print(f"WARNING: Could not load {source}: {error}; keeping its previous posts and retrying later.")
+            cached_sources.add(source)
+            print(f"WARNING: Could not load {source}: {error}; omitting old posts so deleted content do not linger.")
 
 
     # Read the public Telegram channel preview. No bot token or approval is needed.
@@ -584,11 +584,11 @@ def main() -> None:
             source_checked_at[telegram_source] = now.isoformat()
             print(f"Loaded {len(telegram_posts)} public Telegram posts")
         except Exception as error:
-            unavailable_sources.add(telegram_source)
-            print(f"WARNING: Could not load Telegram channel: {error}; keeping its previous posts and retrying later.")
+            cached_sources.add(telegram_source)
+            print(f"WARNING: Could not load Telegram channel: {error}; omitting old posts so deleted content do not linger.")
     else:
-        unavailable_sources.add(telegram_source)
-        print("Skipping Telegram: refresh interval has not elapsed.")
+        cached_sources.add(telegram_source)
+        print("Skipping Telegram: refresh interval has not elapsed; retaining its last successful posts.")
 
     # Search public YouTube videos mentioning Brhn Nysa. The six-hour
     # interval keeps YouTube search quota usage low (one search call per check).
@@ -610,16 +610,17 @@ def main() -> None:
             source_checked_at[mention_source] = now.isoformat()
             print(f"Loaded {len(accepted_mentions)} public YouTube mention videos; excluded {len(mention_posts) - len(accepted_mentions)} confirmed fake videos")
         except Exception as error:
-            unavailable_sources.add(mention_source)
-            print(f"WARNING: Could not load YouTube mentions: {error}; keeping previous mentions and retrying on the next run.")
+            cached_sources.add(mention_source)
+            print(f"WARNING: Could not load YouTube mentions: {error}; omitting old mentions so deleted content do not linger.")
     else:
-        unavailable_sources.add(mention_source)
-        print("Skipping YouTube Mentions: six-hour quota-protection interval has not elapsed.")
+        cached_sources.add(mention_source)
+        print("Skipping YouTube Mentions: six-hour quota-protection interval has not elapsed; retaining last successful mentions.")
 
-    # Preserve the last good posts for any source whose feed temporarily blocks
-    # or fails the request.
+    # Retain cached posts only while a source is intentionally inside its
+    # rate-limit cooldown. Failed refreshes omit old posts so deleted content
+    # cannot remain visible indefinitely.
     for post in previous_posts:
-        if post.get("source") in unavailable_sources:
+        if post.get("source") in cached_sources:
             try:
                 timestamp = datetime.fromisoformat(
                     str(post.get("published_at", "")).replace("Z", "+00:00")
