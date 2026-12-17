@@ -18,7 +18,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
 FEEDS = [
-    ("Blogger", "https://lealsnews.blogspot.com/feeds/posts/default?alt=rss"),
+    ("Blogger", "https://lealsnews.blogspot.com/feeds/posts/default?alt=rss&max-results=50"),
     ("YouTube Shorts", "https://www.youtube.com/feeds/videos.xml?playlist_id=UUSHNfMS_6zj6fZCWA5rKfkaxw"),
     ("TikTok", "https://openrss.org/feed/www.tiktok.com/@brhnnysa"),
     ("Instagram", "https://openrss.org/feed/www.instagram.com/heisbrhn"),
