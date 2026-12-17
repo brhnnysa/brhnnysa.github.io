@@ -562,7 +562,6 @@ def main() -> None:
             source_checked_at[source] = now.isoformat()
             print(f"Loaded {len(accepted_posts)} {source} posts (excluded {len(feed_posts) - len(accepted_posts)} confirmed fake videos)")
         except Exception as error:
-            cached_sources.add(source)
             print(f"WARNING: Could not load {source}: {error}; omitting old posts so deleted content do not linger.")
 
 
@@ -584,7 +583,6 @@ def main() -> None:
             source_checked_at[telegram_source] = now.isoformat()
             print(f"Loaded {len(telegram_posts)} public Telegram posts")
         except Exception as error:
-            cached_sources.add(telegram_source)
             print(f"WARNING: Could not load Telegram channel: {error}; omitting old posts so deleted content do not linger.")
     else:
         cached_sources.add(telegram_source)
@@ -610,7 +608,6 @@ def main() -> None:
             source_checked_at[mention_source] = now.isoformat()
             print(f"Loaded {len(accepted_mentions)} public YouTube mention videos; excluded {len(mention_posts) - len(accepted_mentions)} confirmed fake videos")
         except Exception as error:
-            cached_sources.add(mention_source)
             print(f"WARNING: Could not load YouTube mentions: {error}; omitting old mentions so deleted content do not linger.")
     else:
         cached_sources.add(mention_source)
