@@ -636,12 +636,9 @@ img, iframe, video { max-width:100%; }
 </head>
 
 <body>
-<div id="main-site" class="is-loaded brhn-video-loading">
+<div id="main-site" class="is-loaded">
   <section id="brhn-video-home" aria-label="Brhn Nysa homepage video">
-    <video id="brhn-loading-video" autoplay muted playsinline preload="auto" controlslist="nodownload" disablepictureinpicture draggable="false" oncontextmenu="return false" aria-label="Brhn Nysa loading">
-      <source src="/brhn-nysa-loading.mp4.mp4" type="video/mp4">
-    </video>
-    <video id="brhn-landing-video" class="brhn-video-hidden" muted playsinline loop preload="auto" controlslist="nodownload" disablepictureinpicture draggable="false" oncontextmenu="return false" aria-label="Brhn Nysa landing homepage">
+    <video id="brhn-landing-video" autoplay muted playsinline loop preload="auto" controlslist="nodownload" disablepictureinpicture draggable="false" oncontextmenu="return false" aria-label="Brhn Nysa landing homepage">
       <source src="/brhn-nysa-landing-home-page.mp4.mp4" type="video/mp4">
     </video>
     <div id="brhn-video-bottom-fade" aria-hidden="true"></div>
@@ -698,7 +695,6 @@ img, iframe, video { max-width:100%; }
         });
       })();
     </script>
-    <div id="brhn-loading-progress" role="status" aria-live="polite">0%</div>
   </section>
 
   <!-- Brhn Nysa AUTOMATIC MUSIC RELEASES -->
@@ -735,47 +731,13 @@ img, iframe, video { max-width:100%; }
 
 <script id="brhn-home-video-controller">
     (function () {
-      var loading = document.getElementById('brhn-loading-video');
       var landing = document.getElementById('brhn-landing-video');
-      if (!loading || !landing) return;
-      var progress = document.getElementById('brhn-loading-progress');
-
-      function updateLoadingProgress() {
-        if (!progress || !isFinite(loading.duration) || loading.duration <= 0) return;
-        var percent = Math.max(0, Math.min(100, Math.floor((loading.currentTime / loading.duration) * 100)));
-        progress.textContent = percent + '%';
-      }
-      loading.addEventListener('loadedmetadata', updateLoadingProgress);
-      loading.addEventListener('timeupdate', updateLoadingProgress);
-      loading.addEventListener('ended', function () {
-        if (progress) progress.textContent = '100%';
-      }, { once: true });
-
-      function showLanding() {
-        if (landing.dataset.started === 'yes') return;
-        landing.dataset.started = 'yes';
-        document.getElementById('main-site').classList.remove('brhn-video-loading');
-        loading.pause();
-        loading.classList.add('brhn-video-hidden');
-        landing.classList.remove('brhn-video-hidden');
-        document.getElementById('brhn-video-brand').classList.add('is-visible');
-        landing.loop = true;
-        landing.setAttribute('loop', '');
-        landing.addEventListener('ended', function () {
-          landing.currentTime = 0;
-          var replay = landing.play();
-          if (replay && typeof replay.catch === 'function') replay.catch(function () {});
-        });
-        var play = landing.play();
-        if (play && typeof play.catch === 'function') play.catch(function () {});
-      }
-
-      loading.addEventListener('ended', showLanding, { once: true });
-      loading.addEventListener('error', showLanding, { once: true });
-      var play = loading.play();
-      if (play && typeof play.catch === 'function') {
-        play.catch(function () { showLanding(); });
-      }
+      if (!landing) return;
+      landing.dataset.started = 'yes';
+      var brand = document.getElementById('brhn-video-brand');
+      if (brand) brand.classList.add('is-visible');
+      var play = landing.play();
+      if (play && typeof play.catch === 'function') play.catch(function () {});
     })();
   </script>
 
