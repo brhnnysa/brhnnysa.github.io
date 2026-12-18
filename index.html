@@ -5436,3 +5436,42 @@ html, body, #main-site {
   }
 }
 </style>
+
+
+<style id="brhn-copyright-flush-to-page-bottom">
+/* Keep the copyright as the final item, flush with the actual bottom of the page. */
+html, body {
+  margin:0 !important;
+  padding:0 !important;
+}
+#main-site {
+  display:flex !important;
+  flex-direction:column !important;
+  min-height:100vh !important;
+  min-height:100svh !important;
+  padding-bottom:0 !important;
+}
+#main-site > main {
+  flex:1 0 auto !important;
+}
+#main-site > footer {
+  flex:0 0 auto !important;
+  align-self:stretch !important;
+  width:100% !important;
+  max-width:none !important;
+  height:auto !important;
+  min-height:0 !important;
+  margin:0 !important;
+  padding:0 !important;
+  border:0 !important;
+  box-sizing:border-box !important;
+}
+#main-site > footer p {
+  display:block !important;
+  width:100% !important;
+  margin:0 !important;
+  padding:0 !important;
+  line-height:1 !important;
+  font-size:12px !important;
+}
+</style>
