@@ -3,8 +3,31 @@
   "source": "SoundCloud RSS + Apple Music catalogue",
   "sourceUrl": "https://feeds.soundcloud.com/users/soundcloud:users:1559781363/sounds.rss",
   "appleArtistId": "6815074671",
-  "updatedAt": "2026-12-21T00:48:55.232099+00:00",
+  "updatedAt": "2026-12-21T06:34:07.448317+00:00",
   "releases": [
+    {
+      "id": "apple:6850050073",
+      "title": "Sanity",
+      "artist": "Brhn Nysa",
+      "releaseDate": "2026-12-18",
+      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/55/97/17/559717bc-b090-4825-ba19-3a3795cdd8cb/8721422232528.jpg/100x100bb.jpg",
+      "appleReleaseDetails": {
+        "title": "Sanity",
+        "artist": "Brhn Nysa",
+        "album": "Sanity - Single",
+        "releaseDate": "2026-12-18",
+        "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/55/97/17/559717bc-b090-4825-ba19-3a3795cdd8cb/8721422232528.jpg/100x100bb.jpg",
+        "appleMusic": "https://music.apple.com/ng/album/sanity/6850050066?i=6850050073&uo=4",
+        "trackId": 6850050073
+      },
+      "links": {
+        "applemusic": "https://music.apple.com/ng/album/sanity/6850050066?i=6850050073&uo=4",
+        "audiomack": "https://audiomack.com/brhnnysa",
+        "boomplay": "https://www.boomplay.com/artists/EQJZtA_A5BuhoOCxLVWDxWpn",
+        "mdundo": "https://play.mdundo.com/artist/717441/Brhn-Nysa",
+        "genius": "https://genius.com/Brhn-nysa"
+      }
+    },
     {
       "id": "tag:soundcloud,2010:tracks/2426689311",
       "title": "My Darling (SpeedUP )",
