@@ -1202,12 +1202,21 @@ img, iframe, video { max-width:100%; }
     dialog.showModal();
   }
   window.brhnShowListen=showListen;
+  function normalizeReleaseArtwork(url){
+    const value=String(url||'');
+    // Apple Music lookup URLs are often only 100x100; request a 1200px CDN rendition
+    // for current and future Apple artwork loaded from the release feed.
+    if(/(^https?:)?\\/\\/[^/]*mzstatic\\.com\\//i.test(value)){
+      return value.replace(/\\/\\d+x\\d+bb(?=\\.[a-z0-9]+(?:[?#]|$))/i,'/1200x1200bb');
+    }
+    return value;
+  }
   function render(items){
     rail.replaceChildren();
     if(!items.length){const p=document.createElement('p');p.className='brhn-release-status';p.textContent='New Brhn Nysa releases will appear here automatically.';rail.appendChild(p);return;}
     items.forEach(song=>{
       const card=document.createElement('article');card.className='release-card';
-      const img=document.createElement('img');img.src=song.artwork||'';img.alt=(song.title||'Song')+' cover artwork';img.loading='lazy';
+      const img=document.createElement('img');img.src=normalizeReleaseArtwork(song.artwork||'');img.alt=(song.title||'Song')+' cover artwork';img.loading='lazy';
       img.addEventListener('error',()=>{img.style.visibility='hidden';img.parentElement.style.background='#171717';});
       const metaRow=document.createElement('div');metaRow.className='release-meta-row';
       const title=document.createElement('h3');title.textContent=song.title||'Untitled';
