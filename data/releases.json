@@ -3,20 +3,20 @@
   "source": "SoundCloud RSS + Apple Music catalogue",
   "sourceUrl": "https://feeds.soundcloud.com/users/soundcloud:users:1559781363/sounds.rss",
   "appleArtistId": "6815074671",
-  "updatedAt": "2026-12-21T06:34:07.448317+00:00",
+  "updatedAt": "2026-12-21T16:11:20.739672+00:00",
   "releases": [
     {
       "id": "apple:6850050073",
       "title": "Sanity",
       "artist": "Brhn Nysa",
       "releaseDate": "2026-12-18",
-      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/55/97/17/559717bc-b090-4825-ba19-3a3795cdd8cb/8721422232528.jpg/1200x1200bb.jpg",
+      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/55/97/17/559717bc-b090-4825-ba19-3a3795cdd8cb/8721422232528.jpg/100x100bb.jpg",
       "appleReleaseDetails": {
         "title": "Sanity",
         "artist": "Brhn Nysa",
         "album": "Sanity - Single",
         "releaseDate": "2026-12-18",
-        "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/55/97/17/559717bc-b090-4825-ba19-3a3795cdd8cb/8721422232528.jpg/1200x1200bb.jpg",
+        "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/55/97/17/559717bc-b090-4825-ba19-3a3795cdd8cb/8721422232528.jpg/100x100bb.jpg",
         "appleMusic": "https://music.apple.com/ng/album/sanity/6850050066?i=6850050073&uo=4",
         "trackId": 6850050073
       },
@@ -168,7 +168,7 @@
         "artist": "Brhn Nysa",
         "album": "Leals Talk - Single",
         "releaseDate": "2026-09-10",
-        "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a9/ba/66/a9ba6615-bc1f-5f9d-58ae-7aefc8f0cfc3/5064140408015_cover.jpg/1200x1200bb.jpg",
+        "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a9/ba/66/a9ba6615-bc1f-5f9d-58ae-7aefc8f0cfc3/5064140408015_cover.jpg/100x100bb.jpg",
         "appleMusic": "https://music.apple.com/ng/album/leals-talk/6838730668?i=6838730669&uo=4",
         "trackId": 6838730669
       }
