@@ -1311,11 +1311,8 @@ img, iframe, video { max-width:100%; }
       soundCloudKeys.add(key);
     });
 
-    // Keep Leals Talk permanently first; sort every other release newest-first.
+    // Sort all releases by release date, newest first; Leals Talk is not pinned.
     merged.sort((a,b)=>{
-      const aIsLealsTalk=releaseKey(a.title)==='leals talk';
-      const bIsLealsTalk=releaseKey(b.title)==='leals talk';
-      if(aIsLealsTalk!==bIsLealsTalk)return aIsLealsTalk?-1:1;
       const da=Date.parse(a.releaseDate||'')||0;
       const db=Date.parse(b.releaseDate||'')||0;
       return db-da;
