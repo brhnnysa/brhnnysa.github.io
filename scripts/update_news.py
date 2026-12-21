@@ -26,7 +26,7 @@ FEEDS = [
 OUTPUT = Path("data/news.json")
 MAX_POSTS = 50
 # Social platforms throttle public feed bridges; check these less often than native feeds.
-SOURCE_MIN_INTERVAL_SECONDS = {"TikTok": 3600, "Instagram": 3600, "Telegram": 0, "YouTube Mentions": 21600}
+SOURCE_MIN_INTERVAL_SECONDS = {"TikTok": 3600, "Instagram": 3600, "Telegram": 0, "YouTube Mentions": 900}
 YOUTUBE_API_KEY = os.environ.get("YOUTUBE_API_KEY", "").strip()
 YOUTUBE_CHANNEL_ID = "UCNfMS_6zj6fZCWA5rKfkaxw"
 
@@ -395,11 +395,11 @@ def fetch_youtube_mentions() -> list[tuple[float, dict[str, str]]]:
     """Find recent public videos from other channels mentioning Brhn Nysa."""
     if not YOUTUBE_API_KEY:
         raise RuntimeError("YOUTUBE_API_KEY is not configured")
-    # Backfill several pages so older public uploads are discovered too.
-    # Five pages x 50 results = up to 250 matching videos per successful refresh.
+    # Fetch the newest 50 public matches each 15-minute refresh.
+    # One search.list request per run keeps the daily API quota within the default budget.
     items: list[dict] = []
     page_token = ""
-    for _ in range(5):
+    for _ in range(1):
         query = {
             "part": "snippet",
             "type": "video",
@@ -588,8 +588,7 @@ def main() -> None:
         cached_sources.add(telegram_source)
         print("Skipping Telegram: refresh interval has not elapsed; retaining its last successful posts.")
 
-    # Search public YouTube videos mentioning Brhn Nysa. The six-hour
-    # interval keeps YouTube search quota usage low (one search call per check).
+    # Search public YouTube videos mentioning Brhn Nysa every 15 minutes.
     mention_source = "YouTube Mentions"
     mention_interval = SOURCE_MIN_INTERVAL_SECONDS[mention_source]
     previous_check = source_checked_at.get(mention_source, "")
@@ -611,7 +610,7 @@ def main() -> None:
             print(f"WARNING: Could not load YouTube mentions: {error}; omitting old mentions so deleted content do not linger.")
     else:
         cached_sources.add(mention_source)
-        print("Skipping YouTube Mentions: six-hour quota-protection interval has not elapsed; retaining last successful mentions.")
+        print("Skipping YouTube Mentions: 15-minute refresh interval has not elapsed; retaining last successful mentions.")
 
     # Retain cached posts only while a source is intentionally inside its
     # rate-limit cooldown. Failed refreshes omit old posts so deleted content
