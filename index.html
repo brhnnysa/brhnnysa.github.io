@@ -1206,8 +1206,8 @@ img, iframe, video { max-width:100%; }
     const value=String(url||'');
     // Apple Music lookup URLs are often only 100x100; request a 1200px CDN rendition
     // for current and future Apple artwork loaded from the release feed.
-    if(/(^https?:)?\\/\\/[^/]*mzstatic\\.com\\//i.test(value)){
-      return value.replace(/\\/\\d+x\\d+bb(?=\\.[a-z0-9]+(?:[?#]|$))/i,'/1200x1200bb');
+    if(value.includes('mzstatic.com')){
+      return value.replace(/\/\d+x\d+bb(?=\.[a-z0-9]+(?:[?#]|$))/i,'/1200x1200bb');
     }
     return value;
   }
