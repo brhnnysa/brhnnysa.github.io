@@ -1114,7 +1114,8 @@ img, iframe, video { max-width:100%; }
   const platformMeta={
     audiomack:{name:'Audiomack',icon:'audiomack',color:'FFA200'},
     boomplay:{name:'Boomplay',icon:'boomplay',color:'00D6FF'},
-    soundcloud:{name:'SoundCloud',icon:'soundcloud',color:'FF5500'},
+    soundcloud:{name:'SoundCloud',icon:'soundcloud',color:'FF5500',profile:'https://soundcloud.com/brhnnysa-466715604'},
+    anghami:{name:'Anghami',mark:'anghami',profile:'https://play.anghami.com/search?query=Brhn%20Nysa'},
     mdundo:{name:'Mdundo',icon:'mdundo',color:'FF9900'},
     genius:{name:'Genius',icon:'genius',color:'FFFF00'},
     tidal:{name:'TIDAL',icon:'tidal',color:'FFFFFF'},
@@ -1143,7 +1144,7 @@ img, iframe, video { max-width:100%; }
   // Older catalogue releases from My Darling (SpeedUP) onward use only
   // the six platforms currently available for those releases. Leals Talk is
   // the explicit full-platform exception; later releases remain unrestricted.
-  const restrictedPlatformOrder=['audiomack','boomplay','soundcloud','mdundo','genius','audiocom'];
+  const restrictedPlatformOrder=['audiomack','boomplay','soundcloud','anghami','mdundo','genius','audiocom'];
   const restrictedReleaseCutoff='2026-10-27';
   const restrictedAlbumTitles=new Set(['Second Chances','She Own It']);
   function showListen(song){
@@ -1164,7 +1165,9 @@ img, iframe, video { max-width:100%; }
       const a=document.createElement('a');a.className='brhn-platform-link';a.href=url;a.target='_blank';a.rel='noopener noreferrer';
       const main=document.createElement('span');main.className='brhn-platform-link-main';
       const iconWrap=document.createElement('span');iconWrap.className='brhn-platform-icon';
-      if(meta.mark==='line'){
+      if(meta.mark==='anghami'){
+        iconWrap.innerHTML='<svg viewBox="0 0 40 40" width="27" height="27" role="img" aria-label="Anghami"><defs><linearGradient id="brhn-anghami-gradient" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#f6d32d"/><stop offset=".25" stop-color="#22c55e"/><stop offset=".5" stop-color="#06b6d4"/><stop offset=".75" stop-color="#6366f1"/><stop offset="1" stop-color="#ec4899"/></linearGradient></defs><rect width="40" height="40" rx="9" fill="#111"/><path d="M8 29V20a12 12 0 0 1 24 0v9M13 29v-8a7 7 0 0 1 14 0v8M18 29v-7a2 2 0 0 1 4 0v7" fill="none" stroke="url(#brhn-anghami-gradient)" stroke-width="3.2" stroke-linecap="round"/></svg>';
+      }else if(meta.mark==='line'){
         iconWrap.innerHTML='<svg viewBox="0 0 40 40" width="27" height="27" role="img" aria-label="LINE MUSIC"><rect width="40" height="40" rx="9" fill="#00C300"/><path d="M24 8v17.2a5.2 5.2 0 1 1-3-4.7V12l11-2.5v13.7a5.2 5.2 0 1 1-3-4.7V7z" fill="#fff"/></svg>';
       }else if(meta.mark==='amazon'){
         iconWrap.innerHTML='<svg viewBox="0 0 40 40" width="27" height="27" role="img" aria-label="Amazon Music"><rect width="40" height="40" rx="9" fill="#142B3A"/><path d="M23 8v16.1a5.1 5.1 0 1 1-3-4.6V12l9-2v13.2a5.1 5.1 0 1 1-3-4.6V8z" fill="#fff"/><path d="M8 29c7 5 17 5 24 0" fill="none" stroke="#00A8E0" stroke-width="2.6" stroke-linecap="round"/></svg>';
