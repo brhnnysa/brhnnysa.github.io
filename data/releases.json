@@ -3,8 +3,33 @@
   "source": "SoundCloud RSS + Apple Music catalogue",
   "sourceUrl": "https://feeds.soundcloud.com/users/soundcloud:users:1559781363/sounds.rss",
   "appleArtistId": "6815074671",
-  "updatedAt": "2026-12-22T22:34:43.783630+00:00",
+  "updatedAt": "2026-12-23T02:54:18.791497+00:00",
   "releases": [
+    {
+      "id": "tag:soundcloud,2010:tracks/2410506099",
+      "title": "My Kind",
+      "artist": "Brhn Nysa",
+      "releaseDate": "2026-12-19",
+      "artwork": "https://i1.sndcdn.com/artworks-r7yTyXgoCS9kx7y4-tzpyDQ-t3000x3000.jpg",
+      "links": {
+        "soundcloud": "https://soundcloud.com/brhnnysa-466715604/my-kind",
+        "audiomack": "https://audiomack.com/brhnnysa",
+        "boomplay": "https://www.boomplay.com/artists/EQJZtA_A5BuhoOCxLVWDxWpn",
+        "mdundo": "https://play.mdundo.com/artist/717441/Brhn-Nysa",
+        "genius": "https://genius.com/Brhn-nysa",
+        "applemusic": "https://music.apple.com/ng/album/my-kind/6850932792?i=6850932924&uo=4"
+      },
+      "dateSource": "apple",
+      "appleReleaseDetails": {
+        "title": "My Kind",
+        "artist": "Brhn Nysa",
+        "album": "My Kind - Single",
+        "releaseDate": "2026-12-19",
+        "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/72/15/43/72154388-9abe-f568-3337-0a007370f699/8721422232993.jpg/100x100bb.jpg",
+        "appleMusic": "https://music.apple.com/ng/album/my-kind/6850932792?i=6850932924&uo=4",
+        "trackId": 6850932924
+      }
+    },
     {
       "id": "apple:6850050073",
       "title": "Sanity",
@@ -96,21 +121,6 @@
       "artwork": "https://i1.sndcdn.com/artworks-1PwslRNDKzcNeAL5-fQkdsg-t3000x3000.jpg",
       "links": {
         "soundcloud": "https://soundcloud.com/brhnnysa-466715604/right-now",
-        "audiomack": "https://audiomack.com/brhnnysa",
-        "boomplay": "https://www.boomplay.com/artists/EQJZtA_A5BuhoOCxLVWDxWpn",
-        "mdundo": "https://play.mdundo.com/artist/717441/Brhn-Nysa",
-        "genius": "https://genius.com/Brhn-nysa"
-      },
-      "dateSource": "soundcloud"
-    },
-    {
-      "id": "tag:soundcloud,2010:tracks/2410506099",
-      "title": "My Kind",
-      "artist": "Brhn Nysa",
-      "releaseDate": "2026-09-30",
-      "artwork": "https://i1.sndcdn.com/artworks-r7yTyXgoCS9kx7y4-tzpyDQ-t3000x3000.jpg",
-      "links": {
-        "soundcloud": "https://soundcloud.com/brhnnysa-466715604/my-kind",
         "audiomack": "https://audiomack.com/brhnnysa",
         "boomplay": "https://www.boomplay.com/artists/EQJZtA_A5BuhoOCxLVWDxWpn",
         "mdundo": "https://play.mdundo.com/artist/717441/Brhn-Nysa",
