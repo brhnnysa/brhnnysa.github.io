@@ -343,15 +343,16 @@ def fetch_telegram_channel() -> list[tuple[float, dict[str, str]]]:
 
 
 def fetch_tiktok_profile() -> list[tuple[float, dict[str, str]]]:
-    """Read recent public videos from Brhn Nysa's TikTok profile using yt-dlp."""
+    """Fetch full public TikTok video metadata and render each post with TikTok's player."""
     command = [
         sys.executable, "-m", "yt_dlp",
-        "--flat-playlist", "--dump-single-json", "--playlist-end", "30",
-        "--no-warnings", "--ignore-errors",
+        "--dump-single-json", "--playlist-end", "30",
+        "--no-warnings", "--ignore-errors", "--skip-download",
+        "--extractor-retries", "2",
         "https://www.tiktok.com/@brhnnysa",
     ]
     result = subprocess.run(
-        command, capture_output=True, text=True, timeout=120, check=True
+        command, capture_output=True, text=True, timeout=180, check=True
     )
     payload = json.loads(result.stdout)
     entries = payload.get("entries") or []
@@ -362,12 +363,23 @@ def fetch_tiktok_profile() -> list[tuple[float, dict[str, str]]]:
         video_id = str(entry.get("id") or "").strip()
         if not video_id:
             continue
-        url = str(entry.get("webpage_url") or entry.get("url") or "")
+        url = str(entry.get("webpage_url") or entry.get("original_url") or "")
         if not url.startswith("https://www.tiktok.com/"):
             url = f"https://www.tiktok.com/@brhnnysa/video/{video_id}"
-        title = re.sub(r"\\s+", " ", html.unescape(str(entry.get("title") or ""))).strip()
-        if not title or title.lower() in {"tiktok", "video"}:
-            title = "Brhn Nysa on TikTok"
+
+        # Full extraction (not --flat-playlist) supplies the actual caption
+        # and thumbnail. Embed the original TikTok player rather than relying
+        # on an expiring media URL or showing caption text alone.
+        caption = str(
+            entry.get("description") or entry.get("title") or
+            entry.get("alt_title") or ""
+        ).strip()
+        caption = re.sub(r"\\s+", " ", html.unescape(caption)).strip()
+        caption = re.sub(r"(?i)brhn\\s*nysa", "Brhn Nysa", caption)
+        if not caption or caption.lower() in {"tiktok", "video"}:
+            caption = "Brhn Nysa on TikTok"
+        title = caption.splitlines()[0].strip()[:90] or "Brhn Nysa on TikTok"
+
         date_value = entry.get("timestamp") or entry.get("release_timestamp") or 0
         try:
             timestamp = float(date_value)
@@ -375,22 +387,21 @@ def fetch_tiktok_profile() -> list[tuple[float, dict[str, str]]]:
             timestamp = 0.0
         date_label = datetime.fromtimestamp(timestamp, timezone.utc).strftime("%b %d, %Y").upper() if timestamp else ""
         post = {
-            "title": title[:90],
+            "title": title,
             "url": url,
             "published": date_label,
             "published_at": datetime.fromtimestamp(timestamp, timezone.utc).isoformat() if timestamp else "",
-            "summary": title[:230],
+            "summary": caption[:227].rsplit(" ", 1)[0] + "…" if len(caption) > 230 else caption,
             "source": "TikTok",
+            "embed": f"https://www.tiktok.com/player/v1/{video_id}",
         }
         thumbnail = str(entry.get("thumbnail") or "")
         if thumbnail.startswith("https://"):
             post["image"] = thumbnail
         posts.append((timestamp, post))
     if not posts:
-        raise RuntimeError("yt-dlp returned no public TikTok videos")
+        raise RuntimeError("yt-dlp returned no public TikTok videos with full metadata")
     return posts
-
-
 def fetch_youtube_mentions() -> list[tuple[float, dict[str, str]]]:
     """Find recent public videos from other channels mentioning Brhn Nysa."""
     if not YOUTUBE_API_KEY:
