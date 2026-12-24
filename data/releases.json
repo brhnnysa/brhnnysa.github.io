@@ -3,7 +3,7 @@
   "source": "SoundCloud RSS + Apple Music catalogue",
   "sourceUrl": "https://feeds.soundcloud.com/users/soundcloud:users:1559781363/sounds.rss",
   "appleArtistId": "6815074671",
-  "updatedAt": "2026-12-24T07:58:29.062456+00:00",
+  "updatedAt": "2026-12-24T15:23:27.579293+00:00",
   "releases": [
     {
       "id": "tag:soundcloud,2010:tracks/2410506099",
@@ -54,6 +54,31 @@
       }
     },
     {
+      "id": "tag:soundcloud,2010:tracks/2425824015",
+      "title": "My Darling",
+      "artist": "Brhn Nysa",
+      "releaseDate": "2026-12-03",
+      "artwork": "https://i1.sndcdn.com/artworks-3XSONWGm6ILVKO8y-zG421Q-t3000x3000.jpg",
+      "links": {
+        "soundcloud": "https://soundcloud.com/brhnnysa-466715604/my-darling",
+        "audiomack": "https://audiomack.com/brhnnysa",
+        "boomplay": "https://www.boomplay.com/artists/EQJZtA_A5BuhoOCxLVWDxWpn",
+        "mdundo": "https://play.mdundo.com/artist/717441/Brhn-Nysa",
+        "genius": "https://genius.com/Brhn-nysa",
+        "applemusic": "https://music.apple.com/ng/album/my-darling/6851698505?i=6851698506&uo=4"
+      },
+      "dateSource": "apple",
+      "appleReleaseDetails": {
+        "title": "My Darling",
+        "artist": "Brhn Nysa",
+        "album": "My Darling - Single",
+        "releaseDate": "2026-12-03",
+        "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/bb/66/d0/bb66d03e-a0f0-9a79-03f6-e5b46b9a7269/5064209487159_cover.jpg/100x100bb.jpg",
+        "appleMusic": "https://music.apple.com/ng/album/my-darling/6851698505?i=6851698506&uo=4",
+        "trackId": 6851698506
+      }
+    },
+    {
       "id": "tag:soundcloud,2010:tracks/2426689311",
       "title": "My Darling (SpeedUP )",
       "artist": "Brhn Nysa",
@@ -61,21 +86,6 @@
       "artwork": "https://i1.sndcdn.com/artworks-bDPyFrqRRHyDmc2Y-9ANUGg-t3000x3000.jpg",
       "links": {
         "soundcloud": "https://soundcloud.com/brhnnysa-466715604/my-darling-speedup",
-        "audiomack": "https://audiomack.com/brhnnysa",
-        "boomplay": "https://www.boomplay.com/artists/EQJZtA_A5BuhoOCxLVWDxWpn",
-        "mdundo": "https://play.mdundo.com/artist/717441/Brhn-Nysa",
-        "genius": "https://genius.com/Brhn-nysa"
-      },
-      "dateSource": "soundcloud"
-    },
-    {
-      "id": "tag:soundcloud,2010:tracks/2425824015",
-      "title": "My Darling",
-      "artist": "Brhn Nysa",
-      "releaseDate": "2026-10-26",
-      "artwork": "https://i1.sndcdn.com/artworks-3XSONWGm6ILVKO8y-zG421Q-t3000x3000.jpg",
-      "links": {
-        "soundcloud": "https://soundcloud.com/brhnnysa-466715604/my-darling",
         "audiomack": "https://audiomack.com/brhnnysa",
         "boomplay": "https://www.boomplay.com/artists/EQJZtA_A5BuhoOCxLVWDxWpn",
         "mdundo": "https://play.mdundo.com/artist/717441/Brhn-Nysa",
