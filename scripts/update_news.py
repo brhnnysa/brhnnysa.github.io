@@ -450,6 +450,155 @@ def fetch_youtube_mentions() -> list[tuple[float, dict[str, str]]]:
 
 
 
+
+def extract_balanced_json(source: str, opening: int) -> str | None:
+    """Extract one JSON object while respecting quoted strings and escapes."""
+    depth = 0
+    in_string = False
+    escaped = False
+    for pos in range(opening, len(source)):
+        char = source[pos]
+        if in_string:
+            if escaped:
+                escaped = False
+            elif char == "\\":
+                escaped = True
+            elif char == '"':
+                in_string = False
+            continue
+        if char == '"':
+            in_string = True
+        elif char == "{":
+            depth += 1
+        elif char == "}":
+            depth -= 1
+            if depth == 0:
+                return source[opening:pos + 1]
+    return None
+
+
+def yt_text(value: object) -> str:
+    """Read YouTube's simpleText/runs text shapes."""
+    if isinstance(value, dict):
+        if isinstance(value.get("simpleText"), str):
+            return value["simpleText"].strip()
+        runs = value.get("runs") or []
+        return "".join(str(run.get("text") or "") for run in runs if isinstance(run, dict)).strip()
+    return ""
+
+
+def parse_yt_relative_time(value: str) -> float:
+    """Convert common YouTube relative publication labels to an approximate timestamp."""
+    text = (value or "").strip().lower()
+    match = re.search(r"(\d+)\s*(second|minute|hour|day|week|month|year)s?\s*ago", text)
+    if not match:
+        return 0.0
+    amount = int(match.group(1))
+    unit = match.group(2)
+    seconds = {
+        "second": 1, "minute": 60, "hour": 3600, "day": 86400,
+        "week": 604800, "month": 2592000, "year": 31536000,
+    }[unit]
+    return datetime.now(timezone.utc).timestamp() - amount * seconds
+
+
+def fetch_youtube_community_posts() -> list[tuple[float, dict[str, str]]]:
+    """Fetch public Community posts from Brhn Nysa's YouTube Posts tab."""
+    channel_url = f"https://www.youtube.com/channel/{YOUTUBE_CHANNEL_ID}/community"
+    request = urllib.request.Request(
+        channel_url,
+        headers={
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                          "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "Accept-Language": "en-US,en;q=0.9",
+        },
+    )
+    with urllib.request.urlopen(request, timeout=35) as response:
+        page = response.read().decode("utf-8", errors="replace")
+
+    initial_match = re.search(r"(?:var\s+)?ytInitialData\s*=\s*", page)
+    if not initial_match:
+        initial_match = re.search(r'"ytInitialData"\s*:\s*', page)
+    if not initial_match:
+        raise RuntimeError("YouTube Community page did not expose ytInitialData")
+    opening = page.find("{", initial_match.end())
+    raw_json = extract_balanced_json(page, opening) if opening >= 0 else None
+    if not raw_json:
+        raise RuntimeError("Could not extract YouTube Community page data")
+    data = json.loads(raw_json)
+
+    threads: list[dict] = []
+    def walk(node: object) -> None:
+        if isinstance(node, dict):
+            renderer = node.get("backstagePostThreadRenderer")
+            if isinstance(renderer, dict):
+                threads.append(renderer)
+            for value in node.values():
+                walk(value)
+        elif isinstance(node, list):
+            for value in node:
+                walk(value)
+    walk(data)
+
+    posts: dict[str, tuple[float, dict[str, str]]] = {}
+    for thread in threads:
+        item = thread.get("post") if isinstance(thread.get("post"), dict) else thread
+        post_id = str(item.get("postId") or thread.get("postId") or "").strip()
+        if not post_id:
+            continue
+        content_text = yt_text(item.get("contentText"))
+        published_text = yt_text(item.get("publishedTimeText"))
+        attachment = item.get("backstageAttachment") or {}
+        image_url = ""
+        video_url = ""
+        embed_url = ""
+        # Community photos are exposed through backstageImageRenderer.
+        def find_media(node: object) -> None:
+            nonlocal image_url, video_url, embed_url
+            if isinstance(node, dict):
+                image_renderer = node.get("backstageImageRenderer")
+                if isinstance(image_renderer, dict) and not image_url:
+                    image = image_renderer.get("image") or {}
+                    thumbnails = image.get("thumbnails") or []
+                    if thumbnails:
+                        image_url = str(thumbnails[-1].get("url") or "")
+                video_renderer = node.get("videoRenderer") or node.get("backstageVideoRenderer")
+                if isinstance(video_renderer, dict) and not video_url:
+                    video_id = str(video_renderer.get("videoId") or "")
+                    if video_id:
+                        video_url = f"https://www.youtube.com/watch?v={video_id}"
+                for value in node.values():
+                    find_media(value)
+            elif isinstance(node, list):
+                for value in node:
+                    find_media(value)
+        find_media(attachment)
+        if not content_text and not image_url and not video_url:
+            continue
+        timestamp = parse_yt_relative_time(published_text)
+        date_label = datetime.fromtimestamp(timestamp, timezone.utc).strftime("%b %d, %Y").upper() if timestamp else published_text.upper()
+        clean_text = re.sub(r"(?i)brhn\s*nysa", "Brhn Nysa", re.sub(r"\s+", " ", content_text)).strip()
+        summary = clean_text[:227].rsplit(" ", 1)[0] + "…" if len(clean_text) > 230 else clean_text
+        title = summary[:90] if summary else "Brhn Nysa on YouTube Community"
+        post = {
+            "title": title,
+            "url": f"https://www.youtube.com/post/{post_id}",
+            "published": date_label,
+            "published_at": datetime.fromtimestamp(timestamp, timezone.utc).isoformat() if timestamp else "",
+            "summary": summary,
+            "source": "YouTube Community",
+        }
+        if image_url.startswith("https://"):
+            post["image"] = image_url
+        if video_url.startswith("https://"):
+            post["video"] = video_url
+        posts[post["url"]] = (timestamp, post)
+
+    if not posts:
+        raise RuntimeError("No readable public Community posts were found on the Posts tab")
+    return sorted(posts.values(), key=lambda pair: pair[0], reverse=True)[:50]
+
+
 def is_fake_event_video(post: dict[str, str]) -> bool:
     """Exclude only the four event videos confirmed as fake by the artist."""
     parsed = urlparse(str(post.get("url") or ""))
@@ -611,6 +760,32 @@ def main() -> None:
     else:
         cached_sources.add(mention_source)
         print("Skipping YouTube Mentions: 15-minute refresh interval has not elapsed; retaining last successful mentions.")
+
+
+    # Fetch Brhn Nysa's own YouTube Community Posts tab every 15 minutes.
+    community_source = "YouTube Community"
+    community_interval = 900
+    previous_check = source_checked_at.get(community_source, "")
+    should_check_community = True
+    if previous_check:
+        try:
+            elapsed = (now - datetime.fromisoformat(previous_check.replace("Z", "+00:00"))).total_seconds()
+            should_check_community = elapsed >= community_interval
+        except (TypeError, ValueError):
+            should_check_community = True
+    if should_check_community:
+        source_attempted_at[community_source] = now.isoformat()
+        try:
+            community_posts = fetch_youtube_community_posts()
+            sortable.extend(community_posts)
+            source_checked_at[community_source] = now.isoformat()
+            print(f"Loaded {len(community_posts)} public YouTube Community posts")
+        except Exception as error:
+            print(f"WARNING: Could not load YouTube Community posts: {error}; omitting old Community posts so deleted content do not linger.")
+    else:
+        cached_sources.add(community_source)
+        print("Skipping YouTube Community: 15-minute refresh interval has not elapsed; retaining last successful posts.")
+
 
     # Retain cached posts only while a source is intentionally inside its
     # rate-limit cooldown. Failed refreshes omit old posts so deleted content
