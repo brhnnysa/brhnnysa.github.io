@@ -1194,7 +1194,7 @@ img, iframe, video { max-width:100%; }
         iconWrap.classList.add('brhn-platform-icon-fallback');
       }
       const name=document.createElement('span');name.textContent=meta.name;
-      const hint=document.createElement('small');hint.textContent='Open Brhn Nysa on '+meta.name;name.appendChild(hint);
+      const hint=document.createElement('small');hint.textContent=key==='genius'?'View lyrics on Genius':'Open Brhn Nysa on '+meta.name;name.appendChild(hint);
       main.append(iconWrap,name);
       const arrow=document.createElement('span');arrow.textContent='↗';a.append(main,arrow);platforms.appendChild(a);
     });
