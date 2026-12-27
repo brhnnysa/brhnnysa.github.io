@@ -3,8 +3,33 @@
   "source": "SoundCloud RSS + Apple Music catalogue",
   "sourceUrl": "https://feeds.soundcloud.com/users/soundcloud:users:1559781363/sounds.rss",
   "appleArtistId": "6815074671",
-  "updatedAt": "2026-12-27T03:04:25.452507+00:00",
+  "updatedAt": "2026-12-27T10:08:03.334264+00:00",
   "releases": [
+    {
+      "id": "tag:soundcloud,2010:tracks/2426689311",
+      "title": "My Darling (SpeedUP )",
+      "artist": "Brhn Nysa",
+      "releaseDate": "2026-12-27",
+      "artwork": "https://i1.sndcdn.com/artworks-bDPyFrqRRHyDmc2Y-9ANUGg-t3000x3000.jpg",
+      "links": {
+        "soundcloud": "https://soundcloud.com/brhnnysa-466715604/my-darling-speedup",
+        "audiomack": "https://audiomack.com/brhnnysa",
+        "boomplay": "https://www.boomplay.com/artists/EQJZtA_A5BuhoOCxLVWDxWpn",
+        "mdundo": "https://play.mdundo.com/artist/717441/Brhn-Nysa",
+        "genius": "https://genius.com/Brhn-nysa",
+        "applemusic": "https://music.apple.com/ng/album/my-darling-speedup/6852087707?i=6852087713&uo=4"
+      },
+      "dateSource": "apple",
+      "appleReleaseDetails": {
+        "title": "My Darling (SpeedUp)",
+        "artist": "Brhn Nysa",
+        "album": "My Darling (SpeedUp) - Single",
+        "releaseDate": "2026-12-27",
+        "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a1/63/64/a1636427-5271-44ca-9e4d-465dac876081/8721422232986.jpg/100x100bb.jpg",
+        "appleMusic": "https://music.apple.com/ng/album/my-darling-speedup/6852087707?i=6852087713&uo=4",
+        "trackId": 6852087713
+      }
+    },
     {
       "id": "tag:soundcloud,2010:tracks/2410506099",
       "title": "My Kind",
@@ -77,21 +102,6 @@
         "appleMusic": "https://music.apple.com/ng/album/my-darling/6851698505?i=6851698506&uo=4",
         "trackId": 6851698506
       }
-    },
-    {
-      "id": "tag:soundcloud,2010:tracks/2426689311",
-      "title": "My Darling (SpeedUP )",
-      "artist": "Brhn Nysa",
-      "releaseDate": "2026-10-27",
-      "artwork": "https://i1.sndcdn.com/artworks-bDPyFrqRRHyDmc2Y-9ANUGg-t3000x3000.jpg",
-      "links": {
-        "soundcloud": "https://soundcloud.com/brhnnysa-466715604/my-darling-speedup",
-        "audiomack": "https://audiomack.com/brhnnysa",
-        "boomplay": "https://www.boomplay.com/artists/EQJZtA_A5BuhoOCxLVWDxWpn",
-        "mdundo": "https://play.mdundo.com/artist/717441/Brhn-Nysa",
-        "genius": "https://genius.com/Brhn-nysa"
-      },
-      "dateSource": "soundcloud"
     },
     {
       "id": "tag:soundcloud,2010:tracks/2421421647",
